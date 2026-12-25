@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-24T19:21:00+09:00",
-  "updatedLabel": "2026-12-24 확인 기준",
+  "updatedAt": "2026-12-25T20:47:00+09:00",
+  "updatedLabel": "2026-12-25 20:47 확인 기준",
   "season": "래더 16기 (악군 래더 · PC · SC)",
   "note": "가격은 각 행의 확인 시점 기준이며, 확인되지 않은 룬은 업데이트 대기로 표시됩니다.",
   "sources": [
@@ -17,132 +17,178 @@
     {
       "ko": "자룬",
       "en": "Jah",
-      "price": 4400,
+      "price": 4280,
       "unit": "P",
-      "lowest": 4400,
-      "avg": 4504,
-      "basis": "플레이노트 악군 래더 · 2026-12-24 마켓 최저가 4,400P / 일평균 4,504P",
-      "confirmed": true
+      "lowest": 4280,
+      "avg": 4479,
+      "basis": "플레이노트 악군 래더 · 2026-12-25 20:47 기준 최저 4,280P · 일평균 4,479P",
+      "confirmed": true,
+      "updatedAt": "2026-12-25T20:47:00+09:00"
     },
     {
       "ko": "오움룬",
       "en": "Ohm",
-      "price": 700,
+      "price": 600,
       "unit": "P",
-      "basis": "플레이노트 체결 #358214 · 2026-12-24 · 오움룬 ×2 1,400P (개당 700P)",
-      "confirmed": true
+      "lowest": 600,
+      "avg": 648,
+      "basis": "플레이노트 악군 래더 · 2026-12-25 20:47 기준 최저 600P · 일평균 648P",
+      "confirmed": true,
+      "updatedAt": "2026-12-25T20:47:00+09:00"
     },
     {
       "ko": "이스트룬",
       "en": "Ist",
-      "price": 240,
+      "price": 190,
       "unit": "P",
-      "basis": "플레이노트 체결 #358228 · 2026-12-24 · 240P",
-      "confirmed": true
+      "lowest": 190,
+      "avg": 205,
+      "basis": "플레이노트 악군 래더 · 2026-12-25 20:47 기준 최저 190P · 일평균 205P",
+      "confirmed": true,
+      "updatedAt": "2026-12-25T20:47:00+09:00"
     },
     {
       "ko": "베르룬",
       "en": "Ber",
-      "price": null,
+      "price": 3780,
       "unit": "P",
-      "basis": "업데이트 대기",
-      "confirmed": false
+      "lowest": 3780,
+      "avg": 3938,
+      "basis": "플레이노트 악군 래더 · 2026-12-25 20:47 기준 최저 3,780P · 일평균 3,938P",
+      "confirmed": true,
+      "updatedAt": "2026-12-25T20:47:00+09:00"
     },
     {
       "ko": "조드룬",
       "en": "Zod",
-      "price": null,
+      "price": 2900,
       "unit": "P",
-      "basis": "업데이트 대기",
-      "confirmed": false
+      "lowest": 2900,
+      "avg": 3006,
+      "basis": "플레이노트 악군 래더 · 2026-12-25 20:47 기준 최저 2,900P · 일평균 3,006P (2개 일괄 2,900P 매물 1건 별도)",
+      "confirmed": true,
+      "updatedAt": "2026-12-25T20:47:00+09:00"
     },
     {
       "ko": "참룬",
       "en": "Cham",
-      "price": null,
+      "price": 1200,
       "unit": "P",
-      "basis": "업데이트 대기",
-      "confirmed": false
+      "lowest": 1200,
+      "avg": 1249,
+      "basis": "플레이노트 악군 래더 · 2026-12-25 20:47 기준 최저 1,200P · 일평균 1,249P",
+      "confirmed": true,
+      "updatedAt": "2026-12-25T20:47:00+09:00"
     },
     {
       "ko": "수르룬",
       "en": "Sur",
-      "price": null,
+      "price": 2000,
       "unit": "P",
-      "basis": "업데이트 대기",
-      "confirmed": false
+      "lowest": 2000,
+      "avg": 2053,
+      "basis": "플레이노트 악군 래더 · 2026-12-25 20:47 기준 최저 2,000P · 일평균 2,053P",
+      "confirmed": true,
+      "updatedAt": "2026-12-25T20:47:00+09:00"
     },
     {
       "ko": "로룬",
       "en": "Lo",
-      "price": null,
+      "price": 1100,
       "unit": "P",
-      "basis": "업데이트 대기",
-      "confirmed": false
+      "lowest": 1100,
+      "avg": 1126,
+      "basis": "플레이노트 악군 래더 · 2026-12-25 20:47 기준 최저 1,100P · 일평균 1,126P",
+      "confirmed": true,
+      "updatedAt": "2026-12-25T20:47:00+09:00"
     },
     {
       "ko": "벡스룬",
       "en": "Vex",
-      "price": null,
+      "price": 350,
       "unit": "P",
-      "basis": "업데이트 대기",
-      "confirmed": false
+      "lowest": 350,
+      "avg": 360,
+      "basis": "플레이노트 악군 래더 · 2026-12-25 20:47 기준 최저 350P · 일평균 360P",
+      "confirmed": true,
+      "updatedAt": "2026-12-25T20:47:00+09:00"
     },
     {
       "ko": "굴룬",
       "en": "Gul",
-      "price": null,
+      "price": 170,
       "unit": "P",
-      "basis": "업데이트 대기",
-      "confirmed": false
+      "lowest": 170,
+      "avg": 181,
+      "basis": "플레이노트 악군 래더 · 2026-12-25 20:47 기준 최저 170P · 일평균 181P",
+      "confirmed": true,
+      "updatedAt": "2026-12-25T20:47:00+09:00"
     },
     {
       "ko": "말룬",
       "en": "Mal",
-      "price": null,
+      "price": 100,
       "unit": "P",
-      "basis": "업데이트 대기",
-      "confirmed": false
+      "lowest": 100,
+      "avg": 103,
+      "basis": "플레이노트 악군 래더 · 2026-12-25 20:47 기준 최저 100P · 일평균 103P",
+      "confirmed": true,
+      "updatedAt": "2026-12-25T20:47:00+09:00"
     },
     {
       "ko": "우움룬",
       "en": "Um",
-      "price": null,
+      "price": 100,
       "unit": "P",
-      "basis": "업데이트 대기",
-      "confirmed": false
+      "lowest": 100,
+      "avg": 101,
+      "basis": "플레이노트 악군 래더 · 2026-12-25 20:47 기준 최저 100P · 일평균 101P",
+      "confirmed": true,
+      "updatedAt": "2026-12-25T20:47:00+09:00"
     },
     {
       "ko": "풀룬",
       "en": "Pul",
-      "price": null,
+      "price": 100,
       "unit": "P",
-      "basis": "업데이트 대기",
-      "confirmed": false
+      "lowest": 100,
+      "avg": 92,
+      "basis": "플레이노트 악군 래더 · 2026-12-25 20:47 기준 최저 100P · 일평균 92P",
+      "confirmed": true,
+      "updatedAt": "2026-12-25T20:47:00+09:00"
     },
     {
       "ko": "룸룬",
       "en": "Lum",
-      "price": null,
+      "price": 100,
       "unit": "P",
-      "basis": "업데이트 대기",
-      "confirmed": false
+      "lowest": 100,
+      "avg": 100,
+      "basis": "플레이노트 악군 래더 · 2026-12-25 20:47 기준 최저 100P · 일평균 100P",
+      "confirmed": true,
+      "updatedAt": "2026-12-25T20:47:00+09:00"
     },
     {
       "ko": "코룬",
       "en": "Ko",
-      "price": null,
+      "price": 100,
       "unit": "P",
-      "basis": "업데이트 대기",
-      "confirmed": false
+      "lowest": 100,
+      "avg": 78,
+      "basis": "플레이노트 악군 래더 · 2026-12-25 20:47 기준 최저 100P · 일평균 78P",
+      "confirmed": true,
+      "updatedAt": "2026-12-25T20:47:00+09:00"
     },
     {
       "ko": "팔룬",
       "en": "Fal",
-      "price": null,
+      "price": 100,
       "unit": "P",
-      "basis": "업데이트 대기",
-      "confirmed": false
+      "lowest": 100,
+      "avg": 100,
+      "basis": "플레이노트 악군 래더 · 2026-12-25 20:47 기준 최저 100P · 일평균 100P",
+      "confirmed": true,
+      "updatedAt": "2026-12-25T20:47:00+09:00"
     }
   ]
 }
