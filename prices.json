@@ -2,27 +2,147 @@
   "updatedAt": "2026-12-24T19:21:00+09:00",
   "updatedLabel": "2026-12-24 확인 기준",
   "season": "래더 16기 (악군 래더 · PC · SC)",
-  "note": "무료 정적 사이트 특성상 1초 단위 실시간 대신 정기 자동 갱신(prices.json)으로 제공됩니다. 표시 가격은 각 행의 확인 시점 기준이에요.",
+  "note": "가격은 각 행의 확인 시점 기준이며, 확인되지 않은 룬은 업데이트 대기로 표시됩니다.",
   "sources": [
-    { "name": "플레이노트 아이템 마켓 (악군 래더)", "url": "https://www.playnote.co.kr/trade/itemmarket?index=1&serverIndex=12" },
-    { "name": "트레더리 (D2R)", "url": "https://traderie.com/diablo2resurrected" }
+    {
+      "name": "플레이노트 아이템 마켓 (악군 래더)",
+      "url": "https://www.playnote.co.kr/trade/itemmarket?index=1&serverIndex=12"
+    },
+    {
+      "name": "트레더리 (D2R)",
+      "url": "https://traderie.com/diablo2resurrected"
+    }
   ],
   "runes": [
-    { "ko": "자룬", "en": "Jah", "price": 4400, "unit": "P", "lowest": 4400, "avg": 4504, "basis": "플레이노트 악군 래더 · 2026-12-24 마켓 최저가 4,400P / 일평균 4,504P", "confirmed": true },
-    { "ko": "오움룬", "en": "Ohm", "price": 700, "unit": "P", "basis": "플레이노트 체결 #358214 · 2026-12-24 · 오움룬 ×2 1,400P (개당 700P)", "confirmed": true },
-    { "ko": "이스트룬", "en": "Ist", "price": 240, "unit": "P", "basis": "플레이노트 체결 #358228 · 2026-12-24 · 240P", "confirmed": true },
-    { "ko": "베르룬", "en": "Ber", "price": null, "unit": "P", "basis": "업데이트 대기 — 플레이노트에서 확인", "confirmed": false },
-    { "ko": "조드룬", "en": "Zod", "price": null, "unit": "P", "basis": "업데이트 대기 — 플레이노트에서 확인", "confirmed": false },
-    { "ko": "참룬", "en": "Cham", "price": null, "unit": "P", "basis": "업데이트 대기 — 플레이노트에서 확인", "confirmed": false },
-    { "ko": "수르룬", "en": "Sur", "price": null, "unit": "P", "basis": "업데이트 대기 — 플레이노트에서 확인", "confirmed": false },
-    { "ko": "로룬", "en": "Lo", "price": null, "unit": "P", "basis": "업데이트 대기 — 플레이노트에서 확인", "confirmed": false },
-    { "ko": "벡스룬", "en": "Vex", "price": null, "unit": "P", "basis": "업데이트 대기 — 플레이노트에서 확인", "confirmed": false },
-    { "ko": "굴룬", "en": "Gul", "price": null, "unit": "P", "basis": "업데이트 대기 — 플레이노트에서 확인", "confirmed": false },
-    { "ko": "말룬", "en": "Mal", "price": null, "unit": "P", "basis": "업데이트 대기 — 플레이노트에서 확인", "confirmed": false },
-    { "ko": "우움룬", "en": "Um", "price": null, "unit": "P", "basis": "업데이트 대기 — 플레이노트에서 확인", "confirmed": false },
-    { "ko": "풀룬", "en": "Pul", "price": null, "unit": "P", "basis": "업데이트 대기 — 플레이노트에서 확인", "confirmed": false },
-    { "ko": "룸룬", "en": "Lum", "price": null, "unit": "P", "basis": "업데이트 대기 — 플레이노트에서 확인", "confirmed": false },
-    { "ko": "코룬", "en": "Ko", "price": null, "unit": "P", "basis": "업데이트 대기 — 플레이노트에서 확인", "confirmed": false },
-    { "ko": "팔룬", "en": "Fal", "price": null, "unit": "P", "basis": "업데이트 대기 — 플레이노트에서 확인", "confirmed": false }
+    {
+      "ko": "자룬",
+      "en": "Jah",
+      "price": 4400,
+      "unit": "P",
+      "lowest": 4400,
+      "avg": 4504,
+      "basis": "플레이노트 악군 래더 · 2026-12-24 마켓 최저가 4,400P / 일평균 4,504P",
+      "confirmed": true
+    },
+    {
+      "ko": "오움룬",
+      "en": "Ohm",
+      "price": 700,
+      "unit": "P",
+      "basis": "플레이노트 체결 #358214 · 2026-12-24 · 오움룬 ×2 1,400P (개당 700P)",
+      "confirmed": true
+    },
+    {
+      "ko": "이스트룬",
+      "en": "Ist",
+      "price": 240,
+      "unit": "P",
+      "basis": "플레이노트 체결 #358228 · 2026-12-24 · 240P",
+      "confirmed": true
+    },
+    {
+      "ko": "베르룬",
+      "en": "Ber",
+      "price": null,
+      "unit": "P",
+      "basis": "업데이트 대기",
+      "confirmed": false
+    },
+    {
+      "ko": "조드룬",
+      "en": "Zod",
+      "price": null,
+      "unit": "P",
+      "basis": "업데이트 대기",
+      "confirmed": false
+    },
+    {
+      "ko": "참룬",
+      "en": "Cham",
+      "price": null,
+      "unit": "P",
+      "basis": "업데이트 대기",
+      "confirmed": false
+    },
+    {
+      "ko": "수르룬",
+      "en": "Sur",
+      "price": null,
+      "unit": "P",
+      "basis": "업데이트 대기",
+      "confirmed": false
+    },
+    {
+      "ko": "로룬",
+      "en": "Lo",
+      "price": null,
+      "unit": "P",
+      "basis": "업데이트 대기",
+      "confirmed": false
+    },
+    {
+      "ko": "벡스룬",
+      "en": "Vex",
+      "price": null,
+      "unit": "P",
+      "basis": "업데이트 대기",
+      "confirmed": false
+    },
+    {
+      "ko": "굴룬",
+      "en": "Gul",
+      "price": null,
+      "unit": "P",
+      "basis": "업데이트 대기",
+      "confirmed": false
+    },
+    {
+      "ko": "말룬",
+      "en": "Mal",
+      "price": null,
+      "unit": "P",
+      "basis": "업데이트 대기",
+      "confirmed": false
+    },
+    {
+      "ko": "우움룬",
+      "en": "Um",
+      "price": null,
+      "unit": "P",
+      "basis": "업데이트 대기",
+      "confirmed": false
+    },
+    {
+      "ko": "풀룬",
+      "en": "Pul",
+      "price": null,
+      "unit": "P",
+      "basis": "업데이트 대기",
+      "confirmed": false
+    },
+    {
+      "ko": "룸룬",
+      "en": "Lum",
+      "price": null,
+      "unit": "P",
+      "basis": "업데이트 대기",
+      "confirmed": false
+    },
+    {
+      "ko": "코룬",
+      "en": "Ko",
+      "price": null,
+      "unit": "P",
+      "basis": "업데이트 대기",
+      "confirmed": false
+    },
+    {
+      "ko": "팔룬",
+      "en": "Fal",
+      "price": null,
+      "unit": "P",
+      "basis": "업데이트 대기",
+      "confirmed": false
+    }
   ]
 }
