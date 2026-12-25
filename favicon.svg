@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="52%" r="70%">
+      <stop offset="0" stop-color="#1a1c22"/><stop offset="1" stop-color="#0a0b0d"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff8a4c"/><stop offset="1" stop-color="#b23a0c"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#bfc5cf"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <path d="M32 11.2 47.3 13v15.5c0 10.6-6.2 18-15.3 22.3-9.1-4.3-15.3-11.7-15.3-22.3V13L32 11.2Z" fill="#1c1f25" stroke="url(#rim)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M32 13.2 45.5 14.8v13.7c0 9-5.2 15.4-13.5 19.3-8.3-3.9-13.5-10.3-13.5-19.3V14.8L32 13.2Z" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width=".8"/>
+  <path d="M30 26h4l-.5 17-1.5 9.5-1.5-9.5L30 26Z" fill="url(#steel)"/>
+  <path d="M32 27v24" stroke="#e2571c" stroke-width=".9"/>
+  <rect x="23.5" y="23" width="17" height="3" rx="1.4" fill="url(#rim)"/>
+  <rect x="30.4" y="16.4" width="3.2" height="7.2" rx="1" fill="#8c93a0"/>
+  <circle cx="32" cy="15" r="2.2" fill="url(#rim)"/>
+</svg>

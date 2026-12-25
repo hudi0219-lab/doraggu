@@ -1,0 +1,2421 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>도라꾸 디아2 툴킷</title>
+
+<!-- ===== SEO ===== -->
+<meta name="description" content="도라꾸 디아2 툴킷 — 디아2 레저렉션 레더 16기 · 3.4 패치 기준 패캐·패힛 프레임, 빌드, 룬워드 33종, 재료(잼드 방지), 줍줍(매직·레어), 길찾기, 속박몹, 득템기록을 한 화면에. 설치 없이 무료, 홈 화면·바탕화면 앱처럼 설치 가능.">
+<meta name="keywords" content="디아2, 디아블로2 레저렉션, 패캐, 패힛, 프레임 계산기, 룬워드, 잼드, 줍줍, 길찾기, 속박몹, 악마술사, 도라꾸">
+<meta name="author" content="도라꾸">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#101114">
+<meta name="application-name" content="도라꾸 디아2 툴킷">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="도라꾸 툴킷">
+<link rel="canonical" href="https://hudi0219-lab.github.io/dorakku-d2r-toolkit/">
+
+<!-- ===== Open Graph / Twitter ===== -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="도라꾸 디아2 툴킷">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="도라꾸 디아2 툴킷 — 디아2 필수 정보 8탭 한 화면">
+<meta property="og:description" content="패캐·패힛 프레임, 빌드, 룬워드, 재료(잼드 방지), 줍줍, 길찾기, 속박몹, 득템기록까지. 무료 웹 툴킷, 바탕화면·홈 화면 앱 설치 가능.">
+<meta property="og:url" content="https://hudi0219-lab.github.io/dorakku-d2r-toolkit/">
+<meta property="og:image" content="https://hudi0219-lab.github.io/dorakku-d2r-toolkit/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="도라꾸 디아2 툴킷">
+<meta name="twitter:description" content="디아2 필수 정보 8탭 한 화면 — 무료 웹 툴킷">
+<meta name="twitter:image" content="https://hudi0219-lab.github.io/dorakku-d2r-toolkit/icon-512.png">
+
+<!-- ===== PWA ===== -->
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+<!-- ===== AdSense (수익화할 때만 주석을 풀고 ca-pub-... / data-ad-client 값을 넣으세요) =====
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #EEF0F3;
+    --text: #111214;
+    --quiet: #646973;
+    --faint: #9298A3;
+    --key: #111214;
+    --on-key: #FFFFFF;
+    --ok: #15803D;
+    --ok-bg: #DCFCE7;
+    --warn: #B45309;
+    --warn-bg: #FEF3C7;
+    --bad: #B91C1C;
+    --bad-bg: #FEE2E2;
+    --accent: #C2410C;
+    --accent-bg: #FFEDD5;
+    --radius-card: 20px;
+    --radius-inner: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgb(255 255 255 / .08);
+      --text: #F4F5F7;
+      --quiet: #B2B7C2;
+      --faint: #787E8B;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --ok: #4ADE80;
+      --ok-bg: rgb(74 222 128 / .14);
+      --warn: #FBBF24;
+      --warn-bg: rgb(251 191 36 / .14);
+      --bad: #F87171;
+      --bad-bg: rgb(248 113 113 / .14);
+      --accent: #FB923C;
+      --accent-bg: rgb(251 146 60 / .16);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px 16px calc(92px + env(safe-area-inset-bottom));
+  }
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 2px 14px;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .ver {
+    font-size: 12px;
+    color: var(--quiet);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* Navigation Tabs */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--card);
+    padding: 5px;
+    border-radius: 16px;
+    margin-bottom: 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    min-width: 0;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  @media (min-width: 720px) {
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      overflow-x: visible;
+    }
+  }
+  .tab {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--quiet);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    transition: transform 120ms ease-out, background-color 140ms ease-out, color 140ms ease-out;
+  }
+  .tab:active { transform: scale(.97); }
+  .tab[aria-selected="true"] {
+    background: var(--key);
+    color: var(--on-key);
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .sub {
+    font-size: 13px;
+    color: var(--quiet);
+    font-weight: 400;
+  }
+
+  /* Grid layout on wider screens */
+  @media (min-width: 720px) {
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    .two-col > .card { margin-bottom: 0; }
+    .rw-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+  }
+
+  /* Chips */
+  .chips {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips.wrap-chips {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+  .chip {
+    appearance: none;
+    border: 0;
+    background: var(--fill);
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    flex: 0 0 auto;
+    transition: transform 120ms ease-out, background-color 140ms ease-out, color 140ms ease-out;
+  }
+  .chip:active { transform: scale(.97); }
+  .chip.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+
+  /* Controls */
+  .field-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .input, select.input {
+    appearance: none;
+    border: 0;
+    background: var(--fill);
+    color: var(--text);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    min-height: 46px;
+    padding: 0 14px;
+    border-radius: var(--radius-inner);
+    width: 100%;
+    min-width: 0;
+    outline: none;
+  }
+  .input:focus {
+    box-shadow: 0 0 0 2px var(--key);
+  }
+  .input::placeholder { color: var(--faint); font-weight: 400; }
+  .num-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+  }
+  .num-wrap .unit {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--quiet);
+    font-size: 13px;
+    font-weight: 600;
+    pointer-events: none;
+  }
+  .num-wrap .input { padding-right: 36px; }
+  .quick-btns {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .qbtn {
+    appearance: none;
+    border: 0;
+    background: var(--fill);
+    color: var(--quiet);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    min-height: 36px;
+    padding: 0 11px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .qbtn:active { transform: scale(.96); }
+
+  /* Result hero */
+  .hero {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: var(--fill);
+    margin-bottom: 14px;
+  }
+  .hero-main {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .hero-main span {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--quiet);
+    margin-left: 3px;
+  }
+  .hero-right {
+    text-align: right;
+    font-size: 13px;
+    color: var(--quiet);
+    line-height: 1.4;
+  }
+  .hero-right strong {
+    color: var(--text);
+    font-weight: 700;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .badge.ok { background: var(--ok-bg); color: var(--ok); }
+  .badge.warn { background: var(--warn-bg); color: var(--warn); }
+  .badge.bad { background: var(--bad-bg); color: var(--bad); }
+  .badge.accent { background: var(--accent-bg); color: var(--accent); }
+  .badge.neutral { background: var(--fill); color: var(--quiet); }
+
+  /* Frame bar / table */
+  .bp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
+    gap: 6px;
+  }
+  .bp-cell {
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 9px 6px;
+    text-align: center;
+    cursor: pointer;
+    border: 0;
+    font: inherit;
+    color: var(--text);
+    transition: transform 120ms ease-out;
+  }
+  .bp-cell:active { transform: scale(.96); }
+  .bp-cell .pct {
+    font-size: 15px;
+    font-weight: 800;
+    display: block;
+  }
+  .bp-cell .frm {
+    font-size: 12px;
+    color: var(--quiet);
+    display: block;
+    margin-top: 2px;
+  }
+  .bp-cell.hit {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .bp-cell.hit .frm { color: var(--on-key); opacity: .75; }
+  .bp-cell.next {
+    box-shadow: 0 0 0 2px var(--accent) inset;
+  }
+
+  .tip-line {
+    margin: 12px 2px 0;
+    font-size: 13px;
+    color: var(--quiet);
+    line-height: 1.5;
+  }
+
+  /* Runeword cards */
+  .rw-list { display: grid; gap: 10px; }
+  .rw-card {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 15px 16px;
+  }
+  .rw-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .rw-name {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .rw-en {
+    font-size: 12px;
+    color: var(--quiet);
+    font-weight: 500;
+    margin-left: 5px;
+  }
+  .rw-order {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-bg);
+    padding: 6px 10px;
+    border-radius: 10px;
+    display: inline-block;
+    margin: 4px 0 8px;
+  }
+  .rw-opts {
+    font-size: 13px;
+    color: var(--quiet);
+    line-height: 1.55;
+    margin: 0;
+  }
+  .rw-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  /* Drop log */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .stat-box {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 14px 12px;
+    text-align: center;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--quiet);
+    margin-bottom: 4px;
+  }
+  .stat-val {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .stat-val small {
+    font-size: 12px;
+    color: var(--quiet);
+    font-weight: 600;
+    margin-left: 2px;
+  }
+
+  .btn-primary {
+    appearance: none;
+    border: 0;
+    background: var(--key);
+    color: var(--on-key);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    min-height: 46px;
+    padding: 0 18px;
+    border-radius: var(--radius-inner);
+    cursor: pointer;
+    width: 100%;
+    transition: transform 120ms ease-out;
+  }
+  .btn-primary:active { transform: scale(.98); }
+
+  .log-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .log-form-grid .full { grid-column: 1 / -1; }
+
+  .log-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+  }
+  .log-item + .log-item {
+    margin-top: 2px;
+  }
+  .log-left { min-width: 0; flex: 1; }
+  .log-name {
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .log-meta {
+    font-size: 12px;
+    color: var(--quiet);
+    margin-top: 3px;
+  }
+  .log-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+  }
+  .log-price {
+    font-size: 14px;
+    font-weight: 800;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .status-btn {
+    appearance: none;
+    border: 0;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    min-height: 36px;
+    padding: 0 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .status-btn:active { transform: scale(.96); }
+  .del-btn {
+    appearance: none;
+    border: 0;
+    background: var(--fill);
+    color: var(--quiet);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    min-width: 36px;
+    min-height: 36px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .del-btn.confirm {
+    background: var(--bad-bg);
+    color: var(--bad);
+    padding: 0 10px;
+  }
+
+  .empty {
+    text-align: center;
+    color: var(--quiet);
+    font-size: 14px;
+    padding: 28px 12px;
+  }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--faint);
+    padding: 18px 8px 4px;
+    line-height: 1.5;
+  }
+  .prompt-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 16px;
+    margin-top: 8px;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  /* Build guide cards */
+  .build-list { display: grid; gap: 12px; }
+  .build-card {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 16px 18px;
+  }
+  .build-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .build-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .build-summary {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: var(--quiet);
+    line-height: 1.45;
+  }
+  .build-section {
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 11px 13px;
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .build-label {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 4px;
+    display: block;
+  }
+  .build-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px 10px;
+  }
+  @media (min-width: 720px) {
+    .build-stats { grid-template-columns: repeat(4, 1fr); }
+  }
+  .build-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+  .jump-btn {
+    appearance: none;
+    border: 0;
+    background: var(--key);
+    color: var(--on-key);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .jump-btn:active { transform: scale(.97); }
+
+  /* Farming / Pickup guide cards */
+  .badge-magic {
+    background: #DBEAFE;
+    color: #1D4ED8;
+  }
+  .badge-rare {
+    background: #FEF3C7;
+    color: #B45309;
+  }
+  .badge-charm {
+    background: #EDE9FE;
+    color: #6D28D9;
+  }
+  @media (prefers-color-scheme: dark) {
+    .badge-magic { background: rgb(59 130 246 / .2); color: #93C5FD; }
+    .badge-rare { background: rgb(245 158 11 / .2); color: #FCD34D; }
+    .badge-charm { background: rgb(139 92 246 / .22); color: #C4B5FD; }
+  }
+  .pick-list { display: grid; gap: 12px; }
+  @media (min-width: 720px) {
+    .pick-list { grid-template-columns: 1fr 1fr; }
+  }
+  .pick-card {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 16px 18px;
+  }
+  .pick-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .pick-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .pick-base {
+    font-size: 12.5px;
+    color: var(--quiet);
+    margin: 0 0 10px;
+  }
+  .pick-must {
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+  .pick-note {
+    font-size: 12.5px;
+    color: var(--quiet);
+    line-height: 1.5;
+    margin: 0;
+  }
+  .pick-skip {
+    font-size: 12px;
+    color: var(--bad);
+    margin: 6px 0 0;
+    line-height: 1.45;
+  }
+  .pick-tip-box {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .pick-tip-box strong { color: var(--accent); }
+
+  /* Quest / Waypoint guide cards */
+  .wp-card {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 16px 18px;
+    margin-bottom: 12px;
+  }
+  .wp-act-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .wp-act-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .wp-reward-box {
+    background: var(--ok-bg);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .wp-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 10px 0;
+    border-top: 1px solid var(--fill);
+  }
+  .wp-row:first-child { border-top: 0; padding-top: 2px; }
+  .wp-name {
+    font-size: 14px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .wp-dir {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .wp-dir .key-dir {
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .wp-sub {
+    font-size: 12px;
+    color: var(--quiet);
+    line-height: 1.45;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>도라꾸 디아2 툴킷</h1>
+    <div class="ver">래더 16기 · 3.4 패치 기준</div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="도구 선택">
+    <button class="tab" role="tab" id="tab-btn-bp" aria-selected="true" data-tab="bp">프레임</button>
+    <button class="tab" role="tab" id="tab-btn-build" aria-selected="false" data-tab="build">빌드</button>
+    <button class="tab" role="tab" id="tab-btn-rw" aria-selected="false" data-tab="rw">룬워드</button>
+    <button class="tab" role="tab" id="tab-btn-base" aria-selected="false" data-tab="base">재료</button>
+    <button class="tab" role="tab" id="tab-btn-pick" aria-selected="false" data-tab="pick">줍줍</button>
+    <button class="tab" role="tab" id="tab-btn-wp" aria-selected="false" data-tab="wp">길찾기</button>
+    <button class="tab" role="tab" id="tab-btn-bd" aria-selected="false" data-tab="bd">속박몹</button>
+    <button class="tab" role="tab" id="tab-btn-log" aria-selected="false" data-tab="log">득템기록</button>
+  </nav>
+
+  <!-- TAB 1: BREAKPOINTS -->
+  <section class="panel active" id="panel-bp">
+    <div class="card">
+      <div class="card-title">
+        <span>직업 선택</span>
+        <span class="sub" id="bp-class-note">강령술사·성기사와 동일 표</span>
+      </div>
+      <div class="chips wrap-chips" id="class-chips"></div>
+    </div>
+
+    <div class="two-col">
+      <!-- FCR -->
+      <div class="card">
+        <div class="card-title">
+          <span>시전 속도 (패캐 · FCR)</span>
+          <span class="sub">1초 = 25프레임</span>
+        </div>
+        <div class="field-row">
+          <div class="num-wrap">
+            <input type="number" inputmode="numeric" min="0" max="300" class="input" id="fcr-input" value="125" placeholder="0">
+            <span class="unit">%</span>
+          </div>
+          <select class="input" id="fcr-mode" style="width:auto; display:none;">
+            <option value="normal">일반 스킬</option>
+            <option value="lightning">번개·연쇄번개</option>
+          </select>
+        </div>
+        <div class="quick-btns" id="fcr-quick"></div>
+        <div class="hero">
+          <div class="hero-main" id="fcr-frame">9<span>프레임</span></div>
+          <div class="hero-right" id="fcr-info">초당 <strong>2.78회</strong><br>최대 구간 달성</div>
+        </div>
+        <div class="bp-grid" id="fcr-grid"></div>
+        <p class="tip-line" id="fcr-tip"></p>
+      </div>
+
+      <!-- FHR -->
+      <div class="card">
+        <div class="card-title">
+          <span>타격 회복 (패힛 · FHR)</span>
+          <span class="sub">맞고 버티는 시간</span>
+        </div>
+        <div class="field-row">
+          <div class="num-wrap">
+            <input type="number" inputmode="numeric" min="0" max="500" class="input" id="fhr-input" value="86" placeholder="0">
+            <span class="unit">%</span>
+          </div>
+          <select class="input" id="fhr-mode" style="width:auto; display:none;">
+            <option value="normal">일반 무기</option>
+            <option value="1hs">한손 휘두르기</option>
+          </select>
+        </div>
+        <div class="quick-btns" id="fhr-quick"></div>
+        <div class="hero">
+          <div class="hero-main" id="fhr-frame">6<span>프레임</span></div>
+          <div class="hero-right" id="fhr-info"><strong>0.24초</strong><br>다음 152%</div>
+        </div>
+        <div class="bp-grid" id="fhr-grid"></div>
+        <p class="tip-line">구간 사이의 수치는 효과가 없어요. 칸을 누르면 해당 수치로 바로 채워져요.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px;">
+      <div class="card-title">
+        <span>공속·막기 속도 빠른 메모</span>
+        <span class="sub">핵심만 요약</span>
+      </div>
+      <p class="tip-line" style="margin-top:0;">
+        <strong>악마술사</strong> 막기 속도(FBR): 0%→11f · 6%→10f · 13%→9f · 20%→8f · 32%→7f · 52%→6f · 86%→5f.<br>
+        <strong>공격 속도(IAS)</strong>는 무기 기본 속도(WSM)·파나/버스트·쌍수 여부에 따라 달라져서, <strong>심연·메아리·화염 악마술사</strong>는 패캐만 챙기면 됩니다.<br>
+        <strong>스왑(W)</strong>했을 때 소집(CtA) + 영혼 모너크 기준 패캐는 별도로 적용돼요.
+      </p>
+    </div>
+  </section>
+
+  <!-- TAB 2: BUILDS & SKILLS -->
+  <section class="panel" id="panel-build">
+    <div class="card">
+      <div class="field-row" style="margin-bottom:10px;">
+        <input type="search" class="input" id="build-search" placeholder="빌드명, 직업, 장비 검색 (예: 심연, 자벨마, 탈셋)">
+      </div>
+      <div class="chips" id="build-cats"></div>
+      <div class="sub" id="build-count" style="margin-top:10px;"></div>
+    </div>
+    <div class="build-list" id="build-list"></div>
+  </section>
+
+  <!-- TAB 3: RUNEWORDS -->
+  <section class="panel" id="panel-rw">
+    <div class="card">
+      <div class="field-row" style="margin-bottom:10px;">
+        <input type="search" class="input" id="rw-search" placeholder="룬워드명, 룬(조드·베르·샤엘), 옵션 검색">
+      </div>
+      <div class="chips" id="rw-cats"></div>
+      <div class="sub" id="rw-count" style="margin-top:10px;"></div>
+    </div>
+    <div class="rw-grid rw-list" id="rw-list"></div>
+  </section>
+
+  <!-- TAB 4: RUNEWORD BASE & GEMMED PREVENTION -->
+  <section class="panel" id="panel-base">
+    <div class="pick-tip-box">
+      <strong>룬 박기 전 3초 체크!</strong><br>
+      ① <strong>회색(일반·고급·에테)</strong>인지 확인 · ② <strong>소켓 수 딱 맞는지</strong> 확인 · ③ <strong>무기 종류(통찰은 창 불가!)</strong> 확인
+    </div>
+    <div class="card" style="padding:14px 16px;">
+      <div class="chips" id="base-tabs"></div>
+    </div>
+    <div id="base-content"></div>
+  </section>
+
+  <!-- TAB 5: MUST-PICKUP MAGIC / RARE GUIDE -->
+  <section class="panel" id="panel-pick">
+    <div class="pick-tip-box">
+      <strong>초보 1줄 원칙</strong>: 매직 부츠·벨트·일반 투구는 거의 패스해도 OK! 대신 <strong>써클릿·장갑·반지·목걸이·직업 전용템(고서/방패/클러/뚜껑)·참·주얼</strong>은 상점 팔기 전 꼭 감정해 보세요.
+    </div>
+    <div class="card">
+      <div class="field-row">
+        <input type="search" class="input" id="pick-search" placeholder="아이템·옵션 검색 (예: 쌍패, 자벨, 20패캐, 고서, 앰플)">
+      </div>
+      <div class="chips" id="pick-rarity" style="margin-bottom:8px;"></div>
+      <div class="chips" id="pick-cats"></div>
+      <div class="sub" id="pick-count" style="margin-top:10px;"></div>
+    </div>
+    <div class="pick-list" id="pick-list"></div>
+  </section>
+
+  <!-- TAB 5: QUESTS & WAYPOINT DIRECTIONS -->
+  <section class="panel" id="panel-wp">
+    <div class="pick-tip-box">
+      <strong>핵심 3대 공식만 외우기!</strong><br>
+      · <strong>백작(잊힌 탑)</strong>: 전 층 <strong>캐릭터 왼쪽</strong><br>
+      · <strong>안다리엘(지하묘지 2층) · 바알(세계석 2층)</strong>: <strong>오른쪽</strong><br>
+      · <strong>메피스토(증오의 억류지 2층)</strong>: <strong>왼쪽</strong>
+    </div>
+    <div class="card" style="padding:14px 16px;">
+      <div class="chips" id="wp-acts"></div>
+    </div>
+    <div id="wp-list"></div>
+  </section>
+
+  <!-- TAB 6: WARLOCK BIND DEMON GUIDE -->
+  <section class="panel" id="panel-bd">
+    <div class="pick-tip-box">
+      <strong>3.2+ / 3.4 패치 핵심 변경</strong><br>
+      · 속박 오라 5종 고정 치환 (<strong>광신 · 집중 · 신성한 빙결 · 가시 · 원기</strong>)<br>
+      · 정예 악마는 <strong>직접 찍은 하드포인트</strong> 필요 (용사 10 · 고유 15 · 슈퍼유니크 20)<br>
+      · <strong>소집(전투 명령)</strong>을 걸면 속박 악마 오라 레벨도 <strong>+1</strong> 상승!
+    </div>
+    <div class="card" style="padding:14px 16px;">
+      <div class="chips" id="bd-tabs"></div>
+    </div>
+    <div id="bd-content"></div>
+  </section>
+
+  <!-- TAB 7: DROP LOG -->
+  <section class="panel" id="panel-log">
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-label">등록 건수</div>
+        <div class="stat-val" id="stat-count">0<small>건</small></div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">판매중</div>
+        <div class="stat-val" id="stat-selling">0<small>P</small></div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">판매완료</div>
+        <div class="stat-val" id="stat-sold">0<small>P</small></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>새 득템·판매 기록 추가</span>
+        <span class="sub">자동 저장</span>
+      </div>
+      <div class="log-form-grid">
+        <input type="text" class="input full" id="log-name" placeholder="아이템명 (예: 자룬 1개, 에테 4솟 쓰레셔)">
+        <input type="number" inputmode="numeric" class="input" id="log-price" placeholder="가격 (P)">
+        <select class="input" id="log-server">
+          <option value="래더">악군 래더</option>
+          <option value="스탠">스탠다드</option>
+        </select>
+        <input type="text" class="input" id="log-place" placeholder="어디서? (트빈·카생·공역)">
+        <select class="input" id="log-status">
+          <option value="selling">판매중</option>
+          <option value="keep">보관중</option>
+          <option value="sold">판매완료</option>
+        </select>
+      </div>
+      <button class="btn-primary" id="log-add-btn">기록 추가</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>내 득템 목록</span>
+        <span class="sub">상태 버튼 눌러서 전환</span>
+      </div>
+      <div id="log-list"></div>
+      <div style="text-align:center;">
+        <a class="prompt-link" href="prompt:도라꾸 디아2 툴킷 득템 기록장 보고 시세 정리해 줘">피클에게 시세 정리 요청하기</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    수치는 디아2 레저렉션 3.4 패치(래더 16기) 기준이에요.<br>
+    기록장에 넣은 내용은 이 미니앱에 자동 저장돼요.
+  </footer>
+</div>
+
+<script>
+(function () {
+  // ===== DATA: BREAKPOINTS (Patch 3.4 / Season 16 verified) =====
+  const CLASSES = [
+    {
+      id: 'warlock', name: '악마술사', note: '강령술사·성기사와 동일 표',
+      fcr: [[0,15],[9,14],[18,13],[30,12],[48,11],[75,10],[125,9]],
+      fhr: [[0,13],[5,12],[10,11],[16,10],[26,9],[39,8],[56,7],[86,6],[152,5],[377,4]],
+      tip: '초중반 목표 75%(10프레임) · 종결 목표 125%(9프레임). 집착(65)+메피고서(20~30)+마수(20)+스웹(20)이면 125% 돌파!'
+    },
+    {
+      id: 'sorc', name: '원소술사', note: '번개·연쇄번개 별도 표 지원',
+      fcr: [[0,13],[9,12],[20,11],[37,10],[63,9],[105,8],[200,7]],
+      fcrAlt: [[0,19],[7,18],[15,17],[23,16],[35,15],[52,14],[78,13],[117,12],[194,11]],
+      fhr: [[0,15],[5,14],[9,13],[14,12],[20,11],[30,10],[42,9],[60,8],[86,7],[142,6]],
+      tip: '일반/탈셋 목표 105%(8프레임) · 번개/연쇄번개 117%(12프레임) · 극패캐 200%(7프레임).'
+    },
+    {
+      id: 'paladin', name: '성기사', note: '해머딘·피스트딘 기준',
+      fcr: [[0,15],[9,14],[18,13],[30,12],[48,11],[75,10],[125,9]],
+      fhr: [[0,9],[7,8],[15,7],[27,6],[48,5],[86,4],[200,3]],
+      tip: '햄딘 최종 목표 125%(9프레임) · 패힛 48%(5프레임) 또는 86%(4프레임).'
+    },
+    {
+      id: 'necro', name: '강령술사', note: '조폭·본네크 기준',
+      fcr: [[0,15],[9,14],[18,13],[30,12],[48,11],[75,10],[125,9]],
+      fhr: [[0,13],[5,12],[10,11],[16,10],[26,9],[39,8],[56,7],[86,6],[152,5],[377,4]],
+      tip: '일반 목표 75%(10프레임) · 본네크/텔레포팅 최종 125%(9프레임).'
+    },
+    {
+      id: 'assassin', name: '암살자', note: '트랩씬·모자이크 기준',
+      fcr: [[0,16],[8,15],[16,14],[27,13],[42,12],[65,11],[102,10],[174,9]],
+      fhr: [[0,9],[7,8],[15,7],[27,6],[48,5],[86,4],[200,3]],
+      tip: '수수 텔포 기준 65%(11프레임) 또는 102%(10프레임). 덫 설치 속도는 패캐가 아니라 공속(IAS) 영향을 받아요!'
+    },
+    {
+      id: 'amazon', name: '아마존', note: '자벨마·활마 기준',
+      fcr: [[0,19],[7,18],[14,17],[22,16],[32,15],[48,14],[68,13],[99,12],[152,11]],
+      fhr: [[0,11],[6,10],[13,9],[20,8],[32,7],[52,6],[86,5],[174,4]],
+      tip: '수수 자벨마는 보통 68%(13프레임) 또는 스왑 영혼으로 99%(12프레임)를 맞춰요.'
+    },
+    {
+      id: 'barb', name: '야만용사', note: '함성바바·삥바바 기준',
+      fcr: [[0,13],[9,12],[20,11],[37,10],[63,9],[105,8],[200,7]],
+      fhr: [[0,9],[7,8],[15,7],[27,6],[48,5],[86,4],[200,3]],
+      tip: '쌍 위저드/오심 스왑 기준 105%(8프레임)면 소서급 속도로 텔포·함성 가능!'
+    },
+    {
+      id: 'druid', name: '드루이드', note: '인간 폼(엘리드루) 기준',
+      fcr: [[0,18],[4,17],[10,16],[19,15],[30,14],[46,13],[68,12],[99,11],[163,10]],
+      fhr: [[0,13],[5,12],[10,11],[16,10],[26,9],[39,8],[56,7],[86,6],[152,5],[377,4]],
+      fhrAlt: [[0,14],[3,13],[7,12],[13,11],[19,10],[29,9],[42,8],[63,7],[99,6],[174,5]],
+      tip: '엘리드루 목표 99%(11프레임) · 163%(10프레임). 패힛은 99% 맞추면 편해요.'
+    }
+  ];
+
+  // ===== DATA: RUNEWORDS (Season 16 + Reign of the Warlock 5종) =====
+  const RUNEWORDS = [
+    // 악마술사의 군림 DLC 신규 5종
+    { ko:'권위', en:'Authority', cat:'악군 신규', slot:'3솟 갑옷', lv:29, order:'헬 + 샤엘 + 랄', opts:'악마술사 기술 +2 · 피해 +40~60% · 패힛 20% · 화염 저항 +30% · 착용 조건 -15% · 타격 시 독기 사슬 / 피격 시 정신 결계' },
+    { ko:'마녀단', en:'Coven', cat:'악군 신규', slot:'3솟 투구', lv:51, order:'이스트 + 랄 + 이오', opts:'모든 기술 +1 · 패캐 20% · 매찬 26~40% · 화염 저항 +30% · 활력 +10 · 적 처치 시 생명력 +1~5' },
+    { ko:'공허', en:'Void', cat:'악군 신규', slot:'3솟 단검', lv:69, order:'주울 + 조드 + 이스트', opts:'모든 기술 +2 · 패캐 40% · 마법 기술 피해 +10~15% · +1~3 심연 · 올스탯 +8~12 · 매찬 30% · 파괴 불가' },
+    { ko:'경계', en:'Vigilance', cat:'악군 신규', slot:'2솟 방패·마법서', lv:53, order:'돌 + 굴', opts:'달려 10% · 막기 30% · 올레 +25~35 · 생명력/마나 +20~40 · 최대 독저 +5% · 피격 시 화염 고리' },
+    { ko:'의식', en:'Ritual', cat:'악군 신규', slot:'3솟 단검', lv:57, order:'앰 + 샤엘 + 오움', opts:'공속 40% · 피해 +250~320% · 악마 피해 +150~250% · 명중률 +200~260% · 피흡 7% · 안식(시체 소멸)' },
+
+    // 인기 종결 / 범용
+    { ko:'집착', en:'Obsession', cat:'무기', slot:'6솟 지팡이', lv:69, order:'벡스 + 이스트 + 렘 + 돌 + 이오 + 네프', opts:'모든 기술 +4 · 패캐 65% · 패힛 60% · 올레 +60~70 · 최대 생명력 +15~25% · 마나 재생 +15~30% (악마술사 한손 착용 가능!)' },
+    { ko:'수수께끼', en:'Enigma', cat:'갑옷', slot:'3솟 갑옷', lv:65, order:'자 + 아이드 + 베르', opts:'모든 기술 +2 · 순간이동 +1 · 달려 45% · 힘 뻥튀기 · 피해 감소 8% · 매찬(렙당 1%) · 적 처치 시 생명력 +14' },
+    { ko:'무한', en:'Infinity', cat:'무기', slot:'4솟 미늘창·창', lv:63, order:'베르 + 말 + 베르 + 아이스트', opts:'12레벨 선고 오라(저항 대폭 감소) · 강타 40% · 적 번개 저항 -45~55% · 용병 종결 무기' },
+    { ko:'소집', en:'Call to Arms', cat:'무기', slot:'5솟 무기', lv:57, order:'앰 + 랄 + 말 + 이스트 + 오움', opts:'전투 지시(+1~6)·전투 명령(+2~6)·전투의 함성(+1~4) · 스왑 피/마나 뻥 필수템' },
+    { ko:'불사조', en:'Phoenix', cat:'방패·무기', slot:'4솟 방패/무기', lv:65, order:'벡스 + 벡스 + 로 + 자', opts:'10~15레벨 속죄 오라 · 증뎀 +350~400% · 적 화염 저항 -28% · 화염/번개 최대 저항 +5/+10%' },
+    { ko:'참나무의 심장', en:'Heart of the Oak', cat:'무기', slot:'4솟 도리깨·지팡이', lv:55, order:'코 + 벡스 + 풀 + 주울', opts:'모든 기술 +3 · 패캐 40% · 올레 +30~40 · 최대 마나 +15% · 캐스터 국룰 무기(오심)' },
+    { ko:'영혼', en:'Spirit', cat:'무기·방패', slot:'4솟 검·방패', lv:25, order:'탈 + 주울 + 오르트 + 앰', opts:'모든 기술 +2 · 패캐 +25~35% · 패힛 55% · 활력 +22 · 마나 +89~112 (초중반·스왑 최고 가성비)' },
+    { ko:'통찰', en:'Insight', cat:'무기', slot:'4솟 미늘창·지팡이·활', lv:27, order:'랄 + 티르 + 탈 + 솔', opts:'12~17레벨 명상 오라(마나 무한 수급) · 증뎀 +200~260% · 시전 속도 35% · 용병 국룰' },
+    { ko:'슬픔', en:'Grief', cat:'무기', slot:'5솟 검·도끼', lv:59, order:'에드 + 티르 + 로 + 말 + 랄', opts:'피해 +340~400 추가 · 공속 +30~40% · 방어 무시 · 악마 피해 · 근접 종결(고뇌)' },
+    { ko:'인내', en:'Fortitude', cat:'갑옷', slot:'4솟 갑옷', lv:59, order:'엘 + 솔 + 돌 + 로', opts:'증뎀 +300% · 올레 +25~30 · 방어력 +200% · 피격 시 얼음 갑옷 · 용병·물리캐 갑옷' },
+    { ko:'명예의 굴레', en:'Chains of Honor', cat:'갑옷', slot:'4솟 갑옷', lv:63, order:'돌 + 우움 + 베르 + 이스트', opts:'모든 기술 +2 · 올레 +65 · 피해 감소 8% · 피흡 8% · 악마/언데드 추뎀 · 매찬 25%' },
+    { ko:'신념', en:'Faith', cat:'무기', slot:'4솟 활·쇠뇌', lv:65, order:'오움 + 자 + 렘 + 엘드', opts:'12~15레벨 광신 오라 · 모든 기술 +1~2 · 올레 +15 · 활마·활용병 종결' },
+    { ko:'꺼져가는 불길', en:'Flickering Flame', cat:'투구', slot:'3솟 투구', lv:55, order:'네프 + 풀 + 벡스', opts:'화염 기술 +3 · 적 화염 저항 -10~15% · 화염 저항 오라(4~8레벨) · 화염 빌드 필수 투구' },
+    { ko:'초승달', en:'Crescent Moon', cat:'무기', slot:'3솟 검·도끼·미늘창', lv:47, order:'샤엘 + 우움 + 티르', opts:'적 번개 저항 -35% · 공속 20% · 상악 25% · 번개 트랩씬/사신/체라 가성비 무기' },
+    { ko:'역병', en:'Plague', cat:'무기', slot:'3솟 검·손톱·단검', lv:67, order:'참 + 샤엘 + 우움', opts:'13~17레벨 정화 오라 · 모든 기술 +1~2 · 공속 20% · 피격 시 저항 감소' },
+    { ko:'안개', en:'Mist', cat:'무기', slot:'5솟 활·쇠뇌', lv:67, order:'참 + 샤엘 + 굴 + 주울 + 아이스트', opts:'8~12레벨 집중 오라 · 모든 기술 +3 · 관통 100% · 올레 +40 · 활마/용병' },
+
+    // 저항 투구 & 시즌3 (2.6)
+    { ko:'치료', en:'Cure', cat:'투구', slot:'3솟 투구', lv:35, order:'샤엘 + 이오 + 탈', opts:'1레벨 정화 오라(저주·중독 해제) · 중독 시간 -50% · 독저 +40~60% · 용병 생존 종결 투구' },
+    { ko:'방벽', en:'Bulwark', cat:'투구', slot:'3솟 투구', lv:35, order:'샤엘 + 이오 + 솔', opts:'받는 피해 감소 10~15% · 피흡 4~6% · 최대 생명력 +5% · 용병 가성비 투구' },
+    { ko:'접지', en:'Ground', cat:'투구', slot:'3솟 투구', lv:35, order:'샤엘 + 이오 + 오르트', opts:'번개 흡수 10~15% · 번개 저항 +40~60% · 최대 생명력 +5%' },
+    { ko:'담금질', en:'Temper', cat:'투구', slot:'3솟 투구', lv:35, order:'샤엘 + 이오 + 랄', opts:'화염 흡수 10~15% · 화염 저항 +40~60% · 최대 생명력 +5%' },
+    { ko:'화로', en:'Hearth', cat:'투구', slot:'3솟 투구', lv:35, order:'샤엘 + 이오 + 주울', opts:'빙결 안 됨 · 냉기 흡수 10~15% · 냉기 저항 +40~60%' },
+    { ko:'투지', en:'Hustle', cat:'갑옷·무기', slot:'3솟 갑옷/무기', lv:39, order:'샤엘 + 코 + 엘드', opts:'갑옷: 달려 65%·공속 40% / 무기: 1레벨 광신 오라·공속 30% · 맨땅/부캐 꿀템' },
+    { ko:'모자이크', en:'Mosaic', cat:'무기', slot:'3솟 손톱(클로)', lv:53, order:'말 + 굴 + 앰', opts:'무술 기술 +2 · 공속 20% · 마무리 일격 50% 확률 충전 유지(쌍수 시 100%)' },
+    { ko:'탈태', en:'Metamorphosis', cat:'투구', slot:'3솟 드루 전용투구', lv:67, order:'이오 + 참 + 팔', opts:'변신 기술 +5 · 강타 25% · 타격 시 곰/늑대의 표식 · 빙결 안 됨' },
+
+    // 육성 필수
+    { ko:'잠행', en:'Stealth', cat:'갑옷', slot:'2솟 갑옷', lv:17, order:'탈 + 에드', opts:'달려 25% · 패캐 25% · 패힛 25% · 마쟁 15% · 맨땅 1순위 갑옷' },
+    { ko:'학식', en:'Lore', cat:'투구', slot:'2솟 투구', lv:27, order:'오르트 + 솔', opts:'모든 기술 +1 · 마력 +10 · 번개 저항 +30% · 적 처치 시 마나 +2' },
+    { ko:'각운', en:'Rhyme', cat:'방패', slot:'2솟 방패', lv:29, order:'샤엘 + 에드', opts:'빙결 안 됨 · 올레 +25 · 매찬 25% · 막기 확률/속도 증가' },
+    { ko:'배신', en:'Treachery', cat:'갑옷', slot:'3솟 갑옷', lv:43, order:'샤엘 + 주울 + 렘', opts:'공속 45% · 패힛 20% · 피격 시 15레벨 흐리기(올레 +60 · 물피감 15%)' }
+  ];
+
+  // ===== DATA: BUILDS & SKILLS (Patch 3.4 / Season 16) =====
+  const BUILDS = [
+    {
+      clsId:'warlock', cls:'악마술사', name:'심연 악마술사', tag:'입문·올라운드', fcr:125, fhr:86,
+      summary:'마법 피해라 면역에 거의 안 막히고, 끌어당기기 덕분에 생존력이 압도적인 1순위 빌드.',
+      stats:{ str:'장비 착용치', dex:'0', vit:'남는 전부 올인', ene:'0 (통찰 용병)' },
+      skills:'[마스터 20] 심연 · 독기 사슬 · 독기 볼트 (상호 시너지)\n[필수 1] 향상된 엔트로피 · 인장: 죽음 · 인장: 무기력 · 주술: 흡수 · 소모 · 파멸자 소환\n[추천] 악마 숙련 버프 포함 10(악마 3마리), 남는 포인트는 소모 또는 피의 맹세',
+      gear:'가성비: 집착 · 메피스토의 고문서 · 샤코 · 수수께끼 · 마수 · 스웹 · 마라 · 새총+조던 · 망령걸음\n종결: 공허(3심연 단검) · 우움/우버주얼 메피고서 · 기드벨트 · 쌍 오팔맥/새총\n용병: 2막 기도/위세 (통찰 · 치료 · 배신/명굴)',
+      play:'파멸자 소환 → 소모(마법 증뎀+20%, 마깍-10%) 버프 유지 → 인장: 죽음 → 심연 → 독기 사슬'
+    },
+    {
+      clsId:'warlock', cls:'악마술사', name:'물리 메아리 악마술사', tag:'인기 주력', fcr:125, fhr:56,
+      summary:'근접 무기를 들지만 시전(패캐)으로 메아리를 10발 날리는 원거리 물리 빌드. 공속이 아니라 패캐!',
+      stats:{ str:'남는 전부(피해↑)', dex:'명중률 8,000~10,000', vit:'피통 2,500~3,500', ene:'마나 600 선' },
+      skills:'[마스터 20] 메아리치는 타격 · 거울상 칼날 · 칼날 이동\n[필수 1] 주술: 재앙 · 인장: 무기력 · 소모 · 악마 숙련 10(버프 포함)\n[남는 포인트] 공중부양 숙련 (또는 소모)',
+      gear:'시작: 에테 통찰(파르티잔↑) · 호라존 세트 · 스웹 · 쌍 패캐링\n완성: 수수께끼 · 메피고서(우움) · 안수 · 망령걸음 · 마라 · 물리파괴참\n용병: 2막 위세 + 긍지 · 치료 · 인내/명굴',
+      play:'속박 악마는 피해 증폭(앰플) 붙은 놈으로! 공속(IAS) 필요 없고 75% → 125% 패캐만 맞추세요.'
+    },
+    {
+      clsId:'warlock', cls:'악마술사', name:'화염(종말) 악마술사', tag:'고점 1위', fcr:125, fhr:56,
+      summary:'화염 파괴참이 필수지만 장비가 모이면 악마술사 중 가장 화력이 폭발하는 광역 빌드.',
+      stats:{ str:'장비 착용치', dex:'0', vit:'남는 전부 올인', ene:'장비 포함 800~1,500' },
+      skills:'[마스터 20] 종말 · 화염 파도 · 화염 고리\n[필수 1] 인장: 무기력 · 인장: 죽음 · 주술: 흡수 · 오염된 자/파멸자 소환 · 악마 속박\n[남는 포인트] 악마 숙련(함성 포함 10) + 소모',
+      gear:'가성비: 집착 · 꺼져가는 불길 · 아르스 알디아볼로스 · 수수께끼 · 마수 · 스웹 · 마라 · 화염파괴참\n종결: 망송의 가르침 · 3혼돈 20패캐 2솟 써클릿 · 쌍 조던/오팔맥\n용병: 2막 기도/위세 (통찰 → 무한 · 치료 · 명굴/인내)',
+      play:'오염된 자 소환 → 소모 버프 유지 후 종말(1.8초 쿨) + 화염 파도 연계!'
+    },
+    {
+      clsId:'warlock', cls:'악마술사', name:'소환(속박) 악마술사', tag:'손 편함', fcr:75, fhr:39,
+      summary:'강력한 악마를 속박해 대신 싸우게 하는 초편안 빌드. 1인방·복귀 유저에게 딱!',
+      stats:{ str:'장비 착용치', dex:'0', vit:'남는 전부 올인', ene:'0 (통찰 용병)' },
+      skills:'[마스터 20] 악마 속박 · 악마 숙련 · 죽음의 징표 · 포식\n[필수 1] 인장: 무기력 · 인장: 죽음 · 소모\n[운영] 몹 많은 곳은 염소인간+파멸자, 보스는 염소인간 2마리 추천',
+      gear:'시작: 영혼(검·방패) · 권위(갑옷) · 패캐 75%\n완성: 집착 · 수수께끼 · 메피고서 · 스웹 · 마라 · 혼돈/소환참\n용병: 2막 위세 (통찰 → 무한 · 치료 · 명굴)',
+      play:'저주받음·오라 붙은 정예 악마를 속박해 앞세우고 편하게 전리품만 주우면 돼요.'
+    },
+    {
+      clsId:'sorc', cls:'원소술사', name:'블리자드(냉기) 소서', tag:'맨땅 1순위', fcr:105, fhr:60,
+      summary:'장비 없이도 메피·안다·고대 하수도를 썰어버리는 시즌 초 부동의 앵벌 캐릭터.',
+      stats:{ str:'모너크 156', dex:'0', vit:'남는 전부 올인', ene:'0 (통찰 용병)' },
+      skills:'[마스터 20] 눈보라(블리자드) · 얼음 살 · 얼음 작렬 · 빙하 가시\n[필수 1] 염력 · 순간이동 · 전자기장 · 온기 · 얼어붙은 갑옷\n[냉기 숙련] 장비 포함 27~32레벨(냉깎 -150~175%) 맞춤',
+      gear:'가성비: 망울(신오브)/영혼 · 샤코 · 구교복 · 영혼 모너크 · 마수 · 배추 · 금박허리띠\n완성: 죽음의 깊이 · 밤날개 · 수수께끼/명굴 · 냉기파괴참\n용병: 2막 신성한 빙결/기도 (통찰 · 치료 · 배신/인내)',
+      play:'순간이동으로 거리 벌리고 눈보라 떨어뜨린 뒤 쿨타임에 얼음 작렬 연사!'
+    },
+    {
+      clsId:'sorc', cls:'원소술사', name:'탈셋 / 번개 소서', tag:'올라운드 파밍', fcr:105, fhr:86,
+      summary:'가성비 좋게 전 지역을 도는 탈셋 세팅. 번개·연쇄번개는 패캐 117%를 챙겨야 빨라요.',
+      stats:{ str:'모너크 156', dex:'0', vit:'남는 전부 올인', ene:'0' },
+      skills:'[번개 기준 마스터 20] 번개 · 연쇄 번개 · 번개 숙련 · 번개 줄기\n[필수 1] 염력 · 순간이동 · 전자기장 · 온기\n[남는 포인트] 노바(번개 파장)',
+      gear:'가성비: 탈 라샤 풀세트(목걸이·갑옷·벨트·무기·투구) · 영혼 모너크(35패캐) · 마수 · 쌍 패캐/매찬링\n종결: 다뎀 · 초승달/엘드리치 · 수수께끼 · 번개파괴참\n용병: 2막 기도 (무한 · 치료 · 인내/명굴)',
+      play:'일반 스킬은 105%(8프레임), 번개·연쇄번개 주력은 117%(12프레임)를 꼭 넘기세요.'
+    },
+    {
+      clsId:'paladin', cls:'성기사', name:'해머딘 (축복받은 망치)', tag:'전통 국밥', fcr:125, fhr:48,
+      summary:'마법 면역이 거의 없어 전 액트·카생·바알을 안정적으로 도는 클래식 최강 올라운더.',
+      stats:{ str:'장비 착용치', dex:'신성한 방패 후 블럭 75%', vit:'남는 전부 올인', ene:'0' },
+      skills:'[마스터 20] 축복받은 망치 · 집중 · 축복받은 조준 · 원기\n[필수 1] 구원 · 속죄 · 돌진\n[남는 포인트] 신성한 방패',
+      gear:'가성비: 영혼 검/방패 · 구교복 · 샤코 · 마수 · 스웹 · 배추 · 마라\n종결: 참나무의 심장(오심) · 수수께끼 · 자카룸/영혼 세타 · 조던\n용병: 2막 기도/신성한 빙결 (통찰 · 치료 · 인내)',
+      play:'집중 오라 켜고 몹 바로 아래(6시~7시 방향) 붙어서 망치 돌리면 100% 적중!'
+    },
+    {
+      clsId:'amazon', cls:'아마존', name:'자벨마 (번개 격노)', tag:'카생·카우 최강', fcr:68, fhr:52,
+      summary:'카우방·혼돈의 성역·바알 몹 떼를 창 한 방에 화면째 지워버리는 압도적 광역 딜러.',
+      stats:{ str:'모너크 156', dex:'타이탄 착용치(109↑)', vit:'남는 전부 올인', ene:'0' },
+      skills:'[마스터 20] 번개의 격노 · 전류의 일격 · 번개 일격 · 번개 줄기\n[필수 1] 회피 3종 · 발키리(선택) · 관통(장비 포함 9레벨=69%+ 관통벨트)\n[남는 포인트] 번개 일격 시너지',
+      gear:'핵심: 타이탄(에테 추천) · 불사조/영혼 모너크 · 다뎀 · 수수께끼 · 2투창 20공속 장갑 · 관통벨트(면도칼) · 대군주 · 칠흑 서리\n용병: 2막 위세/기도 (무한 · 치료 · 명굴/인내)',
+      play:'불사조 속죄 오라 덕분에 마나·피 걱정 끝! 20공속+관통벨트 조합이 핵심이에요.'
+    },
+    {
+      clsId:'assassin', cls:'암살자', name:'화염 트랩씬', tag:'화깎 폭발', fcr:65, fhr:48,
+      summary:'수수+불사조가 있다면 화깎을 중첩시켜 엄청난 타격감과 광역 화력을 뽑는 세팅.',
+      stats:{ str:'모너크 156', dex:'프레일 35 (페블 136)', vit:'남는 전부 올인', ene:'0' },
+      skills:'[정석 마스터 20] 화염 작렬 · 불의 파동 · 지옥불의 파동 · 죽음 파수기\n[필수 1] 손톱 숙련 · 폭발적인 속도 · 흐리기\n[참고] 극화깎 세팅은 죽음 파수기 1 + 번개 파수기 20',
+      gear:'정석: 오심 · 불사조 모너크 · 꺼져가는 불길 · 수수께끼 · 마수 · 스웹 · 화염파괴참 · 덫피참\n극화깎(DLC): 지옥 파수구 · 6솟 화깎 페블 · 호라존 2세트(장갑+부츠) · 쌍 화맥링\n용병: 2막 위세/기도 (무한 · 치료 · 명굴)',
+      play:'덫 설치 속도는 패캐가 아니라 공속(IAS)! 텔레포트 프레임(65%/102%)과 따로 보세요.'
+    },
+    {
+      clsId:'assassin', cls:'암살자', name:'번개 트랩씬', tag:'가성비·리필 편함', fcr:65, fhr:48,
+      summary:'일직선 긴 사거리와 긴 유지 시간 덕분에 손이 덜 가고 자벨마 템과 호환이 좋아요.',
+      stats:{ str:'모너크 156', dex:'무기 착용치', vit:'남는 전부 올인', ene:'0' },
+      skills:'[마스터 20] 번개 파수기 · 죽음 파수기 · 감전 그물 · 번개 줄기 파수기\n[필수 1] 폭발적인 속도 · 흐리기 · 그림자 달인(선택)',
+      gear:'핵심: 초승달(페이즈) · 불사조/영혼 모너크 · 다뎀 · 수수께끼 · 스웹 · 마수/20공속 레지장갑 · 번개파괴참\n용병: 2막 기도/위세 (무한 · 치료 · 명굴)',
+      play:'번개 파수기 4개 + 죽음 파수기 1개 깔아 두면 알아서 시폭으로 싹 정리!'
+    },
+    {
+      clsId:'necro', cls:'강령술사', name:'조폭네크 (소환+시폭)', tag:'안정감 최고', fcr:75, fhr:56,
+      summary:'해골 떼와 용병이 몸빵을 서고, 시체 폭발로 화면 전체를 날려버리는 편안한 빌드.',
+      stats:{ str:'장비 착용치', dex:'0', vit:'남는 전부 올인', ene:'0' },
+      skills:'[마스터 20] 해골 되살리기 · 해골 숙련 · 시체 폭발\n[필수 1] 피해 증폭 · 노화 · 점토 골렘 · 골렘 숙련 · 소환 저항 · 부활',
+      gear:'가성비: 레오릭의 팔 · 호문쿨루스 · 샤코 · 구교복 · 트랑장 · 마라\n완성: 야수(광신) · 수수께끼 · 영혼 모너크 · 스웹 · 조던\n용병: 2막 위세 (통찰/무한 · 치료 · 인내)',
+      play:'첫 1~2마리만 용병이 잡아 주면 피해 증폭 + 시체 폭발 2~3방에 무리가 통째로 증발!'
+    },
+    {
+      clsId:'barb', cls:'야만용사', name:'삥바바 / 소용돌이 바바', tag:'골드·룬 파밍', fcr:105, fhr:48,
+      summary:'트라빈컬 의회원을 잡고 아이템 발견(시체 뒤지기)으로 룬과 골드를 두 배로 뜯는 전용 파머.',
+      stats:{ str:'장비 착용치', dex:'무기 착용치', vit:'남는 전부 올인', ene:'0' },
+      skills:'[마스터 20] 소용돌이 · 무기 숙련(검/도끼) · 아이템 발견(또는 물약 발견 20)\n[필수 1] 광폭화 · 도약 · 타고난 저항 · 속도 증가 · 전투 지시 20',
+      gear:'핵심: 쌍 슬픔(고뇌) · 수수께끼/웰스 · 아리앗/도둑의 왕관 · 안수 · 금박허리띠 · 대군주 · 왜성 반지\n스왑: 쌍 알리바바/쌍 위저드(105패캐 시체 뒤지기!)',
+      play:'트라빈컬에서 죽인 몹 시체를 스왑하고 뒤지면 일반 캐릭보다 룬 드랍 기대치가 훨씬 높아요.'
+    },
+    {
+      clsId:'druid', cls:'드루이드', name:'엘리드루 (회오리)', tag:'피통 탱커', fcr:99, fhr:99,
+      summary:'회오리 갑옷으로 원소 피해를 흡수하고 물리+냉기 이중 속성으로 안정감 있게 도는 빌드.',
+      stats:{ str:'모너크 156', dex:'0', vit:'남는 전부 올인', ene:'0' },
+      skills:'[마스터 20] 회오리바람 · 회오리 · 허리케인 · 회오리 갑옷\n[필수 1] 참나무 현자 · 곰 소환 · 까마귀 · 늑대',
+      gear:'핵심: 참나무의 심장(오심) · 영혼 모너크 · 잘랄/2드루 패캐 뚜껑 · 수수께끼 · 마수 · 스웹 · 마라\n용병: 2막 위세 (사신의 종소리 노화 발동 · 치료 · 배신/인내)',
+      play:'회오리 갑옷과 참나무 현자를 늘 켜 두고, 사신의 종소리 용병이 붙으면 딜이 2배로 뜁니다.'
+    }
+  ];
+
+  // ===== TAB SWITCHING =====
+  const tabBtns = document.querySelectorAll('.tab');
+  const panels = {
+    bp: document.getElementById('panel-bp'),
+    build: document.getElementById('panel-build'),
+    rw: document.getElementById('panel-rw'),
+    base: document.getElementById('panel-base'),
+    pick: document.getElementById('panel-pick'),
+    wp: document.getElementById('panel-wp'),
+    bd: document.getElementById('panel-bd'),
+    log: document.getElementById('panel-log')
+  };
+  function switchTab(id) {
+    tabBtns.forEach(b => b.setAttribute('aria-selected', b.dataset.tab === id ? 'true' : 'false'));
+    Object.keys(panels).forEach(k => panels[k].classList.toggle('active', k === id));
+    try { sessionStorage.setItem('d2r_active_tab', id); } catch (e) {}
+  }
+  tabBtns.forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+  try {
+    const savedTab = sessionStorage.getItem('d2r_active_tab');
+    if (savedTab && panels[savedTab]) switchTab(savedTab);
+  } catch (e) {}
+
+  // ===== BREAKPOINTS UI =====
+  let activeClass = CLASSES[0];
+  const classChips = document.getElementById('class-chips');
+  const classNote = document.getElementById('bp-class-note');
+  const fcrInput = document.getElementById('fcr-input');
+  const fhrInput = document.getElementById('fhr-input');
+  const fcrMode = document.getElementById('fcr-mode');
+  const fhrMode = document.getElementById('fhr-mode');
+
+  function lookupBP(table, val) {
+    let idx = 0;
+    for (let i = 0; i < table.length; i++) {
+      if (val >= table[i][0]) idx = i;
+    }
+    const cur = table[idx];
+    const next = table[idx + 1] || null;
+    return { idx, pct: cur[0], frames: cur[1], next, wasted: val - cur[0] };
+  }
+
+  function renderBP() {
+    classNote.textContent = activeClass.note;
+    fcrMode.style.display = activeClass.fcrAlt ? 'block' : 'none';
+    fhrMode.style.display = activeClass.fhrAlt ? 'block' : 'none';
+
+    const fcrTable = (activeClass.fcrAlt && fcrMode.value === 'lightning') ? activeClass.fcrAlt : activeClass.fcr;
+    const fhrTable = (activeClass.fhrAlt && fhrMode.value === '1hs') ? activeClass.fhrAlt : activeClass.fhr;
+
+    const fcrVal = Math.max(0, parseInt(fcrInput.value || '0', 10) || 0);
+    const fhrVal = Math.max(0, parseInt(fhrInput.value || '0', 10) || 0);
+
+    const fcrRes = lookupBP(fcrTable, fcrVal);
+    document.getElementById('fcr-frame').innerHTML = fcrRes.frames + '<span>프레임</span>';
+    const cps = (25 / fcrRes.frames).toFixed(2);
+    document.getElementById('fcr-info').innerHTML =
+      '초당 <strong>' + cps + '회</strong><br>' +
+      (fcrRes.next
+        ? '다음 <strong>' + fcrRes.next[0] + '%</strong> (+' + (fcrRes.next[0] - fcrVal) + '%)'
+        : '<span class="badge ok">최대 구간</span>');
+    document.getElementById('fcr-tip').textContent = activeClass.tip;
+
+    const fcrGrid = document.getElementById('fcr-grid');
+    fcrGrid.innerHTML = '';
+    fcrTable.forEach((row, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'bp-cell' + (i === fcrRes.idx ? ' hit' : (i === fcrRes.idx + 1 ? ' next' : ''));
+      btn.innerHTML = '<span class="pct">' + row[0] + '%</span><span class="frm">' + row[1] + 'f</span>';
+      btn.addEventListener('click', () => { fcrInput.value = row[0]; renderBP(); });
+      fcrGrid.appendChild(btn);
+    });
+
+    const fhrRes = lookupBP(fhrTable, fhrVal);
+    document.getElementById('fhr-frame').innerHTML = fhrRes.frames + '<span>프레임</span>';
+    const sec = (fhrRes.frames / 25).toFixed(2);
+    document.getElementById('fhr-info').innerHTML =
+      '<strong>' + sec + '초</strong><br>' +
+      (fhrRes.next
+        ? '다음 <strong>' + fhrRes.next[0] + '%</strong> (+' + (fhrRes.next[0] - fhrVal) + '%)'
+        : '<span class="badge ok">최대 구간</span>');
+
+    const fhrGrid = document.getElementById('fhr-grid');
+    fhrGrid.innerHTML = '';
+    fhrTable.forEach((row, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'bp-cell' + (i === fhrRes.idx ? ' hit' : (i === fhrRes.idx + 1 ? ' next' : ''));
+      btn.innerHTML = '<span class="pct">' + row[0] + '%</span><span class="frm">' + row[1] + 'f</span>';
+      btn.addEventListener('click', () => { fhrInput.value = row[0]; renderBP(); });
+      fhrGrid.appendChild(btn);
+    });
+  }
+
+  CLASSES.forEach(cls => {
+    const c = document.createElement('button');
+    c.className = 'chip' + (cls.id === activeClass.id ? ' active' : '');
+    c.textContent = cls.name;
+    c.addEventListener('click', () => {
+      activeClass = cls;
+      fcrMode.value = 'normal';
+      fhrMode.value = 'normal';
+      document.querySelectorAll('#class-chips .chip').forEach(el => el.classList.remove('active'));
+      c.classList.add('active');
+      renderBP();
+    });
+    classChips.appendChild(c);
+  });
+
+  function setupQuick(containerId, inputEl, deltas) {
+    const box = document.getElementById(containerId);
+    deltas.forEach(d => {
+      const b = document.createElement('button');
+      b.className = 'qbtn';
+      b.textContent = d === 0 ? '초기화' : (d > 0 ? '+' + d : '' + d);
+      b.addEventListener('click', () => {
+        inputEl.value = d === 0 ? 0 : Math.max(0, (parseInt(inputEl.value || '0', 10) || 0) + d);
+        renderBP();
+      });
+      box.appendChild(b);
+    });
+  }
+  setupQuick('fcr-quick', fcrInput, [0, 10, 20, 35, 65]);
+  setupQuick('fhr-quick', fhrInput, [0, 10, 20, 30, 55]);
+
+  fcrInput.addEventListener('input', renderBP);
+  fhrInput.addEventListener('input', renderBP);
+  fcrMode.addEventListener('change', renderBP);
+  fhrMode.addEventListener('change', renderBP);
+  renderBP();
+
+  // ===== BUILDS & SKILLS UI =====
+  const BUILD_CATS = ['전체', '악마술사', '원소술사', '성기사', '아마존', '암살자', '강령술사', '야만용사', '드루이드'];
+  let activeBuildCat = '전체';
+  const buildCatsBox = document.getElementById('build-cats');
+  const buildSearch = document.getElementById('build-search');
+  const buildList = document.getElementById('build-list');
+  const buildCount = document.getElementById('build-count');
+
+  function escHtml(s) {
+    return String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+  }
+
+  function renderBuilds() {
+    const q = (buildSearch.value || '').trim().toLowerCase();
+    const filtered = BUILDS.filter(b => {
+      if (activeBuildCat !== '전체' && b.cls !== activeBuildCat) return false;
+      if (!q) return true;
+      const hay = (b.cls + ' ' + b.name + ' ' + b.tag + ' ' + b.summary + ' ' + b.skills + ' ' + b.gear + ' ' + b.play).toLowerCase();
+      return hay.includes(q);
+    });
+    buildCount.textContent = filtered.length + '개 빌드 표시 중 · 전 직업 ' + BUILDS.length + '종';
+    if (!filtered.length) {
+      buildList.innerHTML = '<div class="empty card">검색 결과가 없어요. 다른 직업이나 키워드로 찾아보세요.</div>';
+      return;
+    }
+    buildList.innerHTML = '';
+    filtered.forEach(b => {
+      const card = document.createElement('article');
+      card.className = 'build-card';
+      card.innerHTML =
+        '<div class="build-head">' +
+          '<h3 class="build-title">' + escHtml(b.name) + '</h3>' +
+          '<span class="badge accent">' + escHtml(b.cls + ' · ' + b.tag) + '</span>' +
+        '</div>' +
+        '<p class="build-summary">' + escHtml(b.summary) + '</p>' +
+        '<div class="build-section">' +
+          '<span class="build-label">스탯 배분</span>' +
+          '<div class="build-stats">' +
+            '<div><strong>힘</strong> ' + escHtml(b.stats.str) + '</div>' +
+            '<div><strong>민첩</strong> ' + escHtml(b.stats.dex) + '</div>' +
+            '<div><strong>활력</strong> ' + escHtml(b.stats.vit) + '</div>' +
+            '<div><strong>마력</strong> ' + escHtml(b.stats.ene) + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="build-section">' +
+          '<span class="build-label">스킬트리</span>' +
+          escHtml(b.skills).replace(/\n/g, '<br>') +
+        '</div>' +
+        '<div class="build-section">' +
+          '<span class="build-label">핵심 장비 & 용병</span>' +
+          escHtml(b.gear).replace(/\n/g, '<br>') +
+        '</div>' +
+        '<p class="tip-line" style="margin-top:10px;"><strong>운용 팁:</strong> ' + escHtml(b.play) + '</p>' +
+        '<div class="build-actions">' +
+          '<span class="sub">목표 패캐 <strong>' + b.fcr + '%</strong> · 패힛 <strong>' + b.fhr + '%</strong></span>' +
+          '<button class="jump-btn" type="button">프레임 계산기로 확인</button>' +
+        '</div>';
+
+      card.querySelector('.jump-btn').addEventListener('click', () => {
+        const target = CLASSES.find(c => c.id === b.clsId);
+        if (target) {
+          activeClass = target;
+          fcrMode.value = 'normal';
+          fhrMode.value = 'normal';
+          document.querySelectorAll('#class-chips .chip').forEach(el => {
+            el.classList.toggle('active', el.textContent === target.name);
+          });
+          fcrInput.value = b.fcr;
+          fhrInput.value = b.fhr;
+          renderBP();
+          switchTab('bp');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+      buildList.appendChild(card);
+    });
+  }
+
+  BUILD_CATS.forEach(cat => {
+    const c = document.createElement('button');
+    c.className = 'chip' + (cat === activeBuildCat ? ' active' : '');
+    c.textContent = cat;
+    c.addEventListener('click', () => {
+      activeBuildCat = cat;
+      document.querySelectorAll('#build-cats .chip').forEach(el => el.classList.remove('active'));
+      c.classList.add('active');
+      renderBuilds();
+    });
+    buildCatsBox.appendChild(c);
+  });
+  buildSearch.addEventListener('input', renderBuilds);
+  renderBuilds();
+
+  // ===== RUNEWORDS UI =====
+  const RW_CATS = ['전체', '악군 신규', '무기', '갑옷', '투구', '방패'];
+  let activeCat = '전체';
+  const rwCatsBox = document.getElementById('rw-cats');
+  const rwSearch = document.getElementById('rw-search');
+  const rwList = document.getElementById('rw-list');
+  const rwCount = document.getElementById('rw-count');
+
+  function renderRW() {
+    const q = (rwSearch.value || '').trim().toLowerCase();
+    const filtered = RUNEWORDS.filter(r => {
+      if (activeCat !== '전체' && !r.cat.includes(activeCat)) return false;
+      if (!q) return true;
+      const hay = (r.ko + ' ' + r.en + ' ' + r.cat + ' ' + r.slot + ' ' + r.order + ' ' + r.opts).toLowerCase();
+      return hay.includes(q);
+    });
+    rwCount.textContent = filtered.length + '개 표시 중 · 전체 ' + RUNEWORDS.length + '개';
+    if (!filtered.length) {
+      rwList.innerHTML = '<div class="empty card" style="grid-column:1/-1;">검색 결과가 없어요. 다른 단어로 찾아보세요.</div>';
+      return;
+    }
+    rwList.innerHTML = filtered.map(r => (
+      '<article class="rw-card">' +
+        '<div class="rw-top">' +
+          '<div class="rw-name">' + r.ko + '<span class="rw-en">' + r.en + '</span></div>' +
+          '<span class="badge ' + (r.cat === '악군 신규' ? 'accent' : 'neutral') + '">' + r.slot + '</span>' +
+        '</div>' +
+        '<div class="rw-order">' + r.order + '</div>' +
+        '<p class="rw-opts">' + r.opts + '</p>' +
+        '<div class="rw-meta">' +
+          '<span class="badge neutral">요구 레벨 ' + r.lv + '</span>' +
+          (r.cat === '악군 신규' ? '<span class="badge accent">악마술사의 군림</span>' : '') +
+        '</div>' +
+      '</article>'
+    )).join('');
+  }
+
+  RW_CATS.forEach(cat => {
+    const c = document.createElement('button');
+    c.className = 'chip' + (cat === activeCat ? ' active' : '');
+    c.textContent = cat;
+    c.addEventListener('click', () => {
+      activeCat = cat;
+      document.querySelectorAll('#rw-cats .chip').forEach(el => el.classList.remove('active'));
+      c.classList.add('active');
+      renderRW();
+    });
+    rwCatsBox.appendChild(c);
+  });
+  rwSearch.addEventListener('input', renderRW);
+  renderRW();
+
+  // ===== DROP LOG (per-item localStorage keys) =====
+  const PREFIX = 'drop_';
+  const STATUS_META = {
+    selling: { label: '판매중', cls: 'warn', next: 'sold' },
+    sold:    { label: '판매완료', cls: 'ok', next: 'keep' },
+    keep:    { label: '보관중', cls: 'neutral', next: 'selling' }
+  };
+
+  function getDrops() {
+    const items = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(PREFIX)) {
+        try {
+          const obj = JSON.parse(localStorage.getItem(k));
+          if (obj && obj.name) items.push({ key: k, ...obj });
+        } catch (e) {}
+      }
+    }
+    items.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    return items;
+  }
+
+  function fmt(n) {
+    return (Number(n) || 0).toLocaleString('ko-KR');
+  }
+
+  let pendingDel = null;
+
+  function renderLog() {
+    const items = getDrops();
+    let sellingSum = 0;
+    let soldSum = 0;
+    items.forEach(it => {
+      const p = Number(it.price) || 0;
+      if (it.status === 'selling') sellingSum += p;
+      if (it.status === 'sold') soldSum += p;
+    });
+    document.getElementById('stat-count').innerHTML = items.length + '<small>건</small>';
+    document.getElementById('stat-selling').innerHTML = fmt(sellingSum) + '<small>P</small>';
+    document.getElementById('stat-sold').innerHTML = fmt(soldSum) + '<small>P</small>';
+
+    const listEl = document.getElementById('log-list');
+    if (!items.length) {
+      listEl.innerHTML = '<div class="empty">아직 기록이 없어요. 위에서 득템이나 판매 건을 추가해 보세요!</div>';
+      return;
+    }
+    listEl.innerHTML = '';
+    items.forEach(it => {
+      const sm = STATUS_META[it.status] || STATUS_META.selling;
+      const row = document.createElement('div');
+      row.className = 'log-item';
+
+      const left = document.createElement('div');
+      left.className = 'log-left';
+      const title = document.createElement('div');
+      title.className = 'log-name';
+      title.textContent = it.name;
+      const meta = document.createElement('div');
+      meta.className = 'log-meta';
+      meta.textContent = [it.server || '래더', it.place || '', it.date || ''].filter(Boolean).join(' · ');
+      left.appendChild(title);
+      left.appendChild(meta);
+
+      const right = document.createElement('div');
+      right.className = 'log-right';
+      const price = document.createElement('div');
+      price.className = 'log-price';
+      price.textContent = it.price ? fmt(it.price) + 'P' : '미정';
+
+      const sbtn = document.createElement('button');
+      sbtn.className = 'status-btn badge ' + sm.cls;
+      sbtn.textContent = sm.label;
+      sbtn.addEventListener('click', () => {
+        const updated = { ...it, status: sm.next };
+        delete updated.key;
+        localStorage.setItem(it.key, JSON.stringify(updated));
+        pendingDel = null;
+        renderLog();
+      });
+
+      const dbtn = document.createElement('button');
+      dbtn.className = 'del-btn' + (pendingDel === it.key ? ' confirm' : '');
+      dbtn.textContent = pendingDel === it.key ? '확인' : '삭제';
+      dbtn.addEventListener('click', () => {
+        if (pendingDel === it.key) {
+          localStorage.removeItem(it.key);
+          pendingDel = null;
+        } else {
+          pendingDel = it.key;
+        }
+        renderLog();
+      });
+
+      right.appendChild(price);
+      right.appendChild(sbtn);
+      right.appendChild(dbtn);
+      row.appendChild(left);
+      row.appendChild(right);
+      listEl.appendChild(row);
+    });
+  }
+
+  document.getElementById('log-add-btn').addEventListener('click', () => {
+    const nameEl = document.getElementById('log-name');
+    const name = (nameEl.value || '').trim();
+    if (!name) {
+      nameEl.focus();
+      return;
+    }
+    const price = parseInt(document.getElementById('log-price').value || '0', 10) || 0;
+    const server = document.getElementById('log-server').value;
+    const place = (document.getElementById('log-place').value || '').trim();
+    const status = document.getElementById('log-status').value;
+    const now = new Date();
+    const dateStr = (now.getMonth() + 1) + '/' + now.getDate();
+    const key = PREFIX + now.getTime().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+    localStorage.setItem(key, JSON.stringify({ name, price, server, place, status, date: dateStr, ts: now.getTime() }));
+    nameEl.value = '';
+    document.getElementById('log-price').value = '';
+    document.getElementById('log-place').value = '';
+    pendingDel = null;
+    renderLog();
+  });
+
+  renderLog();
+
+  // ================= MUST-PICKUP GUIDE =================
+  const PICK_ITEMS = [
+    {
+      name: '모너크 · 이지스 · 워드 (쌍패 4솟)',
+      base: '엘리트 방패 · 4소켓 가능 베이스',
+      rarity: 'magic', cat: '방어구·방패', tier: '초대박',
+      must: '4소켓 + 30% 빠른 막기 속도 / 20% 막기 확률 (쌍패)',
+      why: '번개 주얼(-5/5) 4개 박는 자벨마·PK 종결 방패(JMOD). 4솟 + 75% 중독감소·60피도 고가.',
+      skip: '4소켓 안 뚫렸거나 쌍패·중감·피가 없는 일반 매직 방패는 상점행.'
+    },
+    {
+      name: '엘리트 4소켓 피갑 (갑옷)',
+      base: '더스크 · 아콘 · 와이어플리스 · 세이크리드 아머',
+      rarity: 'magic', cat: '방어구·방패', tier: '고가',
+      must: '4소켓 + 최대 생명력 +80~100 (또는 75% 중독감소)',
+      why: '공속/증뎀·라깎 주얼 4개 세팅용. 90~100피 4솟이면 매우 비쌈.',
+      skip: '노말/익셉셔널이나 4소켓이 아닌 매직 갑옷은 대부분 패스.'
+    },
+    {
+      name: '자벨린 (6자벨 40공속)',
+      base: '메이든 · 세레모니얼 · 메이트리어컬 재벌린',
+      rarity: 'magic', cat: '무기', tier: '초대박',
+      must: '+6 투창과 창 기술 + 40% 공격 속도',
+      why: '자벨마 전설의 종결 무기. +5투창 40공속이나 +4투창 40공속도 실사용·거래 가치 충분.',
+      skip: '수량 회복이 없어 에테리얼(무형)은 1회용이라 아쉽고, 20~30공속 미만은 시세 낮음.'
+    },
+    {
+      name: '매직 장갑 (3스킬 20공속)',
+      base: '모든 베이스 (아냐 상점 노가다로도 획득)',
+      rarity: 'magic', cat: '장갑·신발', tier: '꿀템',
+      must: '+3 투창 / +3 무술 / +3 활과 쇠뇌 + 20% 공격 속도',
+      why: '필드에서도 떨어지면 무조건 득템. 특히 3투창 20공속·3무술 20공속 수요 탄탄.',
+      skip: '20공속이 빠진 3스킬 장갑은 가격 급락.'
+    },
+    {
+      name: '매직 써클릿 · 티아라 · 다이어뎀',
+      base: '모든 서클릿류',
+      rarity: 'magic', cat: '방어구·방패', tier: '고가',
+      must: '+3 부분스킬 + 20% 패캐  /  3소켓 + 30달려 or 100피',
+      why: '라주크 2소켓 뚫리면 번개/화염/냉기/본넥/트랩씬 종결. 3솟 30달려 티아라·다뎀은 활마 종결.',
+      skip: '패캐·달려·피 없이 잡옵만 붙은 건 상점행.'
+    },
+    {
+      name: '매직 바바리안 투구 (6오더)',
+      base: '바바 전용 투구 (슬가룩 선호)',
+      rarity: 'magic', cat: '직업전용', tier: '고가',
+      must: '+3 함성 + +3 전투 지시 (합계 6오더)',
+      why: '파티원 피통 극한으로 뻥튀기하는 오더바바용. 전투 명령(+3)까지 붙고 2솟이면 대박.',
+      skip: '5오더 이하(3전투지시 베이스에 착란 만들면 쉽게 5오더)는 크게 가치 없음.'
+    },
+    {
+      name: '매직 드루이드 투구 (5~6토네)',
+      base: '드루 전용 펠트 (양머리 > 개머리 > 닭머리)',
+      rarity: 'magic', cat: '직업전용', tier: '고가',
+      must: '+3 원소 스킬 + +3 회오리 / +3 허리케인',
+      why: '라주크 2소켓 성공 시 엘리드루 종결급. 추가 스킬(오크 세이지 등) 붙으면 가치 상승.',
+      skip: '화염 계열은 꺼불(꺼져가는 불길)에 밀려 매직 수요가 적음.'
+    },
+    {
+      name: '팔라딘 엘리트 매직 방패',
+      base: '세이크리드 타아지 · 볼텍스 쉴드',
+      rarity: 'magic', cat: '직업전용', tier: '초대박',
+      must: '4소켓 + 쌍패 + 모든 저항 +40~45 (or 65증뎀/121어레)',
+      why: '기본 올레지에 4솟 쌍패까지 붙으면 일반 모너크 쌍패를 뛰어넘는 부르는 게 값.',
+      skip: '올레지 낮거나 4소켓 안 뚫린 매직 방패는 패스.'
+    },
+    {
+      name: '악마술사 고서 · 단검 (3.4 신규)',
+      base: '악마술사 전용 고서 / 단검류',
+      rarity: 'magic', cat: '직업전용', tier: '초대박',
+      must: '+2 악마술사 or +3 부분스킬 + 심연/종말/악마속박 (+쌍패/올레/패캐)',
+      why: '악마술사의 군림(DLC) 핵심 부위. 주력 스킬 +3 중첩에 올레지·쌍패가 붙으면 천정부지.',
+      skip: '주력 스킬(심연·종말·메아리·악마속박 등) 없는 일반 고서는 상점행.'
+    },
+    {
+      name: '소서리스 매직 오브',
+      base: '소서 전용 오브류 (2소켓 가능)',
+      rarity: 'magic', cat: '직업전용', tier: '고가',
+      must: '+3 화염+3 인챈(+3 화마) / +3 번개+3 노바·체라(+20패캐)',
+      why: '인챈 버프용(6인챈)과 극딜 번개 소서용. 라주크 2소켓 성공하면 가치 폭등.',
+      skip: '냉기 오브는 망령·샤드 때문에 3냉기+3눈보라/숙련+패캐 급 아니면 어려움.'
+    },
+    {
+      name: '어쌔신 매직 클러 (트랩/버프용)',
+      base: '탤런·그레이트 클러 (버프용은 베이스 무관)',
+      rarity: 'magic', cat: '직업전용', tier: '고가',
+      must: '+3 덫 + +3 번개 파수기 (+40공속/2솟)  /  +3 그림자 + +3 흐리기·맹독',
+      why: '6번개파수기 40공속(또는 2솟)은 트랩씬 종결. 흐리기/맹독 클러는 스왑 버프용.',
+      skip: '단일 스킬만 붙고 공속/추가스킬 없는 클러는 패스.'
+    },
+    {
+      name: '매직 반지 · 목걸이',
+      base: '모든 반지 / 목걸이',
+      rarity: 'magic', cat: '악세', tier: '꿀템',
+      must: '반지: 10패캐+15올레 · 40매찬  /  목걸이: 3직업스킬 + 10패캐·100피·80삥',
+      why: '도박·필드 모두에서 나옴. 3전투+10패캐, 3번개+100피 같은 매직 아뮬은 실사용 인기.',
+      skip: '옵션 하나짜리(예: 그냥 20매찬, 그냥 3스킬)는 대부분 상점행.'
+    },
+    {
+      name: '레어 써클릿 · 티아라 · 다이어뎀',
+      base: '모든 레어 서클릿류',
+      rarity: 'rare', cat: '방어구·방패', tier: '초대박',
+      must: '+2 직업스킬 + 20% 패캐 + 힘/민/올레/피/2솟',
+      why: '2솟 + 스탯 + 올레지까지 붙은 2/20 써클은 유니크(샤코·다뎀)를 넘는 최고급 아이템.',
+      skip: '2스킬이나 20패캐가 빠지면 대부분 자급용(예외: 30달려+2솟 아마용).'
+    },
+    {
+      name: '레어 반지 (패캐링 · 전투링)',
+      base: '모든 레어 반지',
+      rarity: 'rare', cat: '악세', tier: '초대박',
+      must: '10패캐 + 힘/민첩/피/마나/레지/라흡·마흡 (4~6 유효옵)',
+      why: '10패캐 + 높은 힘·민 + 레지 + 마나·피 조합이 5옵 이상 모이면 부르는 게 값.',
+      skip: '패캐도 듀얼흡수도 없고 잡레지·방어력만 있는 반지는 상점행.'
+    },
+    {
+      name: '레어 목걸이 (올스킬 패캐아뮬)',
+      base: '모든 레어 목걸이',
+      rarity: 'rare', cat: '악세', tier: '고가',
+      must: '+2 직업스킬 + 10% 패캐 + 힘/민/올레/피/마나',
+      why: '마라 아뮬을 대체하면서 패캐 프레임까지 맞춰 주는 핵심 부위.',
+      skip: '스킬이 0~1이거나 패캐·올레지가 없는 목걸이는 대부분 패스.'
+    },
+    {
+      name: '레어 장갑 (2스킬 20공속)',
+      base: '모든 레어 장갑',
+      rarity: 'rare', cat: '장갑·신발', tier: '고가',
+      must: '+2 투창 / +2 활 / +2 무술 + 20% 공속 + 힘/민/레지/흡수',
+      why: '매직 3/20과 달리 레지·스탯·마흡까지 챙길 수 있어 실전 세팅에서 최선호.',
+      skip: '20공속 없는 레어 스킬 장갑은 거래가 거의 안 됨.'
+    },
+    {
+      name: '레어 부츠 (3중 레지 부츠)',
+      base: '모든 레어 부츠',
+      rarity: 'rare', cat: '장갑·신발', tier: '고가',
+      must: '30% 달려 + 10% 패힛 + 화염·번개·냉기 3레지 합 90~100%↑',
+      why: '부족한 레지를 신발 한 짝으로 다 채우는 국룰 템. 삥(금화 70~80%)이나 25% 중감도 인기.',
+      skip: '달려 20 이하이거나 독저만 높고 3레지 합이 70 미만이면 가치 낮음.'
+    },
+    {
+      name: '에테 레어 무기 · 레어 앰플활',
+      base: '에테 근접무기 / 보우류',
+      rarity: 'rare', cat: '무기', tier: '초대박',
+      must: '근접: 에테 + 300증뎀 + 풀스옵(or +150증) + 공속/2솟/내회  /  활: 400증뎀↑ + 앰플',
+      why: '업그레이드가 가능해 노말·익셉 베이스도 에테면 다 확인! 5% 피해 증폭(앰플) 붙으면 로망 종결.',
+      skip: '근접 레어는 에테가 아니면 바로 버려도 OK. 증뎀 250 미만도 패스.'
+    },
+    {
+      name: '레어 바바 · 드루 투구 (PK용)',
+      base: '바바 투구 / 드루 펠트',
+      rarity: 'rare', cat: '직업전용', tier: '고가',
+      must: '+2 직업스킬 + 레벨당 명중률(비전) + 3전투지시/3분노 + 2솟',
+      why: '근접 PK 매니아들이 고가에 매입. 에테 내구회복 + 높은 방상까지 붙으면 초대박.',
+      skip: '2스킬과 렙당어레(비전)가 없으면 일반 유니크(슬가·개머리)를 못 이김.'
+    },
+    {
+      name: '스몰 참 (작은 부적)',
+      base: '1칸 작은 부적',
+      rarity: 'charm', cat: '참·주얼', tier: '초대박',
+      must: '3맥뎀/20어레/20피 · 5올레/20피 · 7매찬/5올레 · 20피/11단일레지 · 451독',
+      why: '인벤 한 칸에 들어가는 영구 자산. 3/20/20이나 5/20은 시즌 초~말까지 최고가 거래.',
+      skip: '단일 잡옵(예: 15피, 2힘, 3달려 단독)은 본인 임시용.'
+    },
+    {
+      name: '그랜드 참 (스킬피참 · 맥어레피참)',
+      base: '3칸 거대 부적',
+      rarity: 'charm', cat: '참·주얼', tier: '고가',
+      must: '+1 직업스킬 + 피 35~45  /  맥뎀 9~10 + 어레 60~76 + 피 35~45',
+      why: '인기 스킬(혼돈·전투·번개·덫·냉기·투창 등) 피참과 으뜸급 맥어레피참은 꾸준한 고가.',
+      skip: '비인기 스킬 무옵 참이나 맥뎀 6 이하 거대 부적은 시세 낮음.'
+    },
+    {
+      name: '매직 · 레어 주얼',
+      base: '주얼 (홈에 박는 보석)',
+      rarity: 'charm', cat: '참·주얼', tier: '초대박',
+      must: '매직: 15공속+40증뎀 / 15공속+15올레 / 15공속+30화저  ·  레어: 힘/민/올레/증뎀/패힛/리콰',
+      why: '40/15(지증속) 주얼은 디아2 최상위 화폐급. 레어 7패힛+힘+민+올레·리콰도 초대박.',
+      skip: '단순 레지 10%나 소량 원소 데미지만 붙은 주얼은 크래프트 재료용.'
+    }
+  ];
+
+  const RARITY_META = {
+    all: { label: '전체' },
+    magic: { label: '매직 (파랑)', cls: 'badge-magic', tag: '매직' },
+    rare: { label: '레어 (노랑)', cls: 'badge-rare', tag: '레어' },
+    charm: { label: '참·주얼', cls: 'badge-charm', tag: '참·주얼' }
+  };
+  const PICK_CATS = ['전체', '방어구·방패', '장갑·신발', '무기', '악세', '직업전용', '참·주얼'];
+  let pickRarity = 'all';
+  let pickCat = '전체';
+  let pickQuery = '';
+
+  const pickRarityEl = document.getElementById('pick-rarity');
+  const pickCatsEl = document.getElementById('pick-cats');
+  const pickListEl = document.getElementById('pick-list');
+  const pickCountEl = document.getElementById('pick-count');
+
+  Object.keys(RARITY_META).forEach(rk => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (rk === pickRarity ? ' active' : '');
+    b.textContent = RARITY_META[rk].label;
+    b.addEventListener('click', () => {
+      pickRarity = rk;
+      pickRarityEl.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      renderPick();
+    });
+    pickRarityEl.appendChild(b);
+  });
+
+  PICK_CATS.forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (c === pickCat ? ' active' : '');
+    b.textContent = c;
+    b.addEventListener('click', () => {
+      pickCat = c;
+      pickCatsEl.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      renderPick();
+    });
+    pickCatsEl.appendChild(b);
+  });
+
+  document.getElementById('pick-search').addEventListener('input', e => {
+    pickQuery = (e.target.value || '').trim().toLowerCase();
+    renderPick();
+  });
+
+  function renderPick() {
+    const filtered = PICK_ITEMS.filter(it => {
+      if (pickRarity !== 'all' && it.rarity !== pickRarity) return false;
+      if (pickCat !== '전체' && it.cat !== pickCat) return false;
+      if (pickQuery) {
+        const hay = (it.name + ' ' + it.base + ' ' + it.must + ' ' + it.why + ' ' + it.skip + ' ' + it.cat).toLowerCase();
+        if (!hay.includes(pickQuery)) return false;
+      }
+      return true;
+    });
+    pickCountEl.textContent = '총 ' + filtered.length + '개 항목';
+    if (!filtered.length) {
+      pickListEl.innerHTML = '<div class="empty" style="grid-column:1/-1;">일치하는 아이템이 없어요. 검색어를 줄여 보세요.</div>';
+      return;
+    }
+    pickListEl.innerHTML = '';
+    filtered.forEach(it => {
+      const rm = RARITY_META[it.rarity];
+      const card = document.createElement('div');
+      card.className = 'pick-card';
+      const tierCls = it.tier === '초대박' ? 'warn' : (it.tier === '고가' ? 'accent' : 'ok');
+      card.innerHTML =
+        '<div class="pick-head">' +
+          '<h3 class="pick-title">' + it.name + '</h3>' +
+          '<div style="display:flex;gap:4px;flex:0 0 auto;">' +
+            '<span class="badge ' + rm.cls + '">' + rm.tag + '</span>' +
+            '<span class="badge ' + tierCls + '">' + it.tier + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<p class="pick-base">' + it.base + ' · ' + it.cat + '</p>' +
+        '<div class="pick-must">' + it.must + '</div>' +
+        '<p class="pick-note">' + it.why + '</p>' +
+        '<p class="pick-skip">✕ ' + it.skip + '</p>';
+      pickListEl.appendChild(card);
+    });
+  }
+
+  renderPick();
+
+  // ================= QUESTS & WAYPOINT GUIDE =================
+  const WP_DATA = [
+    {
+      act: '1막',
+      title: '1막 · 자매단 야영지',
+      badge: '필수 +1 스킬',
+      rewards: '꼭 깰 퀘스트: ① 악의 소굴 (+1 스킬 · 난이도별 1회 초기화) · ③ 케인 구출 (무료 감정) · ④ 잊힌 탑 (초반 룬 파밍) · ⑤ 찰시 마법부여 (나중에 아껴 써도 됨)',
+      rows: [
+        { name: '차가운 평야', tag: '진행', dir: '길 따라가면 다음 지역 연결. 핏빛 황무지 쪽에 <span class="key-dir">악의 소굴</span>, 평야 구석에 매장지(혈액 까마귀).', note: '1막 초반엔 마을 퀘스트 1번(악의 소굴)부터 정리하면 편함.' },
+        { name: '바위 벌판', tag: '케인', dir: '길 따라가면 <span class="key-dir">지하 통로</span> 입구. 들판 안 <span class="key-dir">돌무지(트리스트럼)</span> 위치 확인 후 어둠의 숲으로 이동.', note: '어둠의 숲에서 이니스푸스 두루마리 줍고 아카라→돌무지 순으로 클릭.' },
+        { name: '검은 습지', tag: '룬 파밍', dir: '<span class="key-dir">잊힌 탑(백작/카운테스)</span>: 1층~5층 전부 <strong>캐릭터 진행 방향 기준 왼쪽 벽</strong> 타고 돌기!', note: '초반 룬워드(스피릿·통찰·잠행) 룬 수급 1순위 성지.' },
+        { name: '외부 회랑 → 내부 회랑', tag: '진행', dir: '외부 회랑에서 타모에 고지 안 가고 바로 <span class="key-dir">수도원 정문</span> → 병영(호라드림 망치) → 감옥 1~3층 통과.', note: '내부 회랑 웨이 찍고 바로 대성당 → 지하 묘지로 진입.' },
+        { name: '지하 묘지 2층', tag: '안다리엘', dir: '<strong>웨이 방 출구 기준 캐릭터 오른쪽</strong> 방향에 3층 계단 위치!', note: '3층 → 4층(안다리엘)은 공식 없음(랜덤). 독 저항 물약 1~2개 챙기면 안정적.' }
+      ]
+    },
+    {
+      act: '2막',
+      title: '2막 · 루트 골레인',
+      badge: '필수 +1 스킬',
+      rewards: '꼭 깰 퀘스트: ① 라다먼트 (+1 스킬 · 스킬책) · ② 호라드림 지팡이 (노말/나메 큐브 필수) · ⑤ 소환술사 · ⑥ 듀리엘',
+      rows: [
+        { name: '하수구 2층', tag: '라다먼트', dir: '<strong>웨이 방 출구 기준 캐릭터 오른쪽</strong>으로 돌면 3층(라다먼트) 계단.', note: '라다먼트 처치 후 드랍되는 스킬책 먹기 잊지 말기!' },
+        { name: '메마른 언덕', tag: '큐브', dir: '필드 어딘가에 <span class="key-dir">망자의 전당</span> 입구. 3층에서 <strong>호라드림의 함(큐브)</strong> 획득.', note: '이미 큐브가 있다면 나메·헬에서는 망자의 전당 패스 가능.' },
+        { name: '머나먼 오아시스', tag: '지팡이', dir: '<span class="key-dir">구더기 굴</span> 1·2층은 <strong>캐릭터 오른쪽</strong>, 3층(왕의 지팡이)은 직진 방향.', note: '좁은 굴이라 소환수·해머딘은 텔레포트 없으면 답답하니 웨이만 찍고 천천히.' },
+        { name: '잊힌 도시', tag: '목걸이', dir: '벽 쪽 <span class="key-dir">뱀의 골짜기</span> → 발톱 독사 사원 2층 제단에서 <strong>독사 목걸이</strong> 획득.', note: '목걸이 + 지팡이를 큐브에 넣고 조합하면 호라드림 지팡이 완성.' },
+        { name: '비전의 성역', tag: '기호 확인', dir: '4갈래 중 랜덤. 소환술사 방에서 <span class="key-dir">떠 있는 6개 기호</span> 확인 → <strong>빠진 기호 1개</strong>가 진짜 무덤!', note: '동그라미·달·삼각형·네모 등 없는 1개만 외워서 신비술사의 협곡 이동.' },
+        { name: '신비술사의 협곡', tag: '듀리엘', dir: '7개 무덤 중 <strong>비전의 성역에 없던 기호</strong> 무덤에 입장해 지팡이 꽂고 듀리엘 처치.', note: '냉기 둔화가 심하므로 해빙 물약 2~3개 마시고 들어가면 훨씬 수월.' }
+      ]
+    },
+    {
+      act: '3막',
+      title: '3막 · 쿠라스트 부두',
+      badge: '필수 +20피 · +5스탯',
+      rewards: '꼭 깰 퀘스트: ① 황금 새 (+20 생명력 물약) · ④ 람 에센의 고서 (+5 스탯 · 폐허의 사원) · ⑤ 트라빈칼 · ⑥ 메피스토',
+      rows: [
+        { name: '거미 숲', tag: '칼림의 눈', dir: '웨이 근처 <span class="key-dir">거미 동굴</span>에서 <strong>칼림의 눈</strong> 획득 (거미굴 아님 주의!).', note: '거대 습지 건너뛰고 바로 약탈자 밀림으로 연결되는 경우도 많음.' },
+        { name: '약탈자 밀림', tag: '칼림의 뇌', dir: '<span class="key-dir">약탈자 소굴</span> 3층(칼림의 뇌) & <span class="key-dir">기드빈</span>(단검 주우면 오르머스가 레어링 줌).', note: '노말·나메는 기드빈 안 깨도 진행 무관.' },
+        { name: '쿠라스트 시장', tag: '+5 스탯', dir: '<span class="key-dir">폐허의 사원</span>에서 <strong>람 에센의 고서</strong>(알코어→스탯 +5) · <span class="key-dir">쿠라스트 하수도</span> 2층에서 <strong>칼림의 심장</strong>.', note: '상부·시장·하부 6개 사원 중 시장 쪽 폐허의 사원 1곳이 고정.' },
+        { name: '트라빈칼', tag: '대위원회', dir: '위로 올라가 <strong>대위원회 3형제</strong> 처치 → 칼림의 도리깨로 지배의 보주 깨고 억류지 입장.', note: '유명한 <strong>금화(삥)·고급 룬 파밍 성지</strong>.' },
+        { name: '증오의 억류지 2층', tag: '메피스토', dir: '<strong>웨이 방 출구 기준 캐릭터 왼쪽</strong> 방향에 3층 계단 위치!', note: '3층 입장 후 메피스토 강 건너 딜 가능. 자칫 스티지안 돌(폭발 해골) 주의!' }
+      ]
+    },
+    {
+      act: '4막',
+      title: '4막 · 혼돈의 요새',
+      badge: '필수 +2 스킬 · 헬포지',
+      rewards: '꼭 깰 퀘스트: ① 타락한 천사 이주얼 (+2 스킬포인트) · ② 지옥의 대장간 (헬포지 룬) · ③ 디아블로',
+      rows: [
+        { name: '외곽의 계단 → 절망의 평원', tag: '+2 스킬', dir: '벽 타고 나오면 바로 절망의 평원. 여기 어딘가의 <strong>이주얼</strong> 처치 후 티리엘에게 보고.', note: '보상이 <strong>스킬 포인트 +2</strong>라 난이도별 무조건 필수!' },
+        { name: '지옥의 성채', tag: '헬포지', dir: '불길의 강으로 내려가 대장장이(헤파스토) 처치 → 망치 들고 제단 파괴.', note: '최대 룬 보상: 노말(앰) / 나이트메어(우움) / <strong>헬(굴)</strong>.' },
+        { name: '불길의 강', tag: '디아블로', dir: '다리 건너 직진 → <strong>혼돈의 성역</strong> 진입 → <strong>5개 봉인</strong>(좌·상·우) 해제 후 중앙 디아블로 처치.', note: '중앙에 서 있으면 디아블로 등장 시 바로 맞으니 약간 떨어져 대기.' }
+      ]
+    },
+    {
+      act: '5막',
+      title: '5막 · 해로개스',
+      badge: '필수 소켓 · +10올레',
+      rewards: '꼭 깰 퀘스트: ① 솅크(라주크 소켓 뚫기) · ③ 얼음 감옥 앤야(+10 올레지) · ⑤ 3바바(레벨 제한!) · ⑥ 바알',
+      rows: [
+        { name: '얼어붙은 고원', tag: '소켓 · 파밍', dir: '아래 계단 내려가면 <strong>솅크</strong>(퀘1), 바로 위쪽에 <strong>엘드리치</strong>(고속 파밍).', note: '라주크 소켓 보상은 <strong>난이도별 1회</strong>뿐이니 신중히 사용!' },
+        { name: '아리앗 고원', tag: '룬 3종', dir: '필드 3곳의 바바리안 감옥 문을 부숴 15명 구출 → 콸-케크에게 보고.', note: '보상: <strong>랄 · 오르트 · 탈</strong> 룬 (초반 통찰/고대인의 서약 재료).' },
+        { name: '수정 통로 → 얼어붙은 강', tag: '+10 올레지', dir: '수정 통로에서 <strong>얼어붙은 강</strong> 진입 → 앤야 클릭 → 말라 물약 받아 다시 클릭.', note: '<strong>모든 저항 +10 영구 증가</strong> (3난이도 합계 +30 올레지!).' },
+        { name: '고대인의 길 → 아리앗 정상', tag: '레벨 제한', dir: '정상 3바바는 <strong>노말 20 / 나메 40 / 헬 60 레벨</strong> 이상이어야 경험치·입장 가능.', note: '중간에 포탈 열면 3바바가 초기화되니 포션 미리 충분히 깔아 두기.' },
+        { name: '세계석 성채 2층', tag: '바알', dir: '<strong>웨이 방 출구 기준 캐릭터 오른쪽</strong> 방향에 3층 계단 위치!', note: '3층 → 파괴의 왕좌(5웨이브) → 바알. 바알 클리어 후 다음 난이도 진입!' }
+      ]
+    }
+  ];
+
+  const wpActsEl = document.getElementById('wp-acts');
+  const wpListEl = document.getElementById('wp-list');
+  const WP_FILTERS = ['전체', '1막', '2막', '3막', '4막', '5막'];
+  let wpFilter = '전체';
+
+  WP_FILTERS.forEach(a => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (a === wpFilter ? ' active' : '');
+    b.textContent = a;
+    b.addEventListener('click', () => {
+      wpFilter = a;
+      wpActsEl.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      renderWp();
+    });
+    wpActsEl.appendChild(b);
+  });
+
+  function renderWp() {
+    const list = wpFilter === '전체' ? WP_DATA : WP_DATA.filter(x => x.act === wpFilter);
+    wpListEl.innerHTML = '';
+    list.forEach(sec => {
+      const card = document.createElement('div');
+      card.className = 'wp-card';
+      let rowsHtml = '';
+      sec.rows.forEach(r => {
+        rowsHtml +=
+          '<div class="wp-row">' +
+            '<div class="wp-name"><span>' + r.name + '</span><span class="badge neutral">' + r.tag + '</span></div>' +
+            '<div class="wp-dir">' + r.dir + '</div>' +
+            (r.note ? '<div class="wp-sub">' + r.note + '</div>' : '') +
+          '</div>';
+      });
+      card.innerHTML =
+        '<div class="wp-act-head">' +
+          '<h3 class="wp-act-title">' + sec.title + '</h3>' +
+          '<span class="badge ok">' + sec.badge + '</span>' +
+        '</div>' +
+        '<div class="wp-reward-box">' + sec.rewards + '</div>' +
+        rowsHtml;
+      wpListEl.appendChild(card);
+    });
+  }
+
+  renderWp();
+
+  // ================= WARLOCK BIND DEMON GUIDE =================
+  const BD_SECTIONS = {
+    mobs: {
+      label: '추천 속박몹',
+      items: [
+        {
+          name: '대장장이 헤파스토', tag: '슈퍼유니크 · 1순위 탱커', badge: 'warn',
+          meta: '4막 불길의 강 (Lv.88 · 공포의 영역 시 Lv.99) · 필요 HP 40% 미만',
+          body: '<strong>HP 약 99,954</strong>로 압도적 탱커! 일반 공격만 계속 시도(대기 행동 0). 고정 속성: <strong>혼령 공격 + 오라 강화</strong> (+랜덤 2옵).',
+          sub: '주의: 자연 체력 재생 0(끓는 피 빌드면 포식 자주 사용), 저항·명중률이 다소 낮아 무공 선고로 보완 추천.'
+        },
+        {
+          name: '고문자 리스터 (둘리)', tag: '슈퍼유니크 · 균형형', badge: 'accent',
+          meta: '5막 파괴의 왕좌 (바알 5웨이브) · 필요 HP 40% 미만',
+          body: '<strong>HP 약 60,740~67,804</strong> · 저항 준수 · 초당 약 1.22% 재생 · 빠른 스마이트. 고정 속성: <strong>혼령 공격</strong> (+랜덤 2옵).',
+          sub: '장점: 탱킹·공속·저항 밸런스 최상. 단점: 고정 혼령 공격 때문에 저주받음+원하는 오라 조합 뽑기 어려움.'
+        },
+        {
+          name: '우르다르 · 뿔방망이 계열', tag: '보스·전령 딜용', badge: 'ok',
+          meta: '5막 혹한의 고산지 · 아케론의 구덩이 · 4막 불길의 강 · 필요 HP 80% 미만',
+          body: '<strong>기본 강타(강한 타격) 25%!</strong> 일반 공격·스마이트 모두 적용되어 보스·전령 피 깎기 1티어. 체력 재생 빠름(초당 약 2.44%).',
+          sub: '추천: 5막 아케론의 구덩이·혹한의 고산지 개체가 기본 HP·명중·물리저항 우수.'
+        },
+        {
+          name: '블랙랜서 · 다크랜서 계열', tag: '고속 기동형', badge: 'ok',
+          meta: '5막 공포의 영역(혹한의 고지 · 고대인의 길) · 여제 소굴 · 필요 HP 85% 미만',
+          body: '<strong>이동 속도 빠름(뛰기 12)</strong>이라 잘 따라다님. 평타(50%) · 잽(30%) · 파워 스트라이크(20%) 사용.',
+          sub: '꿀팁: 횃불 지역 <strong>여제 소굴</strong> 블랙랜서는 별도 개체라 HP가 약 3.5배(5만~6.2만)!'
+        },
+        {
+          name: '독의 군주 · 지옥군주 (핏로드)', tag: '저주 셔틀', badge: 'accent',
+          meta: '4막 공포의 영역 불길의 강 · 혼돈의 성역 / 고통의 용광로 · 필요 HP 50~75% 미만',
+          body: '인페르노 등 광범위 공격 + <strong>다발 사격 + 저주받음</strong> 조합 시 화면 전체에 피해 증폭을 뿌리는 용도.',
+          sub: '생존력이 필요하면 고통의 용광로 지옥군주, 최대 오라 레벨이 필요하면 공포의 영역 독의 군주.'
+        }
+      ]
+    },
+    aura: {
+      label: '오라 치환표',
+      html: `
+        <div class="wp-card">
+          <div class="wp-act-head">
+            <h3 class="wp-act-title">속박 후 오라 치환 규칙 (3.2+ / 3.4 패치)</h3>
+            <span class="badge warn">최신</span>
+          </div>
+          <p class="wp-sub" style="margin:0 0 10px;">기존 7종 오라가 <strong>5종으로 치환</strong>됩니다. 오라 레벨은 <strong>속박 당시 몬스터 레벨 ÷ 나눗수 (버림)</strong>이며, 소집 <strong>전투 명령 시 +1</strong> 됩니다.</p>
+          <div class="wp-row">
+            <div class="wp-name"><span>선고 · 광신</span><span class="badge warn">→ 광신 (28.6%)</span></div>
+            <div class="wp-dir">몬스터 레벨 ÷ 8 · 최대 <strong>Lv.12</strong> (전투 명령 13) · 필요 몹 Lv.96↑</div>
+            <div class="wp-sub">물리(메아리)·용병 공속·데미지·명중률 상승 1순위.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>위세</span><span class="badge accent">→ 집중 (14.3%)</span></div>
+            <div class="wp-dir">몬스터 레벨 ÷ 6 · 최대 <strong>Lv.16</strong> (전투 명령 17) · 필요 몹 Lv.96↑</div>
+            <div class="wp-sub">물리 데미지 대폭 증가 · 시전 방해 감소.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>신성한 빙결</span><span class="badge ok">→ 신성한 빙결 (14.3%)</span></div>
+            <div class="wp-dir">몬스터 레벨 ÷ 7 · 최대 <strong>Lv.14</strong> (전투 명령 15) · 필요 몹 Lv.98↑</div>
+            <div class="wp-sub">주변 적 둔화 + 생존 안정성 최고. <strong>심연·종말 빌드 추천!</strong></div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>신성한 불꽃 · 충격</span><span class="badge neutral">→ 원기 (28.6%)</span></div>
+            <div class="wp-dir">몬스터 레벨 ÷ 8 · 최대 <strong>Lv.16</strong> (전투 명령 17) · 필요 몹 Lv.96↑</div>
+            <div class="wp-sub">이동 속도·스태미나 대폭 증가.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>축복받은 조준</span><span class="badge neutral">→ 가시 (14.3%)</span></div>
+            <div class="wp-dir">몬스터 레벨 ÷ 5 · 최대 <strong>Lv.19</strong> (전투 명령 20) · 필요 몹 Lv.95↑</div>
+            <div class="wp-sub">받은 물리 피해를 공격자에게 반사.</div>
+          </div>
+        </div>
+      `
+    },
+    affix: {
+      label: '스킬·유니크 옵션',
+      html: `
+        <div class="wp-card">
+          <div class="wp-act-head">
+            <h3 class="wp-act-title">악마 속박 레벨별 자동 부여 옵션</h3>
+            <span class="badge ok">+스킬 포함</span>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>Lv.5</span><span class="badge neutral">매우 강함</span></div>
+            <div class="wp-dir">물리 피해 +99% · 명중률 +66%</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>Lv.10</span><span class="badge neutral">매우 빠름</span></div>
+            <div class="wp-dir">이동 속도 +100% (공속 미적용)</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>Lv.15</span><span class="badge neutral">혼령 공격</span></div>
+            <div class="wp-dir">무작위 속성 추가 피해 · 화염/냉기/번개 저항 +20%</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>Lv.20</span><span class="badge warn">오라 강화</span></div>
+            <div class="wp-dir">오라 5종 중 1종 부여 (기존 오라가 있으면 치환 규칙 적용 · 2개 중첩 불가)</div>
+          </div>
+        </div>
+        <div class="wp-card">
+          <div class="wp-act-head">
+            <h3 class="wp-act-title">몬스터 보유 유니크 속성 효과</h3>
+            <span class="badge accent">유니크/슈퍼</span>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>저주받음</span><span class="badge warn">최우선 1티어</span></div>
+            <div class="wp-dir">공격 적중 시 5% 확률로 <strong>피해 증폭(앰플)</strong> 시전 — 물리 저항 -100%!</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>돌가죽</span><span class="badge ok">탱킹</span></div>
+            <div class="wp-dir">기본 방어력 2배 · <strong>물리 저항 +50%</strong></div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>마법 저항</span><span class="badge ok">탱킹</span></div>
+            <div class="wp-dir">화염 · 냉기 · 번개 저항 +40% (마법 저항 제외)</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>화염 / 냉기 / 번개 강화</span><span class="badge neutral">원소</span></div>
+            <div class="wp-dir">해당 원소 저항 +75% · 추가 원소 피해 · 사망 폭발/서릿발/번개 줄기</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>다발 사격</span><span class="badge neutral">투사체</span></div>
+            <div class="wp-dir">투사체 발사 수 3배 (원거리/핏로드 저주 시너지)</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>마나 연소 · 순간이동</span><span class="badge neutral">유틸</span></div>
+            <div class="wp-dir">마나 연소: 마법 저항 +20% · 순간이동: 조건 시 텔레포트 및 체력 회복</div>
+          </div>
+        </div>
+      `
+    },
+    tip: {
+      label: '조건·꿀팁',
+      html: `
+        <div class="wp-card">
+          <div class="wp-act-head">
+            <h3 class="wp-act-title">속박 하드포인트 조건 (3.2+ 패치)</h3>
+            <span class="badge bad">필독</span>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>일반 몬스터</span><span class="badge ok">순수 1포인트</span></div>
+            <div class="wp-dir">장비 오토옵션만 있어도 가능. 단 해당 장비 해제/스왑 시 속박몹 소멸 주의!</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>용사 (챔피언 · 파란 이름)</span><span class="badge neutral">순수 10포인트</span></div>
+            <div class="wp-dir">+스킬 장비 보너스는 계산 안 됨. 직접 찍은 포인트 기준.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>고유 (유니크 · 금색 이름)</span><span class="badge accent">순수 15포인트</span></div>
+            <div class="wp-dir">저주받음·돌가죽·오라 보유 개체를 골라 속박 가능.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>하위 우두머리 (슈퍼 유니크)</span><span class="badge warn">순수 20포인트</span></div>
+            <div class="wp-dir">헤파스토 · 고문자 리스터(둘리) 등. <strong>막 보스·백작부인·광란 몹·아크멜(비악마)</strong>은 불가!</div>
+          </div>
+        </div>
+        <div class="wp-card">
+          <div class="wp-act-head">
+            <h3 class="wp-act-title">실전 꿀팁</h3>
+          </div>
+          <div class="wp-row">
+            <div class="wp-dir">· <strong>최대 오라 레벨</strong>은 캐릭 <strong>Lv.94↑ 공포의 영역</strong>(일반 몹도 Lv.96↑)에서 잡으면 달성!</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-dir">· 속박 성공 확률은 <strong>Lv.20 기준 약 55%</strong> — 실패하면 소리로 알려 주니 HP 깎아 놓고 재시도.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-dir">· 속박한 악마는 <strong>죽거나 포식으로 먹기 전까지</strong> 방을 나가도 계속 따라다님 (스킬 초기화하면 소멸).</div>
+          </div>
+        </div>
+      `
+    }
+  };
+
+  const bdTabsEl = document.getElementById('bd-tabs');
+  const bdContentEl = document.getElementById('bd-content');
+  let bdTab = 'mobs';
+
+  Object.keys(BD_SECTIONS).forEach(k => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (k === bdTab ? ' active' : '');
+    b.textContent = BD_SECTIONS[k].label;
+    b.addEventListener('click', () => {
+      bdTab = k;
+      bdTabsEl.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      renderBd();
+    });
+    bdTabsEl.appendChild(b);
+  });
+
+  function renderBd() {
+    const sec = BD_SECTIONS[bdTab];
+    if (sec.html) {
+      bdContentEl.innerHTML = sec.html;
+      return;
+    }
+    bdContentEl.innerHTML = '';
+    sec.items.forEach(it => {
+      const c = document.createElement('div');
+      c.className = 'wp-card';
+      c.innerHTML =
+        '<div class="wp-act-head">' +
+          '<h3 class="wp-act-title">' + it.name + '</h3>' +
+          '<span class="badge ' + it.badge + '">' + it.tag + '</span>' +
+        '</div>' +
+        '<p class="pick-base" style="margin-bottom:8px;">' + it.meta + '</p>' +
+        '<div class="pick-must" style="font-weight:500;">' + it.body + '</div>' +
+        '<p class="pick-note">' + it.sub + '</p>';
+      bdContentEl.appendChild(c);
+    });
+  }
+
+  renderBd();
+
+  // ================= RUNEWORD BASES & ANTI-GEMMED GUIDE =================
+  const BASE_SECTIONS = {
+    anti: {
+      label: '잼드 방지 5원칙',
+      html: `
+        <div class="wp-card">
+          <div class="wp-act-head">
+            <h3 class="wp-act-title">왜 잼드(Gemmed)가 될까?</h3>
+            <span class="badge bad">필독</span>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>1. 아이템 등급이 회색이 아님</span><span class="badge bad">실수 TOP</span></div>
+            <div class="wp-dir"><strong>일반 · 고급 · 무형(회색 글씨)</strong>에만 룬워드가 됩니다. 파랑(매직)·노랑(레어)·금색(유니크)·초록(세트)은 무조건 실패!</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>2. 소켓 개수가 딱 맞지 않음</span><span class="badge warn">주의</span></div>
+            <div class="wp-dir">예: 3솟 룬워드(수수께끼)를 4솟 갑옷에 넣거나, 4솟 룬워드(통찰)를 5솟 폴암에 넣으면 실패!</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>3. 무기 종류 착각 (가장 아픈 잼드!)</span><span class="badge bad">단골 실수</span></div>
+            <div class="wp-dir">· <strong>통찰(Insight)</strong>: 폴암·지팡이·활·쇠뇌 OK / <strong>창(스피어) 불가!</strong><br>· <strong>무한(Infinity)</strong>: 폴암·창(스피어) OK (2.4+ 패치 허용)<br>· <strong>오심(HotO)</strong>: <strong>4솟 플레일</strong> 고정! (해머·셉터·도끼 불가)<br>· <strong>야수(Beast)</strong>: 도끼·셉터·해머 OK / 검 불가</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>4. 룬 순서 바뀜</span><span class="badge warn">주의</span></div>
+            <div class="wp-dir">룬 하나만 바뀌어도 실패합니다. 박기 전에 <strong>룬워드</strong> 탭에서 순서를 소리 내어 한 번 읽고 넣으세요!</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>5. 고급(15방상/15증뎀) 큐브 실수</span><span class="badge neutral">참고</span></div>
+            <div class="wp-dir"><code>고급</code> 아이템은 큐브 소켓 공식이 안 먹힙니다. <strong>라주크 퀘스트(최대 소켓)</strong>만 가능해요!</div>
+          </div>
+        </div>
+      `
+    },
+    items: {
+      label: '부위별 핵심 재료',
+      html: `
+        <div class="wp-card">
+          <div class="wp-act-head"><h3 class="wp-act-title">갑옷 재료</h3><span class="badge ok">이속 페널티 확인</span></div>
+          <div class="wp-row">
+            <div class="wp-name"><span>메이지 플레이트 (3솟)</span><span class="badge warn">수수 국룰</span></div>
+            <div class="wp-dir">힘제 55 · 기본 방어 225~261 (15방상 301). 라주크 무조건 3솟!</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>더스크 · 아콘 플레이트 (3~4솟)</span><span class="badge ok">경갑 인기</span></div>
+            <div class="wp-dir">가벼운 갑옷이라 이속/스태미나 손해 없음. 3솟=수수·배신, 4솟=본캐 인내.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>에테 세이크리드 아머 · 라커드 (4솟)</span><span class="badge accent">용병 인내</span></div>
+            <div class="wp-dir">용병은 내구도 안 닳으니 <strong>에테(무형)</strong> 필수! 방어 800↑이면 고급 매물.</div>
+          </div>
+        </div>
+        <div class="wp-card">
+          <div class="wp-act-head"><h3 class="wp-act-title">무기 재료 (법사·스왑·물리·용병)</h3></div>
+          <div class="wp-row">
+            <div class="wp-name"><span>4솟 플레일 / 5솟 크리스탈 소드</span><span class="badge ok">오심 · 소집</span></div>
+            <div class="wp-dir"><strong>오심=4솟 플레일</strong>, <strong>소집(CTA)=5솟 크리스탈 소드/플레일</strong>, 초반 <strong>영혼=4솟 크소</strong>.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>6솟 에테 아콘 스태프</span><span class="badge accent">집착(Obsession)</span></div>
+            <div class="wp-dir">힘제 낮추는 에테 선호. 악마술사·소서 주력 스킬 옵션이 붙으면 가격 급등!</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>4솟 에테 쓰레셔 · 자쓰 · 그폴</span><span class="badge warn">통찰 · 무한</span></div>
+            <div class="wp-dir">용병 1티어 폴암. <strong>맨캐처(창)</strong>는 공속 빠르지만 <strong>무한 전용(통찰 불가)</strong>!</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>5솟 페이즈 블레이드 / 6솟 에테 버서커</span><span class="badge accent">슬픔 · 죽숨</span></div>
+            <div class="wp-dir">페이즈 블레이드는 원래 파괴 불가라 <strong>노에테</strong>! 죽숨은 <strong>에테 필수</strong>.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>4솟 +3활스킬 그랜드 매트런 보우</span><span class="badge ok">신념(Faith)</span></div>
+            <div class="wp-dir">본캐 활마용은 +3활 그메보우, 용병용은 쉐도우·다이아 보우 선호.</div>
+          </div>
+        </div>
+        <div class="wp-card">
+          <div class="wp-act-head"><h3 class="wp-act-title">방패 · 투구 재료</h3></div>
+          <div class="wp-row">
+            <div class="wp-name"><span>4솟 모너크</span><span class="badge warn">영혼 · 불사조</span></div>
+            <div class="wp-dir">일반 방패 중 가장 낮은 힘제(156)로 4솟 가능. 148방 으뜸 (15방상 171).</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>4솟 세이크리드 타아지 (올레지 40~45)</span><span class="badge ok">성기사 전용</span></div>
+            <div class="wp-dir">블럭률 최고. 노에테=영혼·불사조, <strong>에테 4솟=망명</strong>.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>3솟 에테 스파이어드 헬름 · 데몬헤드</span><span class="badge accent">용병 치료</span></div>
+            <div class="wp-dir">방상(10~15%) 붙은 에테 3솟 투구가 용병용 <code>치료(Cure)</code> 인기 재료.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>3솟 다이어뎀 · 그랜드 크라운</span><span class="badge ok">꺼져가는 불길</span></div>
+            <div class="wp-dir">화염 빌드 종결 투구. 힘제 부담 없고 룩도 좋아 노에테 3솟 인기.</div>
+          </div>
+        </div>
+      `
+    },
+    socket: {
+      label: '라주크·큐브 공식',
+      html: `
+        <div class="wp-card">
+          <div class="wp-act-head"><h3 class="wp-act-title">라주크 소켓 퀘스트 (5막 퀘1)</h3><span class="badge warn">난이도별 1회</span></div>
+          <div class="wp-row">
+            <div class="wp-name"><span>일반 · 고급 · 무형 (회색/흰색)</span><span class="badge ok">최대 소켓</span></div>
+            <div class="wp-dir">아이템 레벨(숨렙)에 따라 가능한 <strong>최대 소켓</strong>을 확정으로 뚫어 줌.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>매직 (파랑)</span><span class="badge neutral">1~2소켓 (50/50)</span></div>
+            <div class="wp-dir">오브·써클릿·드루/바바 투구에서 2솟 뜨면 대박!</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>레어 · 유니크 · 세트</span><span class="badge neutral">무조건 1소켓</span></div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>실수 주의 대표 베이스</span><span class="badge bad">체크!</span></div>
+            <div class="wp-dir">· <strong>노말 카우방 크리스탈 소드</strong> → <strong>4솟</strong> (영혼 OK!) / 헬 크소 → 6솟!<br>· <strong>메이지 플레이트</strong> → 최대 <strong>3솟</strong> (수수 안전)<br>· <strong>아콘 플레이트</strong> → 최대 <strong>4솟</strong> (라주크로 3솟 안 나옴!)<br>· <strong>모너크</strong> → 최대 <strong>4솟</strong> (영혼·불사조 안전)</div>
+          </div>
+        </div>
+        <div class="wp-card">
+          <div class="wp-act-head"><h3 class="wp-act-title">호라드림의 함(큐브) 소켓 공식</h3><span class="badge bad">고급 불가</span></div>
+          <p class="wp-sub" style="margin:0 0 10px;">무조건 <strong>일반(노말/에테)</strong> 아이템만 가능. 개수는 1~최대 사이 랜덤!</p>
+          <div class="wp-row">
+            <div class="wp-name"><span>무기</span><span class="badge neutral">랄 + 앰 + 최상급 자수정</span></div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>갑옷</span><span class="badge neutral">탈 + 주울 + 최상급 토파즈</span></div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>투구</span><span class="badge neutral">랄 + 주울 + 최상급 사파이어</span></div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>방패</span><span class="badge neutral">탈 + 앰 + 최상급 루비</span></div>
+          </div>
+        </div>
+      `
+    }
+  };
+
+  const baseTabsEl = document.getElementById('base-tabs');
+  const baseContentEl = document.getElementById('base-content');
+  let baseTab = 'anti';
+
+  Object.keys(BASE_SECTIONS).forEach(k => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (k === baseTab ? ' active' : '');
+    b.textContent = BASE_SECTIONS[k].label;
+    b.addEventListener('click', () => {
+      baseTab = k;
+      baseTabsEl.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      renderBase();
+    });
+    baseTabsEl.appendChild(b);
+  });
+
+  function renderBase() {
+    baseContentEl.innerHTML = BASE_SECTIONS[baseTab].html;
+  }
+
+  renderBase();
+})();
+</script>
+<script>
+  /* PWA 서비스워커 등록 — https(또는 localhost) 환경에서만 등록합니다. */
+  (function () {
+    if (!('serviceWorker' in navigator)) return;
+    var https = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    if (!https) return;
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function (err) {
+        console.warn('서비스워커 등록 실패:', err);
+      });
+    });
+  })();
+</script>
+</body>
+</html>
