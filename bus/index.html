@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>버스 기사 근무 달력</title>
+<!-- ===== SEO ===== -->
+<meta name="description" content="버스 기사 전용 근무 달력. 격일제(월13일형·순수 격일)와 주5일 오전·오후 교대 근무표를 자동으로 만들고, 만근일수·시급/일당·고정수당·연장·대타를 입력해 예상 급여를 바로 계산합니다. 무료.">
+<meta name="keywords" content="버스 기사 근무 달력, 격일제 근무표, 월13일형, 순수 격일, 주5일 교대, 오전 오후 교대, 만근일수, 만근수당, 버스 급여 계산기, 시급제, 일당제, 대타, 근무표">
+<meta name="author" content="도라꾸">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f172a">
+<meta name="application-name" content="버스 기사 근무 달력">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="근무 달력">
+<link rel="canonical" href="https://hudi0219-lab.github.io/doraggu/bus/">
+
+<!-- ===== Open Graph / Twitter ===== -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="버스 기사 근무 달력">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="버스 기사 근무 달력 — 격일제·주5일 교대 근무표, 만근일수·급여 계산기">
+<meta property="og:description" content="격일제(월13일형·순수 격일)와 주5일 오전·오후 교대 근무표를 자동 생성하고 만근일수·시급/일당·수당·연장·대타로 예상 급여를 계산하는 무료 달력.">
+<meta property="og:url" content="https://hudi0219-lab.github.io/doraggu/bus/">
+<meta property="og:image" content="https://hudi0219-lab.github.io/doraggu/bus/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="버스 기사 근무 달력">
+<meta name="twitter:description" content="격일제·주5일 교대 근무표 자동 생성 + 만근일수·예상 급여 계산기 (무료)">
+<meta name="twitter:image" content="https://hudi0219-lab.github.io/doraggu/bus/icon-512.png">
+
+<!-- ===== PWA ===== -->
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #EEF0F3;
+    --text: #111214;
+    --quiet: #646973;
+    --faint: #9298A3;
+    --key: #111214;
+    --on-key: #FFFFFF;
+    /* shift semantic colors */
+    --full: #2563EB;      /* 격일 근무 */
+    --full-bg: #DBEAFE;
+    --am: #0284C7;        /* 오전 */
+    --am-bg: #E0F2FE;
+    --pm: #C2410C;        /* 오후 */
+    --pm-bg: #FFEDD5;
+    --off: #64748B;       /* 휴무 */
+    --off-bg: #E2E8F0;
+    --leave: #15803D;     /* 연차 */
+    --leave-bg: #DCFCE7;
+    --extra: #9333EA;     /* 대타·특근 */
+    --extra-bg: #F3E8FF;
+    --sun: #DC2626;
+    --sat: #2563EB;
+    --radius-card: 20px;
+    --radius-inner: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgb(255 255 255 / .08);
+      --text: #F4F5F7;
+      --quiet: #B2B7C2;
+      --faint: #787E8B;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --full: #60A5FA;
+      --full-bg: rgb(59 130 246 / .18);
+      --am: #38BDF8;
+      --am-bg: rgb(56 189 248 / .18);
+      --pm: #FB923C;
+      --pm-bg: rgb(251 146 60 / .18);
+      --off: #94A3B8;
+      --off-bg: rgb(148 163 184 / .14);
+      --leave: #4ADE80;
+      --leave-bg: rgb(74 222 128 / .16);
+      --extra: #C084FC;
+      --extra-bg: rgb(192 132 252 / .18);
+      --sun: #F87171;
+      --sat: #60A5FA;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px 16px calc(96px + env(safe-area-inset-bottom));
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 2px 2px 12px;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .icon-btn {
+    appearance: none;
+    border: 0;
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 120ms ease-out;
+  }
+  .icon-btn:active { transform: scale(.96); }
+
+  /* Mode switcher */
+  .mode-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: var(--card);
+    padding: 5px;
+    border-radius: 16px;
+    margin-bottom: 12px;
+  }
+  .mode-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--quiet);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    min-height: 44px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 120ms ease-out, background-color 140ms ease-out, color 140ms ease-out;
+  }
+  .mode-btn:active { transform: scale(.97); }
+  .mode-btn.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+
+  /* Stats summary */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .stat {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 13px 10px;
+    text-align: center;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--quiet);
+    margin-bottom: 4px;
+  }
+  .stat-val {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .stat-val small {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+    margin-left: 2px;
+  }
+  .stat-sub {
+    font-size: 11px;
+    color: var(--quiet);
+    margin-top: 3px;
+  }
+
+  @media (min-width: 780px) {
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .cal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .cal-title {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .nav-group { display: flex; gap: 6px; }
+  .nav-btn {
+    appearance: none;
+    border: 0;
+    background: var(--fill);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0 10px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .nav-btn:active { transform: scale(.95); }
+
+  .dow-row {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--quiet);
+    margin-bottom: 6px;
+  }
+  .dow-row .sun { color: var(--sun); }
+  .dow-row .sat { color: var(--sat); }
+
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+  }
+  .day-cell {
+    appearance: none;
+    border: 0;
+    background: var(--fill);
+    color: var(--text);
+    font: inherit;
+    border-radius: 12px;
+    min-height: 60px;
+    padding: 6px 3px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    position: relative;
+    transition: transform 110ms ease-out;
+  }
+  .day-cell:active { transform: scale(.95); }
+  .day-cell.empty { background: transparent; cursor: default; pointer-events: none; }
+  .day-cell.today { box-shadow: 0 0 0 2px var(--key) inset; }
+  .day-cell.selected { box-shadow: 0 0 0 2.5px var(--full) inset; }
+  .day-num {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .day-num.sun { color: var(--sun); }
+  .day-num.sat { color: var(--sat); }
+  .day-tag {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 5px;
+    border-radius: 6px;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+  .day-hr {
+    font-size: 10px;
+    color: var(--quiet);
+    font-weight: 600;
+    line-height: 1;
+  }
+  .dot-manual {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--text);
+    opacity: .55;
+  }
+
+  /* Color classes */
+  .t-full  { background: var(--full-bg);  color: var(--full); }
+  .t-am    { background: var(--am-bg);    color: var(--am); }
+  .t-pm    { background: var(--pm-bg);    color: var(--pm); }
+  .t-off   { background: var(--off-bg);   color: var(--off); }
+  .t-leave { background: var(--leave-bg); color: var(--leave); }
+  .t-extra { background: var(--extra-bg); color: var(--extra); }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .legend .day-tag { font-size: 11px; padding: 3px 8px; }
+
+  /* Editor panel */
+  .card-title {
+    margin: 0 0 10px;
+    font-size: 16px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .sub { font-size: 12px; color: var(--quiet); font-weight: 500; }
+
+  .shift-picker {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+  .sp-btn {
+    appearance: none;
+    border: 0;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    min-height: 44px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 110ms ease-out;
+  }
+  .sp-btn:active { transform: scale(.96); }
+  .sp-btn.picked { box-shadow: 0 0 0 2.5px var(--key) inset; }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .form-grid .full { grid-column: 1 / -1; }
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--quiet);
+    margin: 0 0 4px 2px;
+  }
+  .input, select.input {
+    appearance: none;
+    border: 0;
+    background: var(--fill);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: var(--radius-inner);
+    width: 100%;
+    outline: none;
+  }
+  .input:focus { box-shadow: 0 0 0 2px var(--key); }
+
+  .btn-row { display: flex; gap: 8px; }
+  .btn-primary {
+    appearance: none;
+    border: 0;
+    background: var(--key);
+    color: var(--on-key);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    min-height: 46px;
+    padding: 0 16px;
+    border-radius: var(--radius-inner);
+    cursor: pointer;
+    flex: 1;
+  }
+  .btn-ghost {
+    appearance: none;
+    border: 0;
+    background: var(--fill);
+    color: var(--quiet);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    min-height: 46px;
+    padding: 0 14px;
+    border-radius: var(--radius-inner);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-primary:active, .btn-ghost:active { transform: scale(.97); }
+
+  .settings-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--card);
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: var(--quiet);
+    cursor: pointer;
+    border: 0;
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+    transition: transform 120ms ease-out;
+  }
+  .settings-summary:active { transform: scale(.99); }
+  .settings-summary strong { color: var(--text); }
+  .settings-panel { display: none; }
+  .settings-panel.open { display: block; }
+  .ok-text { color: var(--leave); font-weight: 700; }
+
+  .breakdown {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px 12px;
+    font-size: 13px;
+    color: var(--quiet);
+    margin-top: 8px;
+  }
+  .breakdown strong { color: var(--text); }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--faint);
+    padding: 12px 6px 4px;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>버스 기사 근무 달력</h1>
+    <button class="icon-btn" id="toggle-settings">근무·급여 설정</button>
+  </header>
+
+  <div class="mode-bar" role="tablist" aria-label="근무 형태">
+    <button class="mode-btn active" id="mode-alt" data-mode="alt">격일제 (근무·휴무)</button>
+    <button class="mode-btn" id="mode-shift5" data-mode="shift5">주 5일 (오전·오후)</button>
+  </div>
+
+  <button class="settings-summary" id="settings-summary" type="button">
+    <span id="summary-text">만근 기준 <strong>14일</strong> · 시급제 <strong>12,000원</strong></span>
+    <span style="font-weight:700; color:var(--full);">변경 ›</span>
+  </button>
+
+  <!-- Collapsible Settings -->
+  <section class="card settings-panel" id="settings-panel">
+    <div class="card-title">
+      <span>내 회사 기준 설정</span>
+      <span class="sub">입력 즉시 자동 저장</span>
+    </div>
+    <div class="form-grid">
+      <div class="field">
+        <label for="cfg-route">소속 / 노선 메모</label>
+        <input type="text" class="input" id="cfg-route" placeholder="예: OO운수 100번">
+      </div>
+      <div class="field">
+        <label for="cfg-anchor">격일제 근무 기준일</label>
+        <input type="date" class="input" id="cfg-anchor">
+      </div>
+      <div class="field">
+        <label for="cfg-full-days">월 만근일수 (일)</label>
+        <input type="number" min="1" max="31" inputmode="numeric" class="input" id="cfg-full-days" placeholder="예: 14">
+      </div>
+      <div class="field">
+        <label for="cfg-full-bonus">만근수당 (원)</label>
+        <input type="number" min="0" inputmode="numeric" class="input" id="cfg-full-bonus" placeholder="0">
+      </div>
+      <div class="field">
+        <label for="cfg-full-hr">격일 기본시간 (h)</label>
+        <input type="number" step="0.5" min="0" class="input" id="cfg-full-hr">
+      </div>
+      <div class="field">
+        <label for="cfg-am-hr">오전 기본시간 (h)</label>
+        <input type="number" step="0.5" min="0" class="input" id="cfg-am-hr">
+      </div>
+      <div class="field">
+        <label for="cfg-pm-hr">오후 기본시간 (h)</label>
+        <input type="number" step="0.5" min="0" class="input" id="cfg-pm-hr">
+      </div>
+      <div class="field">
+        <label for="cfg-fixed-bonus">기타 고정수당 (원/월)</label>
+        <input type="number" min="0" inputmode="numeric" class="input" id="cfg-fixed-bonus" placeholder="식대·무사고 등">
+      </div>
+      <div class="field">
+        <label for="cfg-pay-type">급여 계산 방식</label>
+        <select class="input" id="cfg-pay-type">
+          <option value="hourly">시급제 (시간 기준)</option>
+          <option value="daily">일당제 (근무일 기준)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="cfg-wage" id="cfg-wage-label">기준 시급 (원)</label>
+        <input type="number" inputmode="numeric" min="0" class="input" id="cfg-wage" placeholder="예: 12000">
+      </div>
+      <div class="field">
+        <label for="cfg-ot-mult">연장·대타 배율</label>
+        <select class="input" id="cfg-ot-mult">
+          <option value="1">1.0배</option>
+          <option value="1.5">1.5배</option>
+          <option value="2">2.0배</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="cfg-ot-hourly">연장 시급(일당제용, 원)</label>
+        <input type="number" inputmode="numeric" min="0" class="input" id="cfg-ot-hourly" placeholder="비우면 일당÷기본시간">
+      </div>
+      <div class="field full" id="alt-pattern-wrap">
+        <label for="cfg-alt-pattern">격일제 자동 패턴</label>
+        <select class="input" id="cfg-alt-pattern">
+          <option value="13day">격일 + 2주마다 3일 연휴 (월13일형: 14일 주기)</option>
+          <option value="pure">순수 격일 반복 (근무·휴무 1:1)</option>
+        </select>
+      </div>
+      <div class="field full" id="week-pattern-wrap">
+        <label for="cfg-week-pattern">주 5일 자동 패턴 (월~금)</label>
+        <select class="input" id="cfg-week-pattern">
+          <option value="am">평일 오전 고정 (토·일 휴무)</option>
+          <option value="pm">평일 오후 고정 (토·일 휴무)</option>
+          <option value="alt">주 단위 오전 ↔ 오후 교대 (토·일 휴무)</option>
+        </select>
+      </div>
+    </div>
+    <p class="sub" style="margin:6px 2px 0;">* 기본값은 예시예요. 회사마다 다른 만근일수·시간·시급/일당을 직접 입력하면 달력과 예상 급여가 바로 바뀝니다.</p>
+  </section>
+
+  <!-- Monthly Stats -->
+  <section class="stats">
+    <div class="stat">
+      <div class="stat-label">이달 근무</div>
+      <div class="stat-val" id="st-days">0<small>일</small></div>
+      <div class="stat-sub" id="st-days-sub">휴무 0일</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">총 근무시간</div>
+      <div class="stat-val" id="st-hours">0<small>h</small></div>
+      <div class="stat-sub" id="st-ot-sub">연장 0h</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">예상 급여</div>
+      <div class="stat-val" id="st-pay">0<small>만</small></div>
+      <div class="stat-sub" id="st-pay-sub">세전·단순계산</div>
+    </div>
+  </section>
+
+  <div class="main-grid">
+    <!-- Calendar -->
+    <section class="card">
+      <div class="cal-head">
+        <div class="cal-title" id="cal-title">2026년 12월</div>
+        <div class="nav-group">
+          <button class="nav-btn" id="prev-m" aria-label="이전 달">‹</button>
+          <button class="nav-btn" id="today-btn">오늘</button>
+          <button class="nav-btn" id="next-m" aria-label="다음 달">›</button>
+        </div>
+      </div>
+      <div class="dow-row">
+        <div class="sun">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div class="sat">토</div>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+      <div class="legend">
+        <span class="day-tag t-full">근무</span>
+        <span class="day-tag t-am">오전</span>
+        <span class="day-tag t-pm">오후</span>
+        <span class="day-tag t-extra">대타·특근</span>
+        <span class="day-tag t-leave">연차</span>
+        <span class="day-tag t-off">휴무</span>
+      </div>
+    </section>
+
+    <!-- Day Editor -->
+    <section class="card" id="editor-card">
+      <div class="card-title">
+        <span id="ed-date-label">날짜를 선택하세요</span>
+        <span class="sub" id="ed-origin-label"></span>
+      </div>
+      <div class="shift-picker" id="shift-picker">
+        <button class="sp-btn t-full" data-type="full">근무(격일)</button>
+        <button class="sp-btn t-am" data-type="am">오전</button>
+        <button class="sp-btn t-pm" data-type="pm">오후</button>
+        <button class="sp-btn t-extra" data-type="extra">대타·특근</button>
+        <button class="sp-btn t-leave" data-type="leave">연차</button>
+        <button class="sp-btn t-off" data-type="off">휴무</button>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="ed-hr">기본 근무시간 (h)</label>
+          <input type="number" step="0.5" min="0" class="input" id="ed-hr">
+        </div>
+        <div class="field">
+          <label for="ed-ot">연장 시간 (h)</label>
+          <input type="number" step="0.5" min="0" class="input" id="ed-ot">
+        </div>
+        <div class="field full">
+          <label for="ed-memo">메모 (차량번호·첫차/막차·대타 등)</label>
+          <input type="text" class="input" id="ed-memo" placeholder="예: 100번 / 막차 대타">
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-ghost" id="ed-reset">자동 패턴으로</button>
+        <button class="btn-primary" id="ed-save">이 날짜 저장</button>
+      </div>
+      <div class="breakdown" id="month-breakdown"></div>
+    </section>
+  </div>
+
+  <footer>
+    수정한 날짜는 이 달력에 자동 저장돼요.<br>
+    점(•)이 붙은 날짜는 직접 수정한 기록이에요.
+  </footer>
+</div>
+
+<script>
+(function () {
+  const TYPE_META = {
+    full:  { label: '근무', short: '근무', cls: 't-full' },
+    am:    { label: '오전', short: '오전', cls: 't-am' },
+    pm:    { label: '오후', short: '오후', cls: 't-pm' },
+    extra: { label: '대타', short: '대타', cls: 't-extra' },
+    leave: { label: '연차', short: '연차', cls: 't-leave' },
+    off:   { label: '휴무', short: '휴무', cls: 't-off' }
+  };
+
+  function ymd(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function parseYmd(s) {
+    const p = s.split('-').map(Number);
+    return new Date(p[0], p[1] - 1, p[2]);
+  }
+  function dayDiff(a, b) {
+    const ua = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
+    const ub = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
+    return Math.round((ub - ua) / 86400000);
+  }
+
+  const DEFAULT_CFG = {
+    mode: 'alt',
+    altPattern: '13day',
+    route: '',
+    anchor: '2026-12-21',
+    fullDaysTarget: 13,
+    fullBonus: 0,
+    fixedBonus: 0,
+    fullHr: 15,
+    amHr: 8,
+    pmHr: 8,
+    payType: 'hourly',
+    wage: 12000,
+    otMult: 1.5,
+    otHourly: 0,
+    weekPattern: 'alt'
+  };
+
+  function loadCfg() {
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem('bus_cfg') || '{}'); } catch (e) {}
+    const merged = Object.assign({}, DEFAULT_CFG, saved);
+    if (saved.halfHr !== undefined && saved.amHr === undefined) {
+      merged.amHr = saved.halfHr;
+      merged.pmHr = saved.halfHr;
+    }
+    return merged;
+  }
+  function saveCfg() {
+    try { localStorage.setItem('bus_cfg', JSON.stringify(cfg)); } catch (e) {}
+  }
+
+  function loadDay(dateStr) {
+    try {
+      const raw = localStorage.getItem('day_' + dateStr);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+  function saveDay(dateStr, obj) {
+    localStorage.setItem('day_' + dateStr, JSON.stringify(obj));
+  }
+  function removeDay(dateStr) {
+    localStorage.removeItem('day_' + dateStr);
+  }
+
+  let cfg = loadCfg();
+  const today = new Date();
+  let viewY = today.getFullYear();
+  let viewM = today.getMonth();
+  let selectedDate = ymd(today);
+  let draftType = 'off';
+
+  // Auto pattern
+  // 14-day cycle for 만근 13일형: 월·수·금·일 / 휴·화·휴·목 / 금·토·일 휴무
+  const ALT_13_CYCLE = [1,0,1,0,1,0,1, 0,1,0,1,0,0,0];
+
+  function autoForDate(dateStr) {
+    const d = parseYmd(dateStr);
+    if (cfg.mode === 'alt') {
+      const anc = parseYmd(cfg.anchor || ymd(today));
+      const diff = dayDiff(anc, d);
+      let isWork;
+      if ((cfg.altPattern || '13day') === '13day') {
+        const idx = ((diff % 14) + 14) % 14;
+        isWork = ALT_13_CYCLE[idx] === 1;
+      } else {
+        isWork = ((diff % 2) + 2) % 2 === 0;
+      }
+      return isWork
+        ? { type: 'full', hr: Number(cfg.fullHr) || 0, ot: 0, memo: '', manual: false }
+        : { type: 'off', hr: 0, ot: 0, memo: '', manual: false };
+    } else {
+      const dow = d.getDay();
+      if (dow === 0 || dow === 6) {
+        return { type: 'off', hr: 0, ot: 0, memo: '', manual: false };
+      }
+      let t = cfg.weekPattern === 'pm' ? 'pm' : 'am';
+      if (cfg.weekPattern === 'alt') {
+        const anc = parseYmd(cfg.anchor || ymd(today));
+        const wk = Math.floor(dayDiff(anc, d) / 7);
+        t = (((wk % 2) + 2) % 2 === 0) ? 'am' : 'pm';
+      }
+      const hrForT = t === 'pm' ? (Number(cfg.pmHr) || 0) : (Number(cfg.amHr) || 0);
+      return { type: t, hr: hrForT, ot: 0, memo: '', manual: false };
+    }
+  }
+
+  function getEffective(dateStr) {
+    const m = loadDay(dateStr);
+    if (m) return Object.assign({}, m, { manual: true });
+    return autoForDate(dateStr);
+  }
+
+  function syncSettingsUI() {
+    document.getElementById('cfg-route').value = cfg.route || '';
+    document.getElementById('cfg-anchor').value = cfg.anchor || ymd(today);
+    document.getElementById('cfg-full-days').value = cfg.fullDaysTarget || 14;
+    document.getElementById('cfg-full-bonus').value = cfg.fullBonus || 0;
+    document.getElementById('cfg-fixed-bonus').value = cfg.fixedBonus || 0;
+    document.getElementById('cfg-full-hr').value = cfg.fullHr;
+    document.getElementById('cfg-am-hr').value = cfg.amHr;
+    document.getElementById('cfg-pm-hr').value = cfg.pmHr;
+    document.getElementById('cfg-pay-type').value = cfg.payType || 'hourly';
+    document.getElementById('cfg-wage-label').textContent = (cfg.payType === 'daily') ? '기준 일당 (원)' : '기준 시급 (원)';
+    document.getElementById('cfg-wage').value = cfg.wage;
+    document.getElementById('cfg-ot-mult').value = String(cfg.otMult);
+    document.getElementById('cfg-ot-hourly').value = cfg.otHourly || '';
+    document.getElementById('cfg-alt-pattern').value = cfg.altPattern || '13day';
+    document.getElementById('cfg-week-pattern').value = cfg.weekPattern || 'alt';
+    document.getElementById('mode-alt').classList.toggle('active', cfg.mode === 'alt');
+    document.getElementById('mode-shift5').classList.toggle('active', cfg.mode === 'shift5');
+
+    const modeTxt = cfg.payType === 'daily' ? '일당' : '시급';
+    const wTxt = (Number(cfg.wage) || 0).toLocaleString('ko-KR') + '원';
+    document.getElementById('summary-text').innerHTML =
+      '만근 <strong>' + (cfg.fullDaysTarget || 0) + '일</strong> · ' + modeTxt + ' <strong>' + wTxt + '</strong>' +
+      (cfg.mode === 'alt' ? (' · 격일 ' + cfg.fullHr + 'h') : (' · 오전 ' + cfg.amHr + 'h/오후 ' + cfg.pmHr + 'h'));
+  }
+
+  function renderEditor() {
+    const d = parseYmd(selectedDate);
+    const dows = ['일','월','화','수','목','금','토'];
+    document.getElementById('ed-date-label').textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + dows[d.getDay()] + ')';
+    const eff = getEffective(selectedDate);
+    document.getElementById('ed-origin-label').textContent = eff.manual ? '직접 수정됨' : '자동 패턴';
+    draftType = eff.type;
+    document.querySelectorAll('#shift-picker .sp-btn').forEach(b => {
+      b.classList.toggle('picked', b.dataset.type === draftType);
+    });
+    document.getElementById('ed-hr').value = eff.hr;
+    document.getElementById('ed-ot').value = eff.ot || 0;
+    document.getElementById('ed-memo').value = eff.memo || '';
+  }
+
+  function renderCalendar() {
+    document.getElementById('cal-title').textContent = viewY + '년 ' + (viewM + 1) + '월';
+    const grid = document.getElementById('cal-grid');
+    grid.innerHTML = '';
+
+    const first = new Date(viewY, viewM, 1);
+    const lastDate = new Date(viewY, viewM + 1, 0).getDate();
+    const startDow = first.getDay();
+
+    for (let i = 0; i < startDow; i++) {
+      const e = document.createElement('div');
+      e.className = 'day-cell empty';
+      grid.appendChild(e);
+    }
+
+    let workDays = 0, offDays = 0, leaveDays = 0, extraDays = 0, amDays = 0, pmDays = 0, fullDays = 0;
+    let baseHrs = 0, otHrs = 0, extraHrs = 0;
+    const todayStr = ymd(today);
+
+    for (let day = 1; day <= lastDate; day++) {
+      const dt = new Date(viewY, viewM, day);
+      const ds = ymd(dt);
+      const dow = dt.getDay();
+      const eff = getEffective(ds);
+      const tm = TYPE_META[eff.type] || TYPE_META.off;
+
+      if (eff.type === 'off') offDays++;
+      else if (eff.type === 'leave') leaveDays++;
+      else {
+        workDays++;
+        if (eff.type === 'full') fullDays++;
+        if (eff.type === 'am') amDays++;
+        if (eff.type === 'pm') pmDays++;
+        if (eff.type === 'extra') {
+          extraDays++;
+          extraHrs += Number(eff.hr) || 0;
+        } else {
+          baseHrs += Number(eff.hr) || 0;
+        }
+        otHrs += Number(eff.ot) || 0;
+      }
+
+      const btn = document.createElement('button');
+      btn.className = 'day-cell' + (ds === todayStr ? ' today' : '') + (ds === selectedDate ? ' selected' : '');
+      const numCls = dow === 0 ? 'sun' : (dow === 6 ? 'sat' : '');
+      const totalH = (Number(eff.hr) || 0) + (Number(eff.ot) || 0);
+      btn.innerHTML =
+        (eff.manual ? '<span class="dot-manual"></span>' : '') +
+        '<span class="day-num ' + numCls + '">' + day + '</span>' +
+        '<span class="day-tag ' + tm.cls + '">' + tm.short + '</span>' +
+        '<span class="day-hr">' + (totalH > 0 ? totalH + 'h' : '·') + '</span>';
+      btn.addEventListener('click', () => {
+        selectedDate = ds;
+        renderCalendar();
+        renderEditor();
+      });
+      grid.appendChild(btn);
+    }
+
+    const totalHours = baseHrs + otHrs + extraHrs;
+    const wage = Number(cfg.wage) || 0;
+    const mult = Number(cfg.otMult) || 1.5;
+    const targetDays = Math.max(0, Number(cfg.fullDaysTarget) || 0);
+    const fullBonus = Number(cfg.fullBonus) || 0;
+    const fixedBonus = Number(cfg.fixedBonus) || 0;
+    const regularWorkDays = fullDays + amDays + pmDays + leaveDays;
+    const metFull = targetDays > 0 && regularWorkDays >= targetDays;
+    const bonusAdd = (metFull ? fullBonus : 0) + fixedBonus;
+
+    let pay = 0;
+    if (cfg.payType === 'daily') {
+      const refHr = (cfg.mode === 'alt' ? Number(cfg.fullHr) : Number(cfg.amHr)) || 8;
+      const otRate = Number(cfg.otHourly) > 0 ? Number(cfg.otHourly) : (wage / refHr);
+      pay = Math.round(regularWorkDays * wage + extraDays * wage * mult + otHrs * otRate * mult + bonusAdd);
+    } else {
+      pay = Math.round(baseHrs * wage + (otHrs + extraHrs) * wage * mult + bonusAdd);
+    }
+
+    document.getElementById('st-days').innerHTML = workDays + '<small>일</small>';
+    const daysSubEl = document.getElementById('st-days-sub');
+    if (targetDays > 0) {
+      if (metFull) {
+        daysSubEl.innerHTML = '<span class="ok-text">만근 달성!</span> (' + targetDays + '일)';
+      } else {
+        daysSubEl.textContent = '만근까지 ' + Math.max(0, targetDays - regularWorkDays) + '일 (기준 ' + targetDays + '일)';
+      }
+    } else {
+      daysSubEl.textContent = '휴무 ' + offDays + '일' + (leaveDays ? ' · 연차 ' + leaveDays : '');
+    }
+    document.getElementById('st-hours').innerHTML = (Math.round(totalHours * 10) / 10) + '<small>h</small>';
+    document.getElementById('st-ot-sub').textContent = '연장·대타 ' + (Math.round((otHrs + extraHrs) * 10) / 10) + 'h';
+    document.getElementById('st-pay').innerHTML = Math.round(pay / 10000).toLocaleString('ko-KR') + '<small>만원</small>';
+    document.getElementById('st-pay-sub').textContent = pay.toLocaleString('ko-KR') + '원' + (bonusAdd > 0 ? ' (수당 포함)' : ' (단순)');
+
+    document.getElementById('month-breakdown').innerHTML =
+      '<div>격일 <strong>' + fullDays + '일</strong></div>' +
+      '<div>오전/오후 <strong>' + amDays + '/' + pmDays + '일</strong></div>' +
+      '<div>대타·특근 <strong>' + extraDays + '일</strong></div>' +
+      '<div>연차/휴무 <strong>' + leaveDays + '/' + offDays + '일</strong></div>';
+  }
+
+  // Events
+  document.getElementById('toggle-settings').addEventListener('click', () => {
+    document.getElementById('settings-panel').classList.toggle('open');
+  });
+  document.getElementById('settings-summary').addEventListener('click', () => {
+    document.getElementById('settings-panel').classList.toggle('open');
+  });
+
+  ['mode-alt', 'mode-shift5'].forEach(id => {
+    document.getElementById(id).addEventListener('click', () => {
+      cfg.mode = id === 'mode-alt' ? 'alt' : 'shift5';
+      saveCfg();
+      syncSettingsUI();
+      renderCalendar();
+      renderEditor();
+    });
+  });
+
+  ['cfg-route', 'cfg-anchor', 'cfg-full-days', 'cfg-full-bonus', 'cfg-fixed-bonus', 'cfg-full-hr', 'cfg-am-hr', 'cfg-pm-hr', 'cfg-pay-type', 'cfg-wage', 'cfg-ot-mult', 'cfg-ot-hourly', 'cfg-alt-pattern', 'cfg-week-pattern'].forEach(id => {
+    document.getElementById(id).addEventListener('change', () => {
+      cfg.route = document.getElementById('cfg-route').value.trim();
+      cfg.anchor = document.getElementById('cfg-anchor').value || ymd(today);
+      cfg.fullDaysTarget = Math.max(0, parseInt(document.getElementById('cfg-full-days').value || '0', 10) || 0);
+      cfg.fullBonus = Math.max(0, parseInt(document.getElementById('cfg-full-bonus').value || '0', 10) || 0);
+      cfg.fixedBonus = Math.max(0, parseInt(document.getElementById('cfg-fixed-bonus').value || '0', 10) || 0);
+      cfg.fullHr = parseFloat(document.getElementById('cfg-full-hr').value || '0') || 0;
+      cfg.amHr = parseFloat(document.getElementById('cfg-am-hr').value || '0') || 0;
+      cfg.pmHr = parseFloat(document.getElementById('cfg-pm-hr').value || '0') || 0;
+      cfg.payType = document.getElementById('cfg-pay-type').value;
+      cfg.wage = parseInt(document.getElementById('cfg-wage').value || '0', 10) || 0;
+      cfg.otMult = parseFloat(document.getElementById('cfg-ot-mult').value || '1.5') || 1.5;
+      cfg.otHourly = parseInt(document.getElementById('cfg-ot-hourly').value || '0', 10) || 0;
+      cfg.altPattern = document.getElementById('cfg-alt-pattern').value;
+      cfg.weekPattern = document.getElementById('cfg-week-pattern').value;
+      saveCfg();
+      syncSettingsUI();
+      renderCalendar();
+      renderEditor();
+    });
+  });
+
+  document.getElementById('prev-m').addEventListener('click', () => {
+    viewM--;
+    if (viewM < 0) { viewM = 11; viewY--; }
+    renderCalendar();
+  });
+  document.getElementById('next-m').addEventListener('click', () => {
+    viewM++;
+    if (viewM > 11) { viewM = 0; viewY++; }
+    renderCalendar();
+  });
+  document.getElementById('today-btn').addEventListener('click', () => {
+    viewY = today.getFullYear();
+    viewM = today.getMonth();
+    selectedDate = ymd(today);
+    renderCalendar();
+    renderEditor();
+  });
+
+  document.querySelectorAll('#shift-picker .sp-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      draftType = btn.dataset.type;
+      document.querySelectorAll('#shift-picker .sp-btn').forEach(b => b.classList.toggle('picked', b === btn));
+      const hrEl = document.getElementById('ed-hr');
+      if (draftType === 'off' || draftType === 'leave') hrEl.value = 0;
+      else if (draftType === 'full' || draftType === 'extra') hrEl.value = Number(cfg.fullHr) || 15;
+      else if (draftType === 'am') hrEl.value = Number(cfg.amHr) || 8;
+      else hrEl.value = Number(cfg.pmHr) || 8;
+    });
+  });
+
+  document.getElementById('ed-save').addEventListener('click', () => {
+    const hr = parseFloat(document.getElementById('ed-hr').value || '0') || 0;
+    const ot = parseFloat(document.getElementById('ed-ot').value || '0') || 0;
+    const memo = document.getElementById('ed-memo').value.trim();
+    saveDay(selectedDate, { type: draftType, hr, ot, memo });
+    renderCalendar();
+    renderEditor();
+  });
+
+  document.getElementById('ed-reset').addEventListener('click', () => {
+    removeDay(selectedDate);
+    renderCalendar();
+    renderEditor();
+  });
+
+  syncSettingsUI();
+  renderCalendar();
+  renderEditor();
+})();
+</script>
+<script>
+  /* PWA 서비스워커 등록 — https(또는 localhost) 환경에서만, bus/ 스코프로 등록합니다. */
+  (function () {
+    if (!('serviceWorker' in navigator)) return;
+    var https = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    if (!https) return;
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function (err) {
+        console.warn('서비스워커 등록 실패:', err);
+      });
+    });
+  })();
+</script>
+</body>
+</html>
