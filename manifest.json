@@ -1,7 +1,7 @@
 {
   "name": "도라꾸 디아2 툴킷",
   "short_name": "도라꾸 툴킷",
-  "description": "디아2 레저렉션 레더 16기 · 3.4 패치 기준 — 패캐·패힛 프레임, 빌드, 룬워드, 재료(잼드 방지), 줍줍(매직·레어), 길찾기, 속박몹, 득템기록을 한 곳에 모은 무료 툴킷.",
+  "description": "디아2 레저렉션 레더 16기 · 3.4 패치 기준 — 패캐·패힛 프레임, 빌드 16종, 룬워드 80종, 흰템 스킬베이스·재료, 줍줍, 길찾기, 속박몹, 룬 시세(prices.json 정기 갱신)를 한 곳에 모은 무료 툴킷.",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./",
@@ -11,7 +11,10 @@
   "orientation": "any",
   "theme_color": "#101114",
   "background_color": "#101114",
-  "categories": ["utilities", "games"],
+  "categories": [
+    "utilities",
+    "games"
+  ],
   "icons": [
     {
       "src": "icon-192.png",

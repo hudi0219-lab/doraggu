@@ -1,9 +1,10 @@
-/* 도라꾸 디아2 툴킷 서비스워커 — 기본 오프라인 캐시 (v2) */
-const CACHE = 'dorakku-d2r-v2';
+/* 도라꾸 디아2 툴킷 서비스워커 — 기본 오프라인 캐시 + prices.json 네트워크 우선 (v3) */
+const CACHE = 'dorakku-d2r-v3';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
+  './prices.json',
   './favicon.svg',
   './icon-192.png',
   './icon-512.png'
@@ -32,6 +33,26 @@ self.addEventListener('fetch', (event) => {
   let url;
   try { url = new URL(req.url); } catch (e) { return; }
   if (url.origin !== self.location.origin) return; // 외부(광고 등) 요청은 손대지 않음
+
+  // prices.json 은 항상 네트워크 우선(캐시 우회) → 서버 파일이 갱신되면 새로고침만으로 최신 시세
+  if (url.pathname.endsWith('/prices.json')) {
+    event.respondWith(
+      fetch(req, { cache: 'no-store' })
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((cache) => cache.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() =>
+          caches.match(req, { ignoreSearch: true }).then(
+            (hit) => hit || new Response('{}', { status: 504, statusText: 'offline', headers: { 'Content-Type': 'application/json' } })
+          )
+        )
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then((hit) => {

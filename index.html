@@ -6,7 +6,7 @@
 <title>도라꾸 디아2 툴킷</title>
 
 <!-- ===== SEO ===== -->
-<meta name="description" content="도라꾸 디아2 툴킷 — 디아2 레저렉션 레더 16기 · 3.4 패치 기준 패캐·패힛 프레임, 빌드, 룬워드 33종, 재료(잼드 방지), 줍줍(매직·레어), 길찾기, 속박몹, 득템기록을 한 화면에. 설치 없이 무료, 홈 화면·바탕화면 앱처럼 설치 가능.">
+<meta name="description" content="도라꾸 디아2 툴킷 — 디아2 레저렉션 레더 16기 · 3.4 패치 기준 패캐·패힛 프레임, 빌드, 룬워드 80종, 재료(흰템 스킬베이스·잼드 방지), 줍줍(매직·레어·가성비), 길찾기, 속박몹, 룬 시세를 한 화면에. 설치 없이 무료, 홈 화면·바탕화면 앱처럼 설치 가능.">
 <meta name="keywords" content="디아2, 디아블로2 레저렉션, 패캐, 패힛, 프레임 계산기, 룬워드, 잼드, 줍줍, 길찾기, 속박몹, 악마술사, 도라꾸">
 <meta name="author" content="도라꾸">
 <meta name="robots" content="index, follow">
@@ -23,7 +23,7 @@
 <meta property="og:site_name" content="도라꾸 디아2 툴킷">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="도라꾸 디아2 툴킷 — 디아2 필수 정보 8탭 한 화면">
-<meta property="og:description" content="패캐·패힛 프레임, 빌드, 룬워드, 재료(잼드 방지), 줍줍, 길찾기, 속박몹, 득템기록까지. 무료 웹 툴킷, 바탕화면·홈 화면 앱 설치 가능.">
+<meta property="og:description" content="패캐·패힛 프레임, 빌드 16종, 룬워드 80종, 재료(흰템 스킬베이스), 줍줍, 길찾기, 속박몹, 룬 시세까지. 무료 웹 툴킷, 바탕화면·홈 화면 앱 설치 가능.">
 <meta property="og:url" content="https://hudi0219-lab.github.io/doraggu/">
 <meta property="og:image" content="https://hudi0219-lab.github.io/doraggu/icon-512.png">
 <meta property="og:image:width" content="512">
@@ -807,6 +807,111 @@
     color: var(--quiet);
     line-height: 1.45;
   }
+
+  /* ===== v3: 배지·빌드 단계·가격 탭 ===== */
+  .badge-uniq { background: #FEF3C7; color: #92400E; }
+  .badge-merce { background: #E0F2FE; color: #075985; }
+  @media (prefers-color-scheme: dark) {
+    .badge-uniq { background: rgb(245 158 11 / .2); color: #FCD34D; }
+    .badge-merce { background: rgb(56 189 248 / .18); color: #7DD3FC; }
+  }
+  .gear-step {
+    display: grid;
+    grid-template-columns: 62px 1fr;
+    gap: 8px;
+    padding: 4px 0;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .gear-k {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .gear-v { color: var(--text); }
+  .price-meta { display: grid; gap: 6px; margin-bottom: 12px; }
+  .price-meta-row { display: flex; gap: 10px; font-size: 13px; line-height: 1.45; }
+  .price-k { flex: 0 0 58px; color: var(--quiet); font-weight: 600; }
+  .price-v { color: var(--text); font-weight: 600; min-width: 0; }
+  .price-v a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+  .price-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+  .link-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .link-btn:active { transform: scale(.97); }
+  .price-grid { display: grid; gap: 10px; }
+  @media (min-width: 720px) {
+    .price-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .price-card {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 15px 16px;
+  }
+  .price-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .price-name {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .price-name .rw-en {
+    font-size: 12px;
+    color: var(--quiet);
+    font-weight: 500;
+    margin-left: 5px;
+  }
+  .price-val {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .price-val small {
+    font-size: 13px;
+    color: var(--quiet);
+    font-weight: 600;
+    margin-left: 2px;
+  }
+  .price-val.na { color: var(--faint); }
+  .price-sub {
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 6px;
+  }
+  .price-basis {
+    font-size: 12px;
+    color: var(--quiet);
+    line-height: 1.5;
+    margin-top: 4px;
+  }
+  .price-basis a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+  .price-foot {
+    font-size: 12px;
+    color: var(--quiet);
+    line-height: 1.5;
+    margin: 12px 4px 0;
+    text-align: center;
+  }
 </style>
 </head>
 <body>
@@ -818,13 +923,13 @@
 
   <nav class="tabs" role="tablist" aria-label="도구 선택">
     <button class="tab" role="tab" id="tab-btn-bp" aria-selected="true" data-tab="bp">프레임</button>
-    <button class="tab" role="tab" id="tab-btn-build" aria-selected="false" data-tab="build">빌드</button>
+    <button class="tab" role="tab" id="tab-btn-build" aria-selected="false" data-tab="build">빌드·스킬</button>
     <button class="tab" role="tab" id="tab-btn-rw" aria-selected="false" data-tab="rw">룬워드</button>
     <button class="tab" role="tab" id="tab-btn-base" aria-selected="false" data-tab="base">재료</button>
     <button class="tab" role="tab" id="tab-btn-pick" aria-selected="false" data-tab="pick">줍줍</button>
     <button class="tab" role="tab" id="tab-btn-wp" aria-selected="false" data-tab="wp">길찾기</button>
     <button class="tab" role="tab" id="tab-btn-bd" aria-selected="false" data-tab="bd">속박몹</button>
-    <button class="tab" role="tab" id="tab-btn-log" aria-selected="false" data-tab="log">득템기록</button>
+    <button class="tab" role="tab" id="tab-btn-price" aria-selected="false" data-tab="price">룬 시세</button>
   </nav>
 
   <!-- TAB 1: BREAKPOINTS -->
@@ -900,6 +1005,44 @@
         <strong>스왑(W)</strong>했을 때 소집(CtA) + 영혼 모너크 기준 패캐는 별도로 적용돼요.
       </p>
     </div>
+
+    <div class="card" style="margin-top:14px;">
+      <div class="card-title">
+        <span>공속(IAS) 참고 메모 — 자주 보는 빌드</span>
+        <span class="sub">무기 WSM 따라 달라요</span>
+      </div>
+      <p class="tip-line" style="margin-top:0">공속은 패캐처럼 직업 하나로 끝나지 않아요. <strong>무기 기본 공속(WSM)</strong>과 기술마다 표가 달라서, 장비 공속은 그대로 더해지지 않고 <strong>120 × IAS ÷ (120 + IAS)</strong>로 환산돼요. 같은 수치라도 페이즈 블레이드·루닉 탤론(WSM -30)이 훨씬 빠릅니다.</p>
+      <div class="wp-row">
+        <div class="wp-name"><span>악마술사 — 메아리</span><span class="badge ok">패캐</span></div>
+        <div class="wp-dir">메아리는 휘두르는 기술이 아니라 시전이라 <strong>패캐</strong>를 봐요(75% 또는 125%). 무기 공속은 무관!</div>
+      </div>
+      <div class="wp-row">
+        <div class="wp-name"><span>악마술사 — 가르기</span><span class="badge warn">공속 + 주술: 처단</span></div>
+        <div class="wp-dir">직접 휘두르는 기술이라 <strong>공속(IAS)</strong>. 무기 WSM과 <strong>주술: 처단</strong> 레벨이 기술 공속으로 반영돼요. 에테 무기는 내구도가 닳아 '파괴 불가'(영원)가 아니면 못 씀.</div>
+      </div>
+      <div class="wp-row">
+        <div class="wp-name"><span>암살자 — 덫</span><span class="badge ok">공속</span></div>
+        <div class="wp-dir">번개 파수기·불의 파도 설치 속도는 패캐가 아니라 <strong>공속</strong>. 무기 WSM이 그대로 반영돼 루닉 탤론(-30)이 유리해요. 텔레포트(패캐 65/102%)는 따로!</div>
+      </div>
+      <div class="wp-row">
+        <div class="wp-name"><span>성기사 — 질딘·스마이트딘</span><span class="badge ok">페이즈 블레이드</span></div>
+        <div class="wp-dir">무기 1자루 표를 써요. <strong>페이즈 블레이드(WSM -30)</strong>가 가장 유리. 직접 쓰는 광신 오라 레벨만큼 필요한 장비 공속이 줄어요.</div>
+      </div>
+      <div class="wp-row">
+        <div class="wp-name"><span>야만용사 — 소용돌이 · 광분</span><span class="badge ok">4프레임 상한</span></div>
+        <div class="wp-dir">휠윈드는 무기 종류와 무관하게 <strong>4프레임</strong>이 실질 상한. 광분은 쌍수 두 자루 WSM 평균을 봐요.</div>
+      </div>
+      <div class="wp-row">
+        <div class="wp-name"><span>아마존 — 활 / 창(자벨마)</span><span class="badge ok">활·투척 표</span></div>
+        <div class="wp-dir">활은 활 표(그랜드 매트론 보우 = WSM +10), 자벨마는 창 계열 투척 표. 스트레이프·발키리는 첫 타와 이후 타 프레임이 달라요.</div>
+      </div>
+      <div class="wp-row">
+        <div class="wp-name"><span>드루이드 — 늑대인간</span><span class="badge ok">별도 표</span></div>
+        <div class="wp-dir">인간 폼은 패캐(99%/163%)를 보고, 늑대인간 변신은 별도 표 + <strong>늑대인간 스킬 레벨</strong>이 그 자체로 공속을 올려요.</div>
+      </div>
+      <p class="tip-line">정확한 프레임은 무기·기술·오라 레벨을 넣는 공속 계산기(트레디아 공속 계산기 등)에서 확인하세요.</p>
+    </div>
+
   </section>
 
   <!-- TAB 2: BUILDS & SKILLS -->
@@ -924,13 +1067,25 @@
       <div class="sub" id="rw-count" style="margin-top:10px;"></div>
     </div>
     <div class="rw-grid rw-list" id="rw-list"></div>
+
+    <div class="card" style="margin-top:14px;">
+      <div class="card-title">
+        <span>룬 합성 · 파밍 메모</span>
+        <span class="sub">3.4 · 래더 16기</span>
+      </div>
+      <p class="tip-line" style="margin-top:0">
+        <strong>합성</strong>: 같은 룬 3개 → 다음 룬(엘~룸) / 같은 룬 2개 + 상급 보석 → 다음 룬(풀~조드). 잘못 박은 룬은 <strong>헬 + 마을 귀환 주문서</strong>로 비워요(룬은 소실).<br>
+        <strong>드랍</strong>: 백작(1막 잊힌 탑 5층, 헬 최대 로) · 혼돈의 성역 · 카우방 · 트라빈칼(삥바바) · 공포의 영역 · 헬포지(노말 앰 / 나메 우움 / 헬 굴).<br>
+        <strong>주의</strong>: 3.4 개편 '영원'은 악마술사의 군림 온라인 래더·오프라인에만 적용. 모자이크는 16시즌 온라인에서 비래더만 제작 가능.
+      </p>
+    </div>
   </section>
 
-  <!-- TAB 4: RUNEWORD BASE & GEMMED PREVENTION -->
+  <!-- TAB 4: BASE ITEMS (흰템 스킬베이스 · 룬워드 베이스 · 소켓) -->
   <section class="panel" id="panel-base">
     <div class="pick-tip-box">
-      <strong>룬 박기 전 3초 체크!</strong><br>
-      ① <strong>회색(일반·고급·에테)</strong>인지 확인 · ② <strong>소켓 수 딱 맞는지</strong> 확인 · ③ <strong>무기 종류(통찰은 창 불가!)</strong> 확인
+      <strong>룬 박기 전 3초 체크!</strong> ① <strong>회색(일반·고급·에테)</strong>인지 ② <strong>소켓 수 딱 맞는지</strong> ③ <strong>무기·방패 종류</strong>가 맞는지.<br>
+      <strong>스킬 붙은 흰색 재료템</strong>은 첫 탭 <strong>'흰템 스킬베이스'</strong>에서 직업별로 찾아보세요.
     </div>
     <div class="card" style="padding:14px 16px;">
       <div class="chips" id="base-tabs"></div>
@@ -982,60 +1137,27 @@
     <div id="bd-content"></div>
   </section>
 
-  <!-- TAB 7: DROP LOG -->
-  <section class="panel" id="panel-log">
-    <div class="stats-row">
-      <div class="stat-box">
-        <div class="stat-label">등록 건수</div>
-        <div class="stat-val" id="stat-count">0<small>건</small></div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-label">판매중</div>
-        <div class="stat-val" id="stat-selling">0<small>P</small></div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-label">판매완료</div>
-        <div class="stat-val" id="stat-sold">0<small>P</small></div>
-      </div>
-    </div>
-
+  <!-- TAB 8: RUNE PRICE (prices.json 정기 갱신) -->
+  <section class="panel" id="panel-price">
     <div class="card">
       <div class="card-title">
-        <span>새 득템·판매 기록 추가</span>
-        <span class="sub">자동 저장</span>
+        <span>현재 룬 시세</span>
+        <span class="sub" id="price-status">불러오는 중…</span>
       </div>
-      <div class="log-form-grid">
-        <input type="text" class="input full" id="log-name" placeholder="아이템명 (예: 자룬 1개, 에테 4솟 쓰레셔)">
-        <input type="number" inputmode="numeric" class="input" id="log-price" placeholder="가격 (P)">
-        <select class="input" id="log-server">
-          <option value="래더">악군 래더</option>
-          <option value="스탠">스탠다드</option>
-        </select>
-        <input type="text" class="input" id="log-place" placeholder="어디서? (트빈·카생·공역)">
-        <select class="input" id="log-status">
-          <option value="selling">판매중</option>
-          <option value="keep">보관중</option>
-          <option value="sold">판매완료</option>
-        </select>
+      <div class="price-meta" id="price-meta"></div>
+      <div class="price-actions">
+        <a class="link-btn" href="https://www.playnote.co.kr/trade/itemmarket?index=1&serverIndex=12" target="_blank" rel="noopener">플레이노트 룬 시세 바로가기</a>
+        <a class="link-btn" href="https://traderie.com/diablo2resurrected" target="_blank" rel="noopener">트레더리 룬 시세 바로가기</a>
       </div>
-      <button class="btn-primary" id="log-add-btn">기록 추가</button>
+      <p class="tip-line" id="price-source"></p>
     </div>
-
-    <div class="card">
-      <div class="card-title">
-        <span>내 득템 목록</span>
-        <span class="sub">상태 버튼 눌러서 전환</span>
-      </div>
-      <div id="log-list"></div>
-      <div style="text-align:center;">
-        <a class="prompt-link" href="prompt:도라꾸 디아2 툴킷 득템 기록장 보고 시세 정리해 줘">피클에게 시세 정리 요청하기</a>
-      </div>
-    </div>
+    <div class="price-grid" id="price-list"></div>
+    <p class="price-foot">안내: 무료 정적 사이트 특성상 1초 단위 실시간 대신 정기 자동 갱신(prices.json)으로 제공됩니다.</p>
   </section>
 
   <footer>
     수치는 디아2 레저렉션 3.4 패치(래더 16기) 기준이에요.<br>
-    기록장에 넣은 내용은 이 미니앱에 자동 저장돼요.
+    룬 시세는 prices.json 정기 갱신 · 정확한 실시간 시세는 플레이노트·트레더리에서 확인하세요.
   </footer>
 </div>
 
@@ -1095,155 +1217,340 @@
     }
   ];
 
-  // ===== DATA: RUNEWORDS (Season 16 + Reign of the Warlock 5종) =====
+  // ===== DATA: RUNEWORDS (3.4 패치 · 래더 16기 · 80종) =====
   const RUNEWORDS = [
-    // 악마술사의 군림 DLC 신규 5종
-    { ko:'권위', en:'Authority', cat:'악군 신규', slot:'3솟 갑옷', lv:29, order:'헬 + 샤엘 + 랄', opts:'악마술사 기술 +2 · 피해 +40~60% · 패힛 20% · 화염 저항 +30% · 착용 조건 -15% · 타격 시 독기 사슬 / 피격 시 정신 결계' },
-    { ko:'마녀단', en:'Coven', cat:'악군 신규', slot:'3솟 투구', lv:51, order:'이스트 + 랄 + 이오', opts:'모든 기술 +1 · 패캐 20% · 매찬 26~40% · 화염 저항 +30% · 활력 +10 · 적 처치 시 생명력 +1~5' },
-    { ko:'공허', en:'Void', cat:'악군 신규', slot:'3솟 단검', lv:69, order:'주울 + 조드 + 이스트', opts:'모든 기술 +2 · 패캐 40% · 마법 기술 피해 +10~15% · +1~3 심연 · 올스탯 +8~12 · 매찬 30% · 파괴 불가' },
-    { ko:'경계', en:'Vigilance', cat:'악군 신규', slot:'2솟 방패·마법서', lv:53, order:'돌 + 굴', opts:'달려 10% · 막기 30% · 올레 +25~35 · 생명력/마나 +20~40 · 최대 독저 +5% · 피격 시 화염 고리' },
-    { ko:'의식', en:'Ritual', cat:'악군 신규', slot:'3솟 단검', lv:57, order:'앰 + 샤엘 + 오움', opts:'공속 40% · 피해 +250~320% · 악마 피해 +150~250% · 명중률 +200~260% · 피흡 7% · 안식(시체 소멸)' },
+    // 악마술사의 군림(3.0) 신규 5종
+    { ko:'권위', en:'Authority', cat:'악군 신규·갑옷·육성', slot:'3솟 갑옷', lv:29, isNew:true, order:'헬 + 샤엘 + 랄', opts:'악마술사 기술 +2 · 피해 +40~60% · 패힛 +20% · 화염 저항 +30% · 착용 조건 -15% · 타격 시 10% 확률로 15레벨 독기 사슬 · 피격 시 2% 확률로 10레벨 정신 결계' },
+    { ko:'마녀단', en:'Coven', cat:'악군 신규·투구', slot:'3솟 투구', lv:51, isNew:true, order:'이스트 + 랄 + 이오', opts:'모든 기술 +1 · 패캐 +20% · 방어력 +30~50% · 매찬 +26~40% · 화염 저항 +30% · 활력 +10 · 적 처치 시 생명력 +1~5 · 피격 시 5% 확률로 10레벨 인장: 무기력' },
+    { ko:'공허', en:'Void', cat:'악군 신규·무기', slot:'3솟 단검', lv:69, isNew:true, order:'주울 + 조드 + 이스트', opts:'모든 기술 +2 · 패캐 +40% · 마법 기술 피해 +10~15% · 심연 +1~3 · 모든 능력치 +8~12 · 매찬 +30% · 파괴 불가 · 4레벨 노화(충전 35회) · 심연 악마술사 종결' },
+    { ko:'경계', en:'Vigilance', cat:'악군 신규·방패', slot:'2솟 방패·마법서', lv:53, isNew:true, order:'돌 + 굴', opts:'달려/걷기 +10% · 막기 속도 +30% · 방어력 +75~100% · 모든 저항 +25~35 · 생명력/마나 +20~40 · 피격 시 5% 확률로 10레벨 화염 고리 · 마법서에도 제작 가능' },
+    { ko:'의식', en:'Ritual', cat:'악군 신규·무기', slot:'3솟 단검', lv:57, isNew:true, order:'앰 + 샤엘 + 오움', opts:'공속 +40% · 피해 +250~320% · 악마 피해 +150~250% · 명중률 +200~260% · 피흡 7% · 적 처치 시 생명력 +3~5 · 처치한 몬스터 안식 · 피격 시 13% 확률로 1레벨 인장: 죽음' },
 
-    // 인기 종결 / 범용
-    { ko:'집착', en:'Obsession', cat:'무기', slot:'6솟 지팡이', lv:69, order:'벡스 + 이스트 + 렘 + 돌 + 이오 + 네프', opts:'모든 기술 +4 · 패캐 65% · 패힛 60% · 올레 +60~70 · 최대 생명력 +15~25% · 마나 재생 +15~30% (악마술사 한손 착용 가능!)' },
-    { ko:'수수께끼', en:'Enigma', cat:'갑옷', slot:'3솟 갑옷', lv:65, order:'자 + 아이드 + 베르', opts:'모든 기술 +2 · 순간이동 +1 · 달려 45% · 힘 뻥튀기 · 피해 감소 8% · 매찬(렙당 1%) · 적 처치 시 생명력 +14' },
-    { ko:'무한', en:'Infinity', cat:'무기', slot:'4솟 미늘창·창', lv:63, order:'베르 + 말 + 베르 + 아이스트', opts:'12레벨 선고 오라(저항 대폭 감소) · 강타 40% · 적 번개 저항 -45~55% · 용병 종결 무기' },
-    { ko:'소집', en:'Call to Arms', cat:'무기', slot:'5솟 무기', lv:57, order:'앰 + 랄 + 말 + 이스트 + 오움', opts:'전투 지시(+1~6)·전투 명령(+2~6)·전투의 함성(+1~4) · 스왑 피/마나 뻥 필수템' },
-    { ko:'불사조', en:'Phoenix', cat:'방패·무기', slot:'4솟 방패/무기', lv:65, order:'벡스 + 벡스 + 로 + 자', opts:'10~15레벨 속죄 오라 · 증뎀 +350~400% · 적 화염 저항 -28% · 화염/번개 최대 저항 +5/+10%' },
-    { ko:'참나무의 심장', en:'Heart of the Oak', cat:'무기', slot:'4솟 도리깨·지팡이', lv:55, order:'코 + 벡스 + 풀 + 주울', opts:'모든 기술 +3 · 패캐 40% · 올레 +30~40 · 최대 마나 +15% · 캐스터 국룰 무기(오심)' },
-    { ko:'영혼', en:'Spirit', cat:'무기·방패', slot:'4솟 검·방패', lv:25, order:'탈 + 주울 + 오르트 + 앰', opts:'모든 기술 +2 · 패캐 +25~35% · 패힛 55% · 활력 +22 · 마나 +89~112 (초중반·스왑 최고 가성비)' },
-    { ko:'통찰', en:'Insight', cat:'무기', slot:'4솟 미늘창·지팡이·활', lv:27, order:'랄 + 티르 + 탈 + 솔', opts:'12~17레벨 명상 오라(마나 무한 수급) · 증뎀 +200~260% · 시전 속도 35% · 용병 국룰' },
-    { ko:'슬픔', en:'Grief', cat:'무기', slot:'5솟 검·도끼', lv:59, order:'에드 + 티르 + 로 + 말 + 랄', opts:'피해 +340~400 추가 · 공속 +30~40% · 방어 무시 · 악마 피해 · 근접 종결(고뇌)' },
-    { ko:'인내', en:'Fortitude', cat:'갑옷', slot:'4솟 갑옷', lv:59, order:'엘 + 솔 + 돌 + 로', opts:'증뎀 +300% · 올레 +25~30 · 방어력 +200% · 피격 시 얼음 갑옷 · 용병·물리캐 갑옷' },
-    { ko:'명예의 굴레', en:'Chains of Honor', cat:'갑옷', slot:'4솟 갑옷', lv:63, order:'돌 + 우움 + 베르 + 이스트', opts:'모든 기술 +2 · 올레 +65 · 피해 감소 8% · 피흡 8% · 악마/언데드 추뎀 · 매찬 25%' },
-    { ko:'신념', en:'Faith', cat:'무기', slot:'4솟 활·쇠뇌', lv:65, order:'오움 + 자 + 렘 + 엘드', opts:'12~15레벨 광신 오라 · 모든 기술 +1~2 · 올레 +15 · 활마·활용병 종결' },
-    { ko:'꺼져가는 불길', en:'Flickering Flame', cat:'투구', slot:'3솟 투구', lv:55, order:'네프 + 풀 + 벡스', opts:'화염 기술 +3 · 적 화염 저항 -10~15% · 화염 저항 오라(4~8레벨) · 화염 빌드 필수 투구' },
-    { ko:'초승달', en:'Crescent Moon', cat:'무기', slot:'3솟 검·도끼·미늘창', lv:47, order:'샤엘 + 우움 + 티르', opts:'적 번개 저항 -35% · 공속 20% · 상악 25% · 번개 트랩씬/사신/체라 가성비 무기' },
-    { ko:'역병', en:'Plague', cat:'무기', slot:'3솟 검·손톱·단검', lv:67, order:'참 + 샤엘 + 우움', opts:'13~17레벨 정화 오라 · 모든 기술 +1~2 · 공속 20% · 피격 시 저항 감소' },
-    { ko:'안개', en:'Mist', cat:'무기', slot:'5솟 활·쇠뇌', lv:67, order:'참 + 샤엘 + 굴 + 주울 + 아이스트', opts:'8~12레벨 집중 오라 · 모든 기술 +3 · 관통 100% · 올레 +40 · 활마/용병' },
+    // 종결 · 실전 무기
+    { ko:'집착', en:'Obsession', cat:'무기', slot:'6솟 스태프', lv:69, order:'조드 + 이스트 + 렘 + 룸 + 이오 + 네프', opts:'모든 기술 +4 · 패캐 +65% · 패힛 +60% · 모든 저항 +60~70 · 최대 생명력 +15~25% · 마나 재생 +15~30% · 에테 가능(악마술사는 한 손 착용 가능)' },
+    { ko:'무한', en:'Infinity', cat:'무기·용병', slot:'4솟 미늘창·창', lv:63, order:'베르 + 말 + 베르 + 이스트', opts:'12레벨 선고 오라(적 저항 대폭 감소) · 강타 +40% · 적 번개 저항 -45~55% · 피해 +255~325% · 용병 종결 무기' },
+    { ko:'소집', en:'Call to Arms', cat:'무기', slot:'5솟 무기', lv:57, order:'앰 + 랄 + 말 + 이스트 + 오움', opts:'전투 지시 +1~6 · 전투 명령 +2~6 · 전투의 함성 +1~4 · 모든 기술 +1 · 스왑 피/마나 뻥 필수템' },
+    { ko:'불사조', en:'Phoenix', cat:'무기·방패', slot:'4솟 방패·무기', lv:65, order:'벡스 + 벡스 + 로 + 자', opts:'10~15레벨 속죄 오라 · 증뎀 +350~400% · 적 화염 저항 -28% · 화염/번개 최대 저항 +5/+10% · 피해 흡수' },
+    { ko:'참나무의 심장', en:'Heart of the Oak', cat:'무기', slot:'4솟 도리깨·지팡이', lv:55, order:'코 + 벡스 + 풀 + 주울', opts:'모든 기술 +3 · 패캐 +40% · 모든 저항 +30~40 · 최대 마나 +15% · 캐스터 국룰 무기(오심)' },
+    { ko:'영혼', en:'Spirit', cat:'무기·방패·육성', slot:'4솟 검·방패', lv:25, order:'탈 + 주울 + 오르트 + 앰', opts:'모든 기술 +2 · 패캐 +25~35% · 패힛 +55% · 활력 +22 · 마나 +89~112 · 초중반·스왑 최고 가성비' },
+    { ko:'통찰', en:'Insight', cat:'무기·용병·육성', slot:'4솟 미늘창·지팡이·활', lv:27, order:'랄 + 티르 + 탈 + 솔', opts:'12~17레벨 명상 오라(마나 무한 수급) · 증뎀 +200~260% · 공속 +35% · 매찬 +23~40% · 용병 국룰' },
+    { ko:'슬픔', en:'Grief', cat:'무기', slot:'5솟 검·도끼', lv:59, order:'에드 + 티르 + 로 + 말 + 랄', opts:'피해 +340~400 추가 · 공속 +30~40% · 방어 무시 · 악마 피해 + · 근접 종결(고뇌)' },
+    { ko:'신념', en:'Faith', cat:'무기·용병', slot:'4솟 활·쇠뇌', lv:65, order:'오움 + 자 + 렘 + 엘드', opts:'12~15레벨 광신 오라 · 모든 기술 +1~2 · 모든 저항 +15 · 활마·활 용병 종결' },
+    { ko:'초승달', en:'Crescent Moon', cat:'무기', slot:'3솟 검·도끼·미늘창', lv:47, order:'샤엘 + 우움 + 티르', opts:'적 번개 저항 -35% · 공속 +20% · 상악 +25% · 번개 트랩씬·번개소서 가성비 무기' },
+    { ko:'역병', en:'Plague', cat:'무기', slot:'3솟 검·손톱·단검', lv:67, order:'참 + 샤엘 + 우움', opts:'13~17레벨 정화 오라 · 모든 기술 +1~2 · 공속 +20% · 피해 +220~320% · 적 독 저항 -23% · 피격 시 저항 감소' },
+    { ko:'안개', en:'Mist', cat:'무기·용병', slot:'5솟 활·쇠뇌', lv:67, order:'참 + 샤엘 + 굴 + 주울 + 아이드', opts:'8~12레벨 집중 오라 · 모든 기술 +3 · 관통 100% · 모든 저항 +40 · 피해 +325~375% · 활마/용병' },
+    { ko:'모자이크', en:'Mosaic', cat:'무기', slot:'3솟 손톱(클로)', lv:53, order:'말 + 굴 + 앰', opts:'무술 기술 +2 · 공속 +20% · 마무리 일격 50% 확률로 충전 유지(쌍수 100%) · 16시즌 온라인은 비래더만 제작 가능' },
+    { ko:'영원', en:'Eternity', cat:'무기', slot:'5솟 무기', lv:63, order:'앰 + 베르 + 이스트 + 솔 + 수르', opts:'3.4 개편(악군 래더·오프라인): 공속 +30% · 피해 +300~390% · 렙당 최대 피해 +3 · +5 부활(공용) · 파괴 불가 · 강타 20% · 피흡 7% · 빙결 안 됨 · 매찬 30% · 원거리 무기에도 제작 가능' },
+    { ko:'죽음', en:'Death', cat:'무기', slot:'5솟 검·도끼', lv:55, order:'헬 + 엘 + 벡스 + 오르트 + 굴', opts:'강타 50% · 피해 +300~385% · 피흡 7~15% · 치명타 확률 · 파괴 불가 · 에테 베이스 필수' },
+    { ko:'야수', en:'Beast', cat:'무기', slot:'5솟 도끼·해머·셉터', lv:63, order:'베르 + 티르 + 우움 + 말 + 룸', opts:'9레벨 광신 오라 · 곰인간 변신(충전) · 힘 +25~40 · 피해 +240~270% · 조폭네크·용병용' },
+    { ko:'순종', en:'Obedience', cat:'무기·용병', slot:'5솟 미늘창·창', lv:41, order:'헬 + 코 + 주울 + 에드 + 팔', opts:'강타 40% · 적 방어력 -25% · 화염·번개·냉기 저항 +30 · 매찬 +20~30% · 용병 가성비 종결' },
+    { ko:'긍지', en:'Pride', cat:'무기·용병', slot:'4솟 미늘창·창', lv:67, order:'참 + 수르 + 이오 + 로', opts:'16~20레벨 집중 오라 · 피해 +250~310% · 강타 25% · 용병 전용(조폭네크·물리 세팅)' },
+    { ko:'죽음의 숨결', en:'Breath of the Dying', cat:'무기', slot:'6솟 무기', lv:69, order:'벡스 + 헬 + 엘 + 엘드 + 조드 + 에드', opts:'피해 +350~400% · 공속 +60% · 올스탯 +30 · 피흡·마흡 7~15% · 파괴 불가 · 매찬 +50%' },
+    { ko:'정의의 손길', en:'Hand of Justice', cat:'무기', slot:'4솟 무기', lv:67, order:'수르 + 참 + 앰 + 로', opts:'16레벨 신성한 불꽃 오라 · 공속 +33% · 피해 +280~330% · 적 화염 저항 -20% · 정손딘·용딘용' },
+    { ko:'얼음', en:'Ice', cat:'무기', slot:'4솟 활·쇠뇌', lv:65, order:'자 + 로 + 앰 + 샤엘', opts:'10~14레벨 신성한 빙결 오라 · 관통 100% · 냉기 피해 · 냉기 활마용' },
+    { ko:'조화', en:'Harmony', cat:'무기·육성', slot:'4솟 활·쇠뇌', lv:39, order:'티르 + 아이드 + 솔 + 코', opts:'10레벨 원기 오라(달려) · 피해 +200~275% · 활마 육성·스왑용' },
+    { ko:'모서리', en:'Edge', cat:'무기·육성', slot:'3솟 활·쇠뇌', lv:25, order:'티르 + 탈 + 앰', opts:'피해 +35% · 공속 +30% · 상점 가격 -15% · 초반 활마·상점 이용용' },
+    { ko:'열정', en:'Passion', cat:'무기', slot:'4솟 무기', lv:43, order:'돌 + 오르트 + 엘드 + 렘', opts:'모든 기술 +1 · 열의·광폭화 +1 · 공속 +25% · 초중반 근접 임시 무기' },
+    { ko:'서약', en:'Oath', cat:'무기', slot:'4솟 검·도끼·메이스', lv:49, order:'풀 + 말 + 샤엘 + 룸', opts:'피해 +210~340% · 공속 +50% · 울버린 심장(충전) · 파괴 불가 · 에테 베이스 추천' },
+    { ko:'왕 시해자', en:'Kingslayer', cat:'무기', slot:'4솟 검·도끼', lv:53, order:'말 + 우움 + 굴 + 팔', opts:'피해 +230~270% · 공속 +40% · 강타 33% · 상처 +25% · 중반 근접용' },
+    { ko:'균열', en:'Rift', cat:'무기', slot:'4솟 미늘창·셉터', lv:53, order:'헬 + 코 + 렘 + 굴', opts:'타격 시 20% 확률로 16레벨 토네이도 · 공격 시 16% 확률로 21레벨 얼음 보주 · 마법 흡수 +5~10% · 용병·세팅용' },
+    { ko:'혼돈', en:'Chaos', cat:'무기', slot:'3솟 손톱(클로)', lv:57, order:'팔 + 오움 + 우움', opts:'타격 시 9% 확률로 11레벨 얼음 보주 · 소용돌이 +1 · 공속 +35% · 피해 +290~340% · 마법 피해 +216~471 · 혼돈씬 종결' },
+    { ko:'진노', en:'Wrath', cat:'무기', slot:'4솟 활·쇠뇌', lv:63, order:'풀 + 룸 + 베르 + 말', opts:'타격 시 30% 확률로 노화 · 피해 +375% · 활마·용병용' },
+    { ko:'마지막 소원', en:'Last Wish', cat:'무기', slot:'6솟 검·해머·도끼', lv:65, order:'자 + 말 + 자 + 수르 + 자 + 베르', opts:'17레벨 힘 오라 · 강타 +60~70% · 타격 시 생명력 추출 발동 · 피해 +330~375% · 매찬 +20~30% · 최상급 룬워드' },
+    { ko:'집행자', en:'Lawbringer', cat:'무기·용병', slot:'3솟 검·해머·셉터', lv:43, order:'앰 + 렘 + 코', opts:'16~18레벨 신성한 성역 오라(언데드 밀쳐냄) · 타격 시 20% 확률로 15레벨 노화 · 용병 가성비' },
+    { ko:'이성의 목소리', en:'Voice of Reason', cat:'무기', slot:'4솟 검·메이스', lv:43, order:'렘 + 코 + 엘 + 엘드', opts:'타격 시 15% 확률로 13레벨 얼음 보주 · 냉기 피해 추가 · 방어 무시 · 중반 가성비' },
+    { ko:'불굴의 의지', en:'Unbending Will', cat:'무기', slot:'6솟 검', lv:41, order:'팔 + 이오 + 아이드 + 엘드 + 엘 + 헬', opts:'야만용사 전투 기술 +3 · 피해 +300~350% · 피흡 8~10% · 초중반 바바 구원템' },
+    { ko:'선율', en:'Melody', cat:'무기·육성', slot:'3솟 활·쇠뇌', lv:39, order:'샤엘 + 코 + 네프', opts:'활과 쇠뇌 기술 +3 · 공속 +20% · 언데드 피해 +300% · 넉백 · 초반 활마' },
+    { ko:'파멸', en:'Doom', cat:'무기·용병', slot:'5솟 도끼·미늘창·해머', lv:67, order:'헬 + 오움 + 우움 + 로 + 참', opts:'12레벨 신성한 빙결 오라 · 냉기 피해 · 용병·빙결 세팅용' },
+    { ko:'악의', en:'Malice', cat:'무기·육성', slot:'3솟 근접 무기', lv:15, order:'아이드 + 엘 + 에드', opts:'피해 +33~66% · 상처(열린 상처) · 적 방어 -25% · 몬스터 회복 방지 · 초반 1순위' },
+    { ko:'강철', en:'Steel', cat:'무기·육성', slot:'2솟 검·도끼·메이스', lv:13, order:'티르 + 엘', opts:'피해 +20~30% · 공속 +25% · 초반 1순위 무기' },
+    { ko:'힘', en:'Strength', cat:'무기·육성', slot:'2솟 근접 무기', lv:25, order:'앰 + 티르', opts:'피해 +35~40% · 피흡 7% · 강타 25% · 초반' },
+    { ko:'왕의 은총', en:"King's Grace", cat:'무기·육성', slot:'3솟 검·셉터', lv:25, order:'앰 + 랄 + 주울', opts:'피해 +100~120% · 악마·언데드 추뎀 · 명중률 보너스 · 초반 성기사' },
+    { ko:'명예', en:'Honor', cat:'무기·육성', slot:'5솟 근접 무기', lv:27, order:'앰 + 엘 + 아이드 + 티르 + 솔', opts:'모든 기술 +1 · 피해 +160% · 초반 5솟 근접 무기' },
+    { ko:'잎새', en:'Leaf', cat:'무기·육성', slot:'2솟 스태프', lv:19, order:'티르 + 랄', opts:'불 기술 +3 · 파이어 볼트·인페르노·온기 +3 · 초반 불소서' },
+    { ko:'신성한 천둥', en:'Holy Thunder', cat:'무기·육성', slot:'4솟 셉터', lv:21, order:'에드 + 랄 + 오르트 + 탈', opts:'신성한 충격 +3 · 번개 피해 · 초반 성기사' },
+    { ko:'어둠', en:'Black', cat:'무기·육성', slot:'3솟 곤봉·해머·메이스', lv:35, order:'주울 + 이오 + 네프', opts:'강타 40% · 초반 우버돌이·근접용' },
+    { ko:'순백', en:'White', cat:'무기·육성', slot:'2솟 완드', lv:35, order:'돌 + 이오', opts:'독과 뼈 기술 +3 · 뼈 창 +3 · 패캐 +20% · 본네크 종결급 스왑' },
+    { ko:'기억', en:'Memory', cat:'무기', slot:'4솟 스태프', lv:37, order:'룸 + 이오 + 솔 + 에드', opts:'소서 기술 +3 · 패캐 +33% · 에쉴·전자기장 + · 소서 스왑 버프용' },
 
-    // 저항 투구 & 시즌3 (2.6)
-    { ko:'치료', en:'Cure', cat:'투구', slot:'3솟 투구', lv:35, order:'샤엘 + 이오 + 탈', opts:'1레벨 정화 오라(저주·중독 해제) · 중독 시간 -50% · 독저 +40~60% · 용병 생존 종결 투구' },
-    { ko:'방벽', en:'Bulwark', cat:'투구', slot:'3솟 투구', lv:35, order:'샤엘 + 이오 + 솔', opts:'받는 피해 감소 10~15% · 피흡 4~6% · 최대 생명력 +5% · 용병 가성비 투구' },
-    { ko:'접지', en:'Ground', cat:'투구', slot:'3솟 투구', lv:35, order:'샤엘 + 이오 + 오르트', opts:'번개 흡수 10~15% · 번개 저항 +40~60% · 최대 생명력 +5%' },
-    { ko:'담금질', en:'Temper', cat:'투구', slot:'3솟 투구', lv:35, order:'샤엘 + 이오 + 랄', opts:'화염 흡수 10~15% · 화염 저항 +40~60% · 최대 생명력 +5%' },
-    { ko:'화로', en:'Hearth', cat:'투구', slot:'3솟 투구', lv:35, order:'샤엘 + 이오 + 주울', opts:'빙결 안 됨 · 냉기 흡수 10~15% · 냉기 저항 +40~60%' },
-    { ko:'투지', en:'Hustle', cat:'갑옷·무기', slot:'3솟 갑옷/무기', lv:39, order:'샤엘 + 코 + 엘드', opts:'갑옷: 달려 65%·공속 40% / 무기: 1레벨 광신 오라·공속 30% · 맨땅/부캐 꿀템' },
-    { ko:'모자이크', en:'Mosaic', cat:'무기', slot:'3솟 손톱(클로)', lv:53, order:'말 + 굴 + 앰', opts:'무술 기술 +2 · 공속 20% · 마무리 일격 50% 확률 충전 유지(쌍수 시 100%)' },
-    { ko:'탈태', en:'Metamorphosis', cat:'투구', slot:'3솟 드루 전용투구', lv:67, order:'이오 + 참 + 팔', opts:'변신 기술 +5 · 강타 25% · 타격 시 곰/늑대의 표식 · 빙결 안 됨' },
+    // 갑옷
+    { ko:'수수께끼', en:'Enigma', cat:'갑옷', slot:'3솟 갑옷', lv:65, order:'자 + 아이드 + 베르', opts:'모든 기술 +2 · 순간이동 +1 · 달려 +45% · 힘 뻥튀기 · 피해 감소 8% · 매찬(렙당 1%) · 적 처치 시 생명력 +14' },
+    { ko:'인내', en:'Fortitude', cat:'갑옷·무기·용병', slot:'4솟 갑옷·무기', lv:59, order:'엘 + 솔 + 돌 + 로', opts:'증뎀 +300% · 모든 저항 +25~30 · 방어력 +200% · 피격 시 얼음 갑옷 · 용병·물리캐 갑옷' },
+    { ko:'명예의 굴레', en:'Chains of Honor', cat:'갑옷·용병', slot:'4솟 갑옷', lv:63, order:'돌 + 우움 + 베르 + 이스트', opts:'모든 기술 +2 · 모든 저항 +65 · 피해 감소 8% · 피흡 8% · 악마/언데드 추뎀 · 매찬 +25%' },
+    { ko:'배신', en:'Treachery', cat:'갑옷·용병·육성', slot:'3솟 갑옷', lv:43, order:'샤엘 + 주울 + 렘', opts:'공속 +45% · 패힛 +20% · 피격 시 15레벨 흐리기(모든 저항 +60 · 물리 피해 감소 15%) · 용병 국룰' },
+    { ko:'돌', en:'Stone', cat:'갑옷·용병', slot:'4솟 갑옷', lv:47, order:'샤엘 + 우움 + 풀 + 룸', opts:'패힛 +60% · 방어력 +250~290% · 모든 저항 +15 · 돌 골렘·화산탄(충전) · 용병/방어형 갑옷' },
+    { ko:'협박', en:'Duress', cat:'갑옷·육성', slot:'3솟 갑옷', lv:47, order:'샤엘 + 우움 + 주울', opts:'패힛 +40% · 강타 15% · 냉기 피해 · 상처 · 중반 근접 갑옷' },
+    { ko:'용맹', en:'Lionheart', cat:'갑옷·육성', slot:'3솟 갑옷', lv:41, order:'헬 + 룸 + 팔', opts:'힘·민첩·활력 보너스 · 생명력·올레 보너스 · 초중반 만능 갑옷' },
+    { ko:'부', en:'Wealth', cat:'갑옷·육성', slot:'3솟 갑옷', lv:43, order:'렘 + 코 + 티르', opts:'매찬 +100% · 골드 획득 증가 · 삥/매찬 갑옷' },
+    { ko:'연기', en:'Smoke', cat:'갑옷·육성', slot:'2솟 갑옷', lv:37, order:'네프 + 룸', opts:'모든 저항 +50 · 방어력 +75% · 초중반 저항 갑옷' },
+    { ko:'평화', en:'Peace', cat:'갑옷·육성', slot:'3솟 갑옷', lv:29, order:'샤엘 + 주울 + 앰', opts:'활 기술 +2 · 발키리 소환 발동 · 초반 활마' },
+    { ko:'잠행', en:'Stealth', cat:'갑옷·육성', slot:'2솟 갑옷', lv:17, order:'탈 + 에드', opts:'달려 +25% · 패캐 +25% · 패힛 +25% · 마나 재생 +15% · 맨땅 1순위 갑옷' },
+    { ko:'투지', en:'Hustle', cat:'갑옷·무기·육성', slot:'3솟 갑옷·무기', lv:39, order:'샤엘 + 코 + 엘드', opts:'갑옷: 달려 +65%·공속 +40% / 무기(광기): 1레벨 광신 오라·공속 +30% · 맨땅/부캐 꿀템' },
+    { ko:'찔레', en:'Bramble', cat:'갑옷', slot:'4솟 갑옷', lv:61, order:'랄 + 오움 + 수르 + 에드', opts:'가시 오라 · 독 피해 +25~50% · 화염 피해 · 독드루·독네크용' },
+    { ko:'용', en:'Dragon', cat:'갑옷·방패', slot:'3솟 갑옷·방패', lv:61, order:'수르 + 로 + 솔', opts:'15레벨 신성한 불꽃 오라(착용 시) · 화염 흡수 · 용딘·용병용' },
 
-    // 육성 필수
-    { ko:'잠행', en:'Stealth', cat:'갑옷', slot:'2솟 갑옷', lv:17, order:'탈 + 에드', opts:'달려 25% · 패캐 25% · 패힛 25% · 마쟁 15% · 맨땅 1순위 갑옷' },
-    { ko:'학식', en:'Lore', cat:'투구', slot:'2솟 투구', lv:27, order:'오르트 + 솔', opts:'모든 기술 +1 · 마력 +10 · 번개 저항 +30% · 적 처치 시 마나 +2' },
-    { ko:'각운', en:'Rhyme', cat:'방패', slot:'2솟 방패', lv:29, order:'샤엘 + 에드', opts:'빙결 안 됨 · 올레 +25 · 매찬 25% · 막기 확률/속도 증가' },
-    { ko:'배신', en:'Treachery', cat:'갑옷', slot:'3솟 갑옷', lv:43, order:'샤엘 + 주울 + 렘', opts:'공속 45% · 패힛 20% · 피격 시 15레벨 흐리기(올레 +60 · 물피감 15%)' }
+    // 투구
+    { ko:'꺼져가는 불길', en:'Flickering Flame', cat:'투구', slot:'3솟 투구', lv:55, order:'네프 + 풀 + 벡스', opts:'화염 기술 +3 · 적 화염 저항 -10~15% · 4~8레벨 화염 저항 오라 · 화염 빌드 필수 투구' },
+    { ko:'치료', en:'Cure', cat:'투구·용병', slot:'3솟 투구', lv:35, order:'샤엘 + 이오 + 탈', opts:'1레벨 정화 오라(저주·중독 해제) · 중독 시간 -50% · 독 저항 +10~30 · 생명력 +5% · 용병 생존 투구' },
+    { ko:'방벽', en:'Bulwark', cat:'투구·용병', slot:'3솟 투구', lv:35, order:'샤엘 + 이오 + 솔', opts:'받는 피해 10~15% 감소 · 피흡 4~6% · 생명력 회복 +30 · 생명력 +5% · 용병 가성비 투구' },
+    { ko:'접지', en:'Ground', cat:'투구·용병', slot:'3솟 투구', lv:35, order:'샤엘 + 이오 + 오르트', opts:'번개 흡수 10~15% · 번개 저항 +10~30 · 생명력 +5%' },
+    { ko:'담금질', en:'Temper', cat:'투구·용병', slot:'3솟 투구', lv:35, order:'샤엘 + 이오 + 랄', opts:'화염 흡수 10~15% · 화염 저항 +10~30 · 생명력 +5%' },
+    { ko:'화로', en:'Hearth', cat:'투구·용병', slot:'3솟 투구', lv:35, order:'샤엘 + 이오 + 주울', opts:'냉기 흡수 10~15% · 냉기 저항 +10~30 · 빙결 안 됨 · 생명력 +5%' },
+    { ko:'탈태', en:'Metamorphosis', cat:'투구', slot:'3솟 드루 전용 투구', lv:67, order:'이오 + 참 + 팔', opts:'변신 기술 +5 · 강타 25% · 타격 시 곰·늑대의 표식 · 빙결 안 됨' },
+    { ko:'착란', en:'Delirium', cat:'투구', slot:'3솟 투구', lv:51, order:'렘 + 이스트 + 이오', opts:'모든 기술 +2 · 피격 시 혼란·공포 발동 · 스왑·버프용' },
+    { ko:'꿈', en:'Dream', cat:'투구·방패', slot:'3솟 투구·방패', lv:65, order:'이오 + 자 + 풀', opts:'14~15레벨 신성한 충격 오라 · 모든 기술 +1 · 패힛 +20~30% · 생명력 +5~20% · 드림딘(꿈딘)용' },
+    { ko:'학식', en:'Lore', cat:'투구·육성', slot:'2솟 투구', lv:27, order:'오르트 + 솔', opts:'모든 기술 +1 · 마력 +10 · 번개 저항 +30% · 적 처치 시 마나 +2 · 초반 국룰 투구' },
+    { ko:'지혜', en:'Wisdom', cat:'투구', slot:'3솟 투구', lv:45, order:'풀 + 아이드 + 엘드', opts:'관통 33% · 마나 흡수 4~8% · 빙결 안 됨 · 에너지 +10 · 활마·바바 가성비' },
+
+    // 방패
+    { ko:'각운', en:'Rhyme', cat:'방패·육성', slot:'2솟 방패', lv:29, order:'샤엘 + 에드', opts:'빙결 안 됨 · 모든 저항 +25 · 매찬 +25% · 막기 확률·속도 증가' },
+    { ko:'고대인의 서약', en:"Ancients Pledge", cat:'방패·육성', slot:'3솟 방패', lv:21, order:'랄 + 오르트 + 탈', opts:'모든 저항 +43~48 · 초반 저항 방패 1순위' },
+    { ko:'추방', en:'Exile', cat:'방패', slot:'4솟 성기사 전용 방패', lv:57, order:'오움 + 벡스 + 벡스 + 돌', opts:'13~16레벨 속죄 오라 · 강타 15% · 파괴 불가 · 에테 성기사 방패 베이스 · 슴딘 종결' },
+    { ko:'광채', en:'Splendor', cat:'방패', slot:'2솟 방패', lv:37, order:'에드 + 룸', opts:'모든 기술 +1 · 패캐 +10% · 매찬 +20% · 방어력 +60~100% · 2솟 스왑용' },
+    { ko:'성역', en:'Sanctuary', cat:'방패', slot:'3솟 방패', lv:49, order:'코 + 코 + 말', opts:'12~16레벨 신성한 성역 오라 · 패힛 +20% · 방어력 +130~160% · 언데드 밀쳐냄 · 중반 방패' }
   ];
 
-  // ===== DATA: BUILDS & SKILLS (Patch 3.4 / Season 16) =====
+  // ===== DATA: BUILDS & SKILLS (3.4 패치 · 래더 16기 · 16종) =====
   const BUILDS = [
     {
       clsId:'warlock', cls:'악마술사', name:'심연 악마술사', tag:'입문·올라운드', fcr:125, fhr:86,
+      res:'올레지 75% (지옥은 -100 페널티 → 장비·참으로 채우기)',
       summary:'마법 피해라 면역에 거의 안 막히고, 끌어당기기 덕분에 생존력이 압도적인 1순위 빌드.',
-      stats:{ str:'장비 착용치', dex:'0', vit:'남는 전부 올인', ene:'0 (통찰 용병)' },
-      skills:'[마스터 20] 심연 · 독기 사슬 · 독기 볼트 (상호 시너지)\n[필수 1] 향상된 엔트로피 · 인장: 죽음 · 인장: 무기력 · 주술: 흡수 · 소모 · 파멸자 소환\n[추천] 악마 숙련 버프 포함 10(악마 3마리), 남는 포인트는 소모 또는 피의 맹세',
-      gear:'가성비: 집착 · 메피스토의 고문서 · 샤코 · 수수께끼 · 마수 · 스웹 · 마라 · 새총+조던 · 망령걸음\n종결: 공허(3심연 단검) · 우움/우버주얼 메피고서 · 기드벨트 · 쌍 오팔맥/새총\n용병: 2막 기도/위세 (통찰 · 치료 · 배신/명굴)',
-      play:'파멸자 소환 → 소모(마법 증뎀+20%, 마깍-10%) 버프 유지 → 인장: 죽음 → 심연 → 독기 사슬'
+      stats:{ str:'장비 착용치 (모너크 156)', dex:'0', vit:'남는 전부 올인', ene:'0 (통찰 용병)' },
+      skills:'[마스터 20] 심연 · 독기 사슬 · 독기 볼트 (서로 시너지 10%씩)\n[필수 1] 향상된 엔트로피 · 인장: 죽음 · 인장: 무기력 · 주술: 흡수 · 소모\n[악마] 악마 숙련 10(3마리) · 파멸자 소환 → 소모로 먹어 버프\n[찍는 순서] 독기 볼트 → 심연 → 독기 사슬 → 악마 숙련 10 → 향상된 엔트로피 1 → 나머지 소모·피의 맹세',
+      steps:[
+        { k:'가성비', v:'집착(6솟 스태프) · 영혼/경계 마법서 · 학식 투구 · 잠행→배신 갑옷 · 마수 · 패캐링' },
+        { k:'중급', v:'메피스토의 고문서(아르스 둘메피스토스) · 샤코 · 수수께끼 · 스웹 · 마라 · 조던' },
+        { k:'종결', v:'공허(3솟 +3 심연 단검) · 우움작 메피고서 · 기드벨트 · 쌍 오팔맥/새총' }
+      ],
+      merc:'2막 기도/위세 (통찰 → 무한 · 치료 · 배신/명굴)',
+      farm:'혼돈의 성역 · 바알 · 카우방 · 공포의 영역',
+      play:'인장: 죽음 → 심연으로 모으기 → 독기 사슬 부착. 보스는 독기 사슬 10개 + 독기 볼트. 파멸자 소모 버프 유지!'
     },
     {
       clsId:'warlock', cls:'악마술사', name:'물리 메아리 악마술사', tag:'인기 주력', fcr:125, fhr:56,
+      res:'올레지 75% · 물리 피해 감소(배신·명굴) 있으면 편함',
       summary:'근접 무기를 들지만 시전(패캐)으로 메아리를 10발 날리는 원거리 물리 빌드. 공속이 아니라 패캐!',
       stats:{ str:'남는 전부(피해↑)', dex:'명중률 8,000~10,000', vit:'피통 2,500~3,500', ene:'마나 600 선' },
-      skills:'[마스터 20] 메아리치는 타격 · 거울상 칼날 · 칼날 이동\n[필수 1] 주술: 재앙 · 인장: 무기력 · 소모 · 악마 숙련 10(버프 포함)\n[남는 포인트] 공중부양 숙련 (또는 소모)',
-      gear:'시작: 에테 통찰(파르티잔↑) · 호라존 세트 · 스웹 · 쌍 패캐링\n완성: 수수께끼 · 메피고서(우움) · 안수 · 망령걸음 · 마라 · 물리파괴참\n용병: 2막 위세 + 긍지 · 치료 · 인내/명굴',
-      play:'속박 악마는 피해 증폭(앰플) 붙은 놈으로! 공속(IAS) 필요 없고 75% → 125% 패캐만 맞추세요.'
+      skills:'[마스터 20] 메아리치는 타격 · 거울상 칼날 · 칼날 이동\n[필수 1] 주술: 재앙 · 인장: 무기력 · 소모 · 악마 숙련 10(3마리) · 악마 속박 15(유니크까지)\n[남는 포인트] 공중부양 숙련(증뎀·극대화)',
+      steps:[
+        { k:'가성비', v:'에테 통찰(파르티잔↑) · 호라존 세트 · 스웹 · 쌍 패캐링 · 배신' },
+        { k:'중급', v:'수수께끼 · 메피고서 · 안수 · 망령걸음 · 마라 · 물리 파괴참' },
+        { k:'종결', v:'죽음의 숨결/영원(에테 썬더 마울) · 우움작 메피고서 · 기드벨트 · 쌍 오팔맥' }
+      ],
+      merc:'2막 위세 + 긍지 · 치료 · 인내/명굴 (속박 악마는 피해 증폭(앰플) 붙은 놈으로!)',
+      farm:'혼돈의 성역 · 카우방 · 공포의 영역',
+      play:'패캐 75%(10프레임) 타협 또는 125%(9프레임) 광패. 무기 공속은 무관, 무기 피해량만 봐요.'
+    },
+    {
+      clsId:'warlock', cls:'악마술사', name:'처단(마법) 메아리 악마술사', tag:'가성비 마딜', fcr:125, fhr:56,
+      res:'올레지 75% · 적 마법 저항 감소를 최우선',
+      summary:'주술: 처단의 마법 폭발을 메아리로 뿌리는 빌드. 속박 악마를 잘 골라야 하는 물리 메아리보다 부담이 적어요.',
+      stats:{ str:'장비 착용치', dex:'0', vit:'남는 전부', ene:'마나 600 선' },
+      skills:'[마스터 20] 주술: 처단 · 거울상 칼날 · 주술: 재앙 · 소모(시너지)\n[필수 1] 메아리치는 타격 · 인장: 무기력 · 인장: 죽음 · 악마 숙련 10 · 악마 속박 15\n[남는 포인트] 공중부양 숙련',
+      steps:[
+        { k:'가성비', v:'통찰/집착 · 배신 · 마녀단 투구 · 룬워드 영혼 · 마법 참' },
+        { k:'중급', v:'수수께끼 · 메피고서 · 스웹 · 마수 · 마법 파괴참' },
+        { k:'종결', v:'공허(마법 기술 피해) · 우움작 메피고서 · 기드벨트 · 쌍 오팔맥' }
+      ],
+      merc:'2막 위세/기도 (통찰 → 무한 · 치료 · 인내)',
+      farm:'혼돈의 성역 · 바알 · 공포의 영역',
+      play:'처단·재앙 버프를 건 뒤 메아리로 발사. 단일은 주술: 재앙, 다수는 주술: 처단!'
     },
     {
       clsId:'warlock', cls:'악마술사', name:'화염(종말) 악마술사', tag:'고점 1위', fcr:125, fhr:56,
+      res:'올레지 75% · 화염 파괴참 필수',
       summary:'화염 파괴참이 필수지만 장비가 모이면 악마술사 중 가장 화력이 폭발하는 광역 빌드.',
       stats:{ str:'장비 착용치', dex:'0', vit:'남는 전부 올인', ene:'장비 포함 800~1,500' },
-      skills:'[마스터 20] 종말 · 화염 파도 · 화염 고리\n[필수 1] 인장: 무기력 · 인장: 죽음 · 주술: 흡수 · 오염된 자/파멸자 소환 · 악마 속박\n[남는 포인트] 악마 숙련(함성 포함 10) + 소모',
-      gear:'가성비: 집착 · 꺼져가는 불길 · 아르스 알디아볼로스 · 수수께끼 · 마수 · 스웹 · 마라 · 화염파괴참\n종결: 망송의 가르침 · 3혼돈 20패캐 2솟 써클릿 · 쌍 조던/오팔맥\n용병: 2막 기도/위세 (통찰 → 무한 · 치료 · 명굴/인내)',
-      play:'오염된 자 소환 → 소모 버프 유지 후 종말(1.8초 쿨) + 화염 파도 연계!'
+      skills:'[마스터 20] 종말 · 화염 파도 · 화염 고리\n[필수 1] 인장: 무기력 · 인장: 죽음 · 주술: 흡수 · 오염된 자/파멸자 소환 · 악마 속박\n[남는 포인트] 악마 숙련 10 + 소모',
+      steps:[
+        { k:'가성비', v:'집착 · 꺼져가는 불길 · 아르스 알디아볼로스 · 수수께끼 · 마수 · 스웹 · 마라 · 화염 파괴참' },
+        { k:'중급', v:'20패캐 2솟 써클릿 · 쌍 조던 · 기드벨트' },
+        { k:'종결', v:'으뜸 아르스 알디아볼로스(종말 +5) · 3화염 20패캐 2솟 써클릿 · 화깎 주얼 · 쌍 오팔맥' }
+      ],
+      merc:'2막 기도/위세 (통찰 → 무한 · 치료 · 명굴/인내)',
+      farm:'혼돈의 성역 · 카우방 · 공포의 영역 · 트라빈칼',
+      play:'오염된 자 소환 → 소모 버프 유지 → 종말(1.8초 쿨) + 화염 파도 연계!'
     },
     {
       clsId:'warlock', cls:'악마술사', name:'소환(속박) 악마술사', tag:'손 편함', fcr:75, fhr:39,
+      res:'올레지 75% · 속박 악마가 몸빵을 서요',
       summary:'강력한 악마를 속박해 대신 싸우게 하는 초편안 빌드. 1인방·복귀 유저에게 딱!',
       stats:{ str:'장비 착용치', dex:'0', vit:'남는 전부 올인', ene:'0 (통찰 용병)' },
-      skills:'[마스터 20] 악마 속박 · 악마 숙련 · 죽음의 징표 · 포식\n[필수 1] 인장: 무기력 · 인장: 죽음 · 소모\n[운영] 몹 많은 곳은 염소인간+파멸자, 보스는 염소인간 2마리 추천',
-      gear:'시작: 영혼(검·방패) · 권위(갑옷) · 패캐 75%\n완성: 집착 · 수수께끼 · 메피고서 · 스웹 · 마라 · 혼돈/소환참\n용병: 2막 위세 (통찰 → 무한 · 치료 · 명굴)',
+      skills:'[마스터 20] 악마 속박 · 악마 숙련 · 죽음의 징표 · 포식\n[필수 1] 인장: 무기력 · 인장: 죽음 · 소모\n[운영] 몹 많은 곳은 염소인간+파멸자, 보스는 염소인간 2마리 추천. 속박은 하드포인트(용사 10·고유 15·슈퍼유니크 20)!',
+      steps:[
+        { k:'가성비', v:'영혼(검·방패) · 권위(갑옷) · 패캐 75% · 학식/치료 투구' },
+        { k:'중급', v:'집착 · 수수께끼 · 메피고서 · 스웹 · 마라 · 소환참' },
+        { k:'종결', v:'공허 · 메피고서 · 기드벨트 · 쌍 조던 · 쌍 소환참' }
+      ],
+      merc:'2막 위세 (통찰 → 무한 · 치료 · 명굴)',
+      farm:'어디든 편하게 · 공포의 영역',
       play:'저주받음·오라 붙은 정예 악마를 속박해 앞세우고 편하게 전리품만 주우면 돼요.'
     },
     {
+      clsId:'warlock', cls:'악마술사', name:'가르기 악마술사', tag:'근접 물리', fcr:75, fhr:56,
+      res:'올레지 75% · 빙결 안 됨 필수 · 물리 피해 감소 추천',
+      summary:'가르기 한 바퀴로 전방 360도를 베는 근접 물리 빌드. 직접 휘두르는 기술이라 패캐가 아니라 공속(IAS)!',
+      stats:{ str:'남는 전부(피해↑)', dex:'명중률 8,000~10,000', vit:'피통 2,500~3,500', ene:'마나 400~600' },
+      skills:'[마스터 20] 가르기 · 거울상 칼날 · 주술: 처단 (시너지)\n[필수 1] 인장: 무기력 · 인장: 죽음 · 악마 숙련 10 · 악마 속박 15 · 피의 맹세\n[남는 포인트] 공중부양 숙련 · 가르기 공속은 주술: 처단 레벨과 무기 WSM을 봐요!',
+      steps:[
+        { k:'가성비', v:'서약(에테 버서커 액스) · 배신 · 룬워드 투구(지혜) · 안수 · 선혈기수' },
+        { k:'중급', v:'영원(3.4 개편: 공속 +30%) · 수수께끼 · 대군주 · 명굴 · 물리 파괴참' },
+        { k:'종결', v:'에테 영원(썬더 마울/버서커 액스) · 기드벨트 · 쌍 오팔맥' }
+      ],
+      merc:'2막 위세/기도 (무한 · 치료 · 인내) + 속박 악마는 광신 오라',
+      farm:'카우방 · 혼돈의 성역 · 공포의 영역',
+      play:'가르기는 무기 내구도가 닳아 에테를 못 쓰지만 「파괴 불가」 옵션(영원)이 있으면 돼요. 몹 무리엔 가르기, 보스엔 거울상 칼날.'
+    },
+    {
       clsId:'sorc', cls:'원소술사', name:'블리자드(냉기) 소서', tag:'맨땅 1순위', fcr:105, fhr:60,
+      res:'올레지 75% (지옥 -100 → 목표 75)',
       summary:'장비 없이도 메피·안다·고대 하수도를 썰어버리는 시즌 초 부동의 앵벌 캐릭터.',
       stats:{ str:'모너크 156', dex:'0', vit:'남는 전부 올인', ene:'0 (통찰 용병)' },
-      skills:'[마스터 20] 눈보라(블리자드) · 얼음 살 · 얼음 작렬 · 빙하 가시\n[필수 1] 염력 · 순간이동 · 전자기장 · 온기 · 얼어붙은 갑옷\n[냉기 숙련] 장비 포함 27~32레벨(냉깎 -150~175%) 맞춤',
-      gear:'가성비: 망울(신오브)/영혼 · 샤코 · 구교복 · 영혼 모너크 · 마수 · 배추 · 금박허리띠\n완성: 죽음의 깊이 · 밤날개 · 수수께끼/명굴 · 냉기파괴참\n용병: 2막 신성한 빙결/기도 (통찰 · 치료 · 배신/인내)',
+      skills:'[마스터 20] 눈보라 · 얼음 살 · 얼음 작렬 · 빙하 가시\n[필수 1] 염력 · 순간이동 · 전자기장 · 온기 · 얼어붙은 갑옷\n[냉기 숙련] 장비 포함 27~32레벨(냉깎 -150~175%)',
+      steps:[
+        { k:'가성비', v:'망울(신오브)·영혼 검/모너크 · 샤코 · 구교복 · 마수 · 배추 · 금박 허리띠' },
+        { k:'중급', v:'죽음의 깊이 · 밤날개 · 수수께끼/명굴 · 냉기 파괴참' },
+        { k:'종결', v:'으뜸 밤날개 · 3냉기 20패캐 써클릿 · 수수께끼 · 쌍 조던 · 냉기 파괴참' }
+      ],
+      merc:'2막 신성한 빙결/기도 (통찰 → 무한 · 치료 · 배신/인내)',
+      farm:'메피스토 · 안다리엘 · 고대 하수도 · 핏빛 황무지(피트)',
       play:'순간이동으로 거리 벌리고 눈보라 떨어뜨린 뒤 쿨타임에 얼음 작렬 연사!'
     },
     {
       clsId:'sorc', cls:'원소술사', name:'탈셋 / 번개 소서', tag:'올라운드 파밍', fcr:105, fhr:86,
+      res:'올레지 75% (탈셋 보너스 포함)',
       summary:'가성비 좋게 전 지역을 도는 탈셋 세팅. 번개·연쇄번개는 패캐 117%를 챙겨야 빨라요.',
       stats:{ str:'모너크 156', dex:'0', vit:'남는 전부 올인', ene:'0' },
       skills:'[번개 기준 마스터 20] 번개 · 연쇄 번개 · 번개 숙련 · 번개 줄기\n[필수 1] 염력 · 순간이동 · 전자기장 · 온기\n[남는 포인트] 노바(번개 파장)',
-      gear:'가성비: 탈 라샤 풀세트(목걸이·갑옷·벨트·무기·투구) · 영혼 모너크(35패캐) · 마수 · 쌍 패캐/매찬링\n종결: 다뎀 · 초승달/엘드리치 · 수수께끼 · 번개파괴참\n용병: 2막 기도 (무한 · 치료 · 인내/명굴)',
+      steps:[
+        { k:'가성비', v:'탈 라샤 풀세트 · 영혼 모너크(35패캐) · 마수 · 쌍 패캐/매찬링' },
+        { k:'중급', v:'다뎀 · 초승달/엘드리치 · 수수께끼 · 번개 파괴참' },
+        { k:'종결', v:'으뜸 다뎀(5/5작) · 3번개 20패캐 써클릿 · 수수께끼 · 쌍 조던 · 번개 파괴참' }
+      ],
+      merc:'2막 기도 (무한 · 치료 · 인내/명굴)',
+      farm:'메피스토 · 트라빈칼 · 혼돈의 성역 · 카우방',
       play:'일반 스킬은 105%(8프레임), 번개·연쇄번개 주력은 117%(12프레임)를 꼭 넘기세요.'
     },
     {
       clsId:'paladin', cls:'성기사', name:'해머딘 (축복받은 망치)', tag:'전통 국밥', fcr:125, fhr:48,
+      res:'올레지 75% · 막기 확률 75% (신성한 방패)',
       summary:'마법 면역이 거의 없어 전 액트·카생·바알을 안정적으로 도는 클래식 최강 올라운더.',
-      stats:{ str:'장비 착용치', dex:'신성한 방패 후 블럭 75%', vit:'남는 전부 올인', ene:'0' },
+      stats:{ str:'장비 착용치', dex:'신성한 방패 후 막기 75%', vit:'남는 전부 올인', ene:'0' },
       skills:'[마스터 20] 축복받은 망치 · 집중 · 축복받은 조준 · 원기\n[필수 1] 구원 · 속죄 · 돌진\n[남는 포인트] 신성한 방패',
-      gear:'가성비: 영혼 검/방패 · 구교복 · 샤코 · 마수 · 스웹 · 배추 · 마라\n종결: 참나무의 심장(오심) · 수수께끼 · 자카룸/영혼 세타 · 조던\n용병: 2막 기도/신성한 빙결 (통찰 · 치료 · 인내)',
-      play:'집중 오라 켜고 몹 바로 아래(6시~7시 방향) 붙어서 망치 돌리면 100% 적중!'
+      steps:[
+        { k:'가성비', v:'영혼 검/방패 · 구교복 · 샤코 · 마수 · 스웹 · 배추 · 마라' },
+        { k:'중급', v:'참나무의 심장(오심) · 수수께끼 · 자카룸/세이크리드 타아지 영혼 · 조던' },
+        { k:'종결', v:'오심 · 세이크리드 타아지 45올레 영혼 · 수수께끼 · 쌍 조던 · 전투 피참' }
+      ],
+      merc:'2막 기도/신성한 빙결 (통찰 · 치료 · 인내)',
+      farm:'혼돈의 성역 · 바알 · 카우방 · 트라빈칼',
+      play:'집중 오라 켜고 몹 바로 아래(6시~7시 방향) 붙어서 망치를 돌리면 100% 적중!'
+    },
+    {
+      clsId:'paladin', cls:'성기사', name:'피스트딘 (천상의 주먹)', tag:'원거리 광역', fcr:125, fhr:48,
+      res:'올레지 75% · 번개 저항은 파괴참으로 보완',
+      summary:'천상의 주먹의 번개 낙하 + 신성한 빛줄기 연발로 화면 밖에서도 때리는 유틸 최강 빌드.',
+      stats:{ str:'장비 착용치', dex:'신성한 방패 후 막기 75%', vit:'남는 전부 올인', ene:'0' },
+      skills:'[마스터 20] 천상의 주먹 · 신성한 충격 · 신성한 빛줄기\n[필수] 선고 1~20 · 구원 · 속죄 · 돌진 · 신성한 방패\n[남는 포인트] 축복받은 망치·집중(해머딘 겸용 가능)',
+      steps:[
+        { k:'가성비', v:'오심 · 영혼 세타/자카룸 · 샤코 · 구교복 · 마수 · 스웹 · 마라' },
+        { k:'중급', v:'수수께끼 · 다뎀 · 번개 파괴참 · 쌍 패캐링' },
+        { k:'종결', v:'3천상의 주먹 +3선고 셉터 소집 · 으뜸 다뎀 · 수수께끼 · 쌍 조던' }
+      ],
+      merc:'2막 기도 (통찰 → 무한 · 치료 · 명굴)',
+      farm:'혼돈의 성역 · 바알 · 핏빛 황무지(피트) · 공포의 영역',
+      play:'선고를 켜고 천상의 주먹 → 빛줄기 연발. 번개 면역은 번개 파괴참으로 뚫어요.'
     },
     {
       clsId:'amazon', cls:'아마존', name:'자벨마 (번개 격노)', tag:'카생·카우 최강', fcr:68, fhr:52,
+      res:'올레지 75% · 번개 저항 신경 쓰기',
       summary:'카우방·혼돈의 성역·바알 몹 떼를 창 한 방에 화면째 지워버리는 압도적 광역 딜러.',
       stats:{ str:'모너크 156', dex:'타이탄 착용치(109↑)', vit:'남는 전부 올인', ene:'0' },
       skills:'[마스터 20] 번개의 격노 · 전류의 일격 · 번개 일격 · 번개 줄기\n[필수 1] 회피 3종 · 발키리(선택) · 관통(장비 포함 9레벨=69%+ 관통벨트)\n[남는 포인트] 번개 일격 시너지',
-      gear:'핵심: 타이탄(에테 추천) · 불사조/영혼 모너크 · 다뎀 · 수수께끼 · 2투창 20공속 장갑 · 관통벨트(면도칼) · 대군주 · 칠흑 서리\n용병: 2막 위세/기도 (무한 · 치료 · 명굴/인내)',
-      play:'불사조 속죄 오라 덕분에 마나·피 걱정 끝! 20공속+관통벨트 조합이 핵심이에요.'
+      steps:[
+        { k:'가성비', v:'타이탄 · 불사조/영혼 모너크 · 다뎀 · 수수께끼 · 2투창 20공속 장갑 · 관통벨트 · 대군주 · 칠흑 서리' },
+        { k:'중급', v:'에테 타이탄 · 불사조 모너크 · 다뎀 · 수수께끼 · 스웹 · 3투창 20공속 써클릿' },
+        { k:'종결', v:'에테 으뜸 타이탄 · 45올레 불사조 세타 · 5/5작 다뎀 · 수수께끼 · 쌍 조던 · 투창 피참' }
+      ],
+      merc:'2막 위세/기도 (무한 · 치료 · 명굴/인내)',
+      farm:'카우방 · 혼돈의 성역 · 바알 · 공포의 영역',
+      play:'불사조 속죄 오라 덕분에 마나·피 걱정 끝! 20공속 장갑 + 관통벨트 조합이 핵심이에요.'
     },
     {
       clsId:'assassin', cls:'암살자', name:'화염 트랩씬', tag:'화깎 폭발', fcr:65, fhr:48,
+      res:'올레지 75% · 화염 파괴참',
       summary:'수수+불사조가 있다면 화깎을 중첩시켜 엄청난 타격감과 광역 화력을 뽑는 세팅.',
       stats:{ str:'모너크 156', dex:'프레일 35 (페블 136)', vit:'남는 전부 올인', ene:'0' },
-      skills:'[정석 마스터 20] 화염 작렬 · 불의 파동 · 지옥불의 파동 · 죽음 파수기\n[필수 1] 손톱 숙련 · 폭발적인 속도 · 흐리기\n[참고] 극화깎 세팅은 죽음 파수기 1 + 번개 파수기 20',
-      gear:'정석: 오심 · 불사조 모너크 · 꺼져가는 불길 · 수수께끼 · 마수 · 스웹 · 화염파괴참 · 덫피참\n극화깎(DLC): 지옥 파수구 · 6솟 화깎 페블 · 호라존 2세트(장갑+부츠) · 쌍 화맥링\n용병: 2막 위세/기도 (무한 · 치료 · 명굴)',
+      skills:'[정석 마스터 20] 화염 작렬 · 불의 파도 · 지옥불의 파동 · 죽음 파수기\n[필수 1] 손톱 숙련 · 폭발적인 속도 · 흐리기\n[참고] 극화깎 세팅은 죽음 파수기 1 + 번개 파수기 20',
+      steps:[
+        { k:'가성비', v:'오심 · 영혼 모너크 · 꺼져가는 불길 · 수수께끼 · 마수 · 스웹 · 화염 파괴참 · 덫피참' },
+        { k:'중급', v:'불사조 모너크 · 2무술 20패캐 써클릿 · 쌍 패캐링' },
+        { k:'종결', v:'지옥 파수구 · 6솟 화깎 페블 · 호라존 2세트(장갑+부츠) · 쌍 화맥링' }
+      ],
+      merc:'2막 위세/기도 (무한 · 치료 · 명굴)',
+      farm:'카우방 · 혼돈의 성역 · 바알 · 공포의 영역',
       play:'덫 설치 속도는 패캐가 아니라 공속(IAS)! 텔레포트 프레임(65%/102%)과 따로 보세요.'
     },
     {
       clsId:'assassin', cls:'암살자', name:'번개 트랩씬', tag:'가성비·리필 편함', fcr:65, fhr:48,
+      res:'올레지 75% · 번개 파괴참',
       summary:'일직선 긴 사거리와 긴 유지 시간 덕분에 손이 덜 가고 자벨마 템과 호환이 좋아요.',
       stats:{ str:'모너크 156', dex:'무기 착용치', vit:'남는 전부 올인', ene:'0' },
       skills:'[마스터 20] 번개 파수기 · 죽음 파수기 · 감전 그물 · 번개 줄기 파수기\n[필수 1] 폭발적인 속도 · 흐리기 · 그림자 달인(선택)',
-      gear:'핵심: 초승달(페이즈) · 불사조/영혼 모너크 · 다뎀 · 수수께끼 · 스웹 · 마수/20공속 레지장갑 · 번개파괴참\n용병: 2막 기도/위세 (무한 · 치료 · 명굴)',
+      steps:[
+        { k:'가성비', v:'초승달(페이즈) · 영혼 모너크 · 다뎀 · 수수께끼 · 스웹 · 20공속 레지장갑 · 번개 파괴참' },
+        { k:'중급', v:'불사조 모너크 · 번개 파수기 +3 3솟 클러 · 쌍 패캐링' },
+        { k:'종결', v:'6번개파수기 40공속 매직 클러 · 5/5작 다뎀 · 불사조 · 수수께끼 · 쌍 조던' }
+      ],
+      merc:'2막 기도/위세 (무한 · 치료 · 명굴)',
+      farm:'혼돈의 성역 · 카우방 · 바알 · 공포의 영역',
       play:'번개 파수기 4개 + 죽음 파수기 1개 깔아 두면 알아서 시폭으로 싹 정리!'
     },
     {
       clsId:'necro', cls:'강령술사', name:'조폭네크 (소환+시폭)', tag:'안정감 최고', fcr:75, fhr:56,
+      res:'올레지 75% · 해골·용병 생존 위주',
       summary:'해골 떼와 용병이 몸빵을 서고, 시체 폭발로 화면 전체를 날려버리는 편안한 빌드.',
       stats:{ str:'장비 착용치', dex:'0', vit:'남는 전부 올인', ene:'0' },
       skills:'[마스터 20] 해골 되살리기 · 해골 숙련 · 시체 폭발\n[필수 1] 피해 증폭 · 노화 · 점토 골렘 · 골렘 숙련 · 소환 저항 · 부활',
-      gear:'가성비: 레오릭의 팔 · 호문쿨루스 · 샤코 · 구교복 · 트랑장 · 마라\n완성: 야수(광신) · 수수께끼 · 영혼 모너크 · 스웹 · 조던\n용병: 2막 위세 (통찰/무한 · 치료 · 인내)',
+      steps:[
+        { k:'가성비', v:'레오릭의 팔 · 호문쿨루스 · 샤코 · 구교복 · 트랑장 · 마라' },
+        { k:'중급', v:'야수(광신) · 수수께끼 · 영혼 모너크 · 스웹 · 조던' },
+        { k:'종결', v:'야수(광신) · 수수께끼 · 45올레 영혼 · 스웹 · 쌍 조던 · 소환 피참' }
+      ],
+      merc:'2막 위세 (통찰/무한 · 치료 · 인내)',
+      farm:'카우방 · 혼돈의 성역 · 공포의 영역 · 바알',
       play:'첫 1~2마리만 용병이 잡아 주면 피해 증폭 + 시체 폭발 2~3방에 무리가 통째로 증발!'
     },
     {
       clsId:'barb', cls:'야만용사', name:'삥바바 / 소용돌이 바바', tag:'골드·룬 파밍', fcr:105, fhr:48,
-      summary:'트라빈컬 의회원을 잡고 아이템 발견(시체 뒤지기)으로 룬과 골드를 두 배로 뜯는 전용 파머.',
+      res:'올레지 75% · 빙결 안 됨(칠흑 서리) 추천',
+      summary:'트라빈칼 의회원을 잡고 아이템 발견(시체 뒤지기)으로 룬과 골드를 두 배로 뜯는 전용 파머.',
       stats:{ str:'장비 착용치', dex:'무기 착용치', vit:'남는 전부 올인', ene:'0' },
       skills:'[마스터 20] 소용돌이 · 무기 숙련(검/도끼) · 아이템 발견(또는 물약 발견 20)\n[필수 1] 광폭화 · 도약 · 타고난 저항 · 속도 증가 · 전투 지시 20',
-      gear:'핵심: 쌍 슬픔(고뇌) · 수수께끼/웰스 · 아리앗/도둑의 왕관 · 안수 · 금박허리띠 · 대군주 · 왜성 반지\n스왑: 쌍 알리바바/쌍 위저드(105패캐 시체 뒤지기!)',
-      play:'트라빈컬에서 죽인 몹 시체를 스왑하고 뒤지면 일반 캐릭보다 룬 드랍 기대치가 훨씬 높아요.'
+      steps:[
+        { k:'가성비', v:'쌍 슬픔(고뇌) · 수수께끼/웰스 · 아리앗/도둑의 왕관 · 안수 · 금박 허리띠 · 대군주 · 왜성 반지' },
+        { k:'중급', v:'쌍 슬픔(페이즈) · 수수께끼 · 아리앗 · 기드벨트 · 하이로드 · 매찬 링' },
+        { k:'종결', v:'쌍 으뜸 슬픔 · 수수께끼 · 2바바 20패캐 2솟 써클릿 · 쌍 조던 · 삥 피참' }
+      ],
+      merc:'2막 위세 (통찰 · 치료 · 배신) — 또는 5막 야만 용병',
+      farm:'트라빈칼 · 카우방 · 공포의 영역',
+      play:'트라빈컬에서 죽인 몹 시체를 스왑(쌍 위저드/알리바바)하고 뒤지면 룬 드랍 기대치가 훨씬 높아요.'
     },
     {
       clsId:'druid', cls:'드루이드', name:'엘리드루 (회오리)', tag:'피통 탱커', fcr:99, fhr:99,
+      res:'올레지 75% · 회오리 갑옷으로 원소 흡수',
       summary:'회오리 갑옷으로 원소 피해를 흡수하고 물리+냉기 이중 속성으로 안정감 있게 도는 빌드.',
       stats:{ str:'모너크 156', dex:'0', vit:'남는 전부 올인', ene:'0' },
       skills:'[마스터 20] 회오리바람 · 회오리 · 허리케인 · 회오리 갑옷\n[필수 1] 참나무 현자 · 곰 소환 · 까마귀 · 늑대',
-      gear:'핵심: 참나무의 심장(오심) · 영혼 모너크 · 잘랄/2드루 패캐 뚜껑 · 수수께끼 · 마수 · 스웹 · 마라\n용병: 2막 위세 (사신의 종소리 노화 발동 · 치료 · 배신/인내)',
-      play:'회오리 갑옷과 참나무 현자를 늘 켜 두고, 사신의 종소리 용병이 붙으면 딜이 2배로 뜁니다.'
+      steps:[
+        { k:'가성비', v:'참나무의 심장(오심) · 영혼 모너크 · 잘랄/2드루 패캐 뚜껑 · 수수께끼 · 마수 · 스웹 · 마라' },
+        { k:'중급', v:'2드루 20패캐 2솟 써클릿 · 수수께끼 · 쌍 패캐링' },
+        { k:'종결', v:'5/5작 뚜껑 · 수수께끼 · 쌍 조던 · 엘리 피참 · 사신의 종소리 용병' }
+      ],
+      merc:'2막 위세 (사신의 종소리 노화 발동 · 치료 · 배신/인내)',
+      farm:'혼돈의 성역 · 카우방 · 공포의 영역',
+      play:'회오리 갑옷과 참나무 현자를 늘 켜 두고, 사신의 종소리 용병이 붙으면 딜이 2배로 뜹니다.'
     }
   ];
 
@@ -1257,7 +1564,7 @@
     pick: document.getElementById('panel-pick'),
     wp: document.getElementById('panel-wp'),
     bd: document.getElementById('panel-bd'),
-    log: document.getElementById('panel-log')
+    price: document.getElementById('panel-price')
   };
   function switchTab(id) {
     tabBtns.forEach(b => b.setAttribute('aria-selected', b.dataset.tab === id ? 'true' : 'false'));
@@ -1394,7 +1701,7 @@
     const filtered = BUILDS.filter(b => {
       if (activeBuildCat !== '전체' && b.cls !== activeBuildCat) return false;
       if (!q) return true;
-      const hay = (b.cls + ' ' + b.name + ' ' + b.tag + ' ' + b.summary + ' ' + b.skills + ' ' + b.gear + ' ' + b.play).toLowerCase();
+      const hay = (b.cls + ' ' + b.name + ' ' + b.tag + ' ' + b.summary + ' ' + (b.res || '') + ' ' + b.skills + ' ' + (b.merc || '') + ' ' + (b.farm || '') + ' ' + b.play + ' ' + JSON.stringify(b.steps || [])).toLowerCase();
       return hay.includes(q);
     });
     buildCount.textContent = filtered.length + '개 빌드 표시 중 · 전 직업 ' + BUILDS.length + '종';
@@ -1406,6 +1713,10 @@
     filtered.forEach(b => {
       const card = document.createElement('article');
       card.className = 'build-card';
+      let stepsHtml = '';
+      (b.steps || []).forEach(s => {
+        stepsHtml += '<div class="gear-step"><span class="gear-k">' + escHtml(s.k) + '</span><span class="gear-v">' + escHtml(s.v) + '</span></div>';
+      });
       card.innerHTML =
         '<div class="build-head">' +
           '<h3 class="build-title">' + escHtml(b.name) + '</h3>' +
@@ -1422,12 +1733,21 @@
           '</div>' +
         '</div>' +
         '<div class="build-section">' +
-          '<span class="build-label">스킬트리</span>' +
+          '<span class="build-label">목표 수치</span>' +
+          '패캐 <strong>' + b.fcr + '%</strong> · 패힛 <strong>' + b.fhr + '%</strong><br>' + escHtml(b.res || '') +
+        '</div>' +
+        '<div class="build-section">' +
+          '<span class="build-label">스킬트리 · 찍는 순서</span>' +
           escHtml(b.skills).replace(/\n/g, '<br>') +
         '</div>' +
         '<div class="build-section">' +
-          '<span class="build-label">핵심 장비 & 용병</span>' +
-          escHtml(b.gear).replace(/\n/g, '<br>') +
+          '<span class="build-label">장비 3단계 (가성비 → 중급 → 종결)</span>' +
+          stepsHtml +
+          '<div class="gear-step"><span class="gear-k">용병</span><span class="gear-v">' + escHtml(b.merc || '') + '</span></div>' +
+        '</div>' +
+        '<div class="build-section">' +
+          '<span class="build-label">사냥터 추천</span>' +
+          escHtml(b.farm || '') +
         '</div>' +
         '<p class="tip-line" style="margin-top:10px;"><strong>운용 팁:</strong> ' + escHtml(b.play) + '</p>' +
         '<div class="build-actions">' +
@@ -1471,7 +1791,7 @@
   renderBuilds();
 
   // ===== RUNEWORDS UI =====
-  const RW_CATS = ['전체', '악군 신규', '무기', '갑옷', '투구', '방패'];
+  const RW_CATS = ['전체', '악군 신규', '무기', '갑옷', '투구', '방패', '육성', '용병'];
   let activeCat = '전체';
   const rwCatsBox = document.getElementById('rw-cats');
   const rwSearch = document.getElementById('rw-search');
@@ -1483,7 +1803,7 @@
     const filtered = RUNEWORDS.filter(r => {
       if (activeCat !== '전체' && !r.cat.includes(activeCat)) return false;
       if (!q) return true;
-      const hay = (r.ko + ' ' + r.en + ' ' + r.cat + ' ' + r.slot + ' ' + r.order + ' ' + r.opts).toLowerCase();
+      const hay = (r.ko + ' ' + r.en + ' ' + r.cat + ' ' + r.slot + ' ' + r.order + ' ' + r.opts + ' ' + r.lv).toLowerCase();
       return hay.includes(q);
     });
     rwCount.textContent = filtered.length + '개 표시 중 · 전체 ' + RUNEWORDS.length + '개';
@@ -1495,13 +1815,13 @@
       '<article class="rw-card">' +
         '<div class="rw-top">' +
           '<div class="rw-name">' + r.ko + '<span class="rw-en">' + r.en + '</span></div>' +
-          '<span class="badge ' + (r.cat === '악군 신규' ? 'accent' : 'neutral') + '">' + r.slot + '</span>' +
+          '<span class="badge ' + (r.isNew ? 'accent' : 'neutral') + '">' + r.slot + '</span>' +
         '</div>' +
         '<div class="rw-order">' + r.order + '</div>' +
         '<p class="rw-opts">' + r.opts + '</p>' +
         '<div class="rw-meta">' +
           '<span class="badge neutral">요구 레벨 ' + r.lv + '</span>' +
-          (r.cat === '악군 신규' ? '<span class="badge accent">악마술사의 군림</span>' : '') +
+          (r.isNew ? '<span class="badge accent">악마술사의 군림</span>' : '') +
         '</div>' +
       '</article>'
     )).join('');
@@ -1522,132 +1842,79 @@
   rwSearch.addEventListener('input', renderRW);
   renderRW();
 
-  // ===== DROP LOG (per-item localStorage keys) =====
-  const PREFIX = 'drop_';
-  const STATUS_META = {
-    selling: { label: '판매중', cls: 'warn', next: 'sold' },
-    sold:    { label: '판매완료', cls: 'ok', next: 'keep' },
-    keep:    { label: '보관중', cls: 'neutral', next: 'selling' }
-  };
+  // ================= RUNE PRICE (prices.json · 정기 갱신) =================
+  const PRICE_URL = './prices.json';
+  const PLAYNOTE_MARKET = 'https://www.playnote.co.kr/trade/itemmarket?index=1&serverIndex=12';
+  const FALLBACK_PRICES = {"updatedAt": "2026-12-24T19:21:00+09:00", "updatedLabel": "2026-12-24 확인 기준", "season": "래더 16기 (악군 래더 · PC · SC)", "note": "무료 정적 사이트 특성상 1초 단위 실시간 대신 정기 자동 갱신(prices.json)으로 제공됩니다. 표시 가격은 각 행의 확인 시점 기준이에요.", "sources": [{"name": "플레이노트 아이템 마켓 (악군 래더)", "url": "https://www.playnote.co.kr/trade/itemmarket?index=1&serverIndex=12"}, {"name": "트레더리 (D2R)", "url": "https://traderie.com/diablo2resurrected"}], "runes": [{"ko": "자룬", "en": "Jah", "price": 4400, "unit": "P", "lowest": 4400, "avg": 4504, "basis": "플레이노트 악군 래더 · 2026-12-24 마켓 최저가 4,400P / 일평균 4,504P", "confirmed": true}, {"ko": "오움룬", "en": "Ohm", "price": 700, "unit": "P", "basis": "플레이노트 체결 #358214 · 2026-12-24 · 오움룬 ×2 1,400P (개당 700P)", "confirmed": true}, {"ko": "이스트룬", "en": "Ist", "price": 240, "unit": "P", "basis": "플레이노트 체결 #358228 · 2026-12-24 · 240P", "confirmed": true}, {"ko": "베르룬", "en": "Ber", "price": null, "unit": "P", "basis": "업데이트 대기 — 플레이노트에서 확인", "confirmed": false}, {"ko": "조드룬", "en": "Zod", "price": null, "unit": "P", "basis": "업데이트 대기 — 플레이노트에서 확인", "confirmed": false}, {"ko": "참룬", "en": "Cham", "price": null, "unit": "P", "basis": "업데이트 대기 — 플레이노트에서 확인", "confirmed": false}, {"ko": "수르룬", "en": "Sur", "price": null, "unit": "P", "basis": "업데이트 대기 — 플레이노트에서 확인", "confirmed": false}, {"ko": "로룬", "en": "Lo", "price": null, "unit": "P", "basis": "업데이트 대기 — 플레이노트에서 확인", "confirmed": false}, {"ko": "벡스룬", "en": "Vex", "price": null, "unit": "P", "basis": "업데이트 대기 — 플레이노트에서 확인", "confirmed": false}, {"ko": "굴룬", "en": "Gul", "price": null, "unit": "P", "basis": "업데이트 대기 — 플레이노트에서 확인", "confirmed": false}, {"ko": "말룬", "en": "Mal", "price": null, "unit": "P", "basis": "업데이트 대기 — 플레이노트에서 확인", "confirmed": false}, {"ko": "우움룬", "en": "Um", "price": null, "unit": "P", "basis": "업데이트 대기 — 플레이노트에서 확인", "confirmed": false}, {"ko": "풀룬", "en": "Pul", "price": null, "unit": "P", "basis": "업데이트 대기 — 플레이노트에서 확인", "confirmed": false}, {"ko": "룸룬", "en": "Lum", "price": null, "unit": "P", "basis": "업데이트 대기 — 플레이노트에서 확인", "confirmed": false}, {"ko": "코룬", "en": "Ko", "price": null, "unit": "P", "basis": "업데이트 대기 — 플레이노트에서 확인", "confirmed": false}, {"ko": "팔룬", "en": "Fal", "price": null, "unit": "P", "basis": "업데이트 대기 — 플레이노트에서 확인", "confirmed": false}]};
 
-  function getDrops() {
-    const items = [];
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (k && k.startsWith(PREFIX)) {
-        try {
-          const obj = JSON.parse(localStorage.getItem(k));
-          if (obj && obj.name) items.push({ key: k, ...obj });
-        } catch (e) {}
-      }
-    }
-    items.sort((a, b) => (b.ts || 0) - (a.ts || 0));
-    return items;
-  }
-
-  function fmt(n) {
+  function fmtPrice(n) {
     return (Number(n) || 0).toLocaleString('ko-KR');
   }
+  function fmtIso(iso) {
+    try {
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return String(iso || '');
+      const p = n => String(n).padStart(2, '0');
+      return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+    } catch (e) { return String(iso || ''); }
+  }
+  function priceEsc(s) {
+    return String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+  }
 
-  let pendingDel = null;
-
-  function renderLog() {
-    const items = getDrops();
-    let sellingSum = 0;
-    let soldSum = 0;
-    items.forEach(it => {
-      const p = Number(it.price) || 0;
-      if (it.status === 'selling') sellingSum += p;
-      if (it.status === 'sold') soldSum += p;
-    });
-    document.getElementById('stat-count').innerHTML = items.length + '<small>건</small>';
-    document.getElementById('stat-selling').innerHTML = fmt(sellingSum) + '<small>P</small>';
-    document.getElementById('stat-sold').innerHTML = fmt(soldSum) + '<small>P</small>';
-
-    const listEl = document.getElementById('log-list');
-    if (!items.length) {
-      listEl.innerHTML = '<div class="empty">아직 기록이 없어요. 위에서 득템이나 판매 건을 추가해 보세요!</div>';
-      return;
-    }
+  function renderPrices(data, statusText) {
+    const statusEl = document.getElementById('price-status');
+    const metaEl = document.getElementById('price-meta');
+    const listEl = document.getElementById('price-list');
+    const srcEl = document.getElementById('price-source');
+    if (!statusEl || !metaEl || !listEl || !srcEl) return;
+    statusEl.textContent = statusText;
+    const srcHtml = (data.sources || []).map(s => '<a href="' + priceEsc(s.url) + '" target="_blank" rel="noopener">' + priceEsc(s.name) + '</a>').join(' · ');
+    metaEl.innerHTML =
+      '<div class="price-meta-row"><span class="price-k">기준 시각</span><span class="price-v">' + priceEsc(data.updatedLabel || fmtIso(data.updatedAt)) + '</span></div>' +
+      '<div class="price-meta-row"><span class="price-k">시즌</span><span class="price-v">' + priceEsc(data.season || '래더 16기 (악군 래더 · PC · SC)') + '</span></div>' +
+      '<div class="price-meta-row"><span class="price-k">출처</span><span class="price-v">' + srcHtml + '</span></div>';
+    srcEl.textContent = '안내: ' + (data.note || '');
     listEl.innerHTML = '';
-    items.forEach(it => {
-      const sm = STATUS_META[it.status] || STATUS_META.selling;
-      const row = document.createElement('div');
-      row.className = 'log-item';
-
-      const left = document.createElement('div');
-      left.className = 'log-left';
-      const title = document.createElement('div');
-      title.className = 'log-name';
-      title.textContent = it.name;
-      const meta = document.createElement('div');
-      meta.className = 'log-meta';
-      meta.textContent = [it.server || '래더', it.place || '', it.date || ''].filter(Boolean).join(' · ');
-      left.appendChild(title);
-      left.appendChild(meta);
-
-      const right = document.createElement('div');
-      right.className = 'log-right';
-      const price = document.createElement('div');
-      price.className = 'log-price';
-      price.textContent = it.price ? fmt(it.price) + 'P' : '미정';
-
-      const sbtn = document.createElement('button');
-      sbtn.className = 'status-btn badge ' + sm.cls;
-      sbtn.textContent = sm.label;
-      sbtn.addEventListener('click', () => {
-        const updated = { ...it, status: sm.next };
-        delete updated.key;
-        localStorage.setItem(it.key, JSON.stringify(updated));
-        pendingDel = null;
-        renderLog();
-      });
-
-      const dbtn = document.createElement('button');
-      dbtn.className = 'del-btn' + (pendingDel === it.key ? ' confirm' : '');
-      dbtn.textContent = pendingDel === it.key ? '확인' : '삭제';
-      dbtn.addEventListener('click', () => {
-        if (pendingDel === it.key) {
-          localStorage.removeItem(it.key);
-          pendingDel = null;
-        } else {
-          pendingDel = it.key;
-        }
-        renderLog();
-      });
-
-      right.appendChild(price);
-      right.appendChild(sbtn);
-      right.appendChild(dbtn);
-      row.appendChild(left);
-      row.appendChild(right);
-      listEl.appendChild(row);
+    (data.runes || []).forEach(r => {
+      const card = document.createElement('article');
+      card.className = 'price-card';
+      const ok = r.confirmed && r.price !== null && r.price !== undefined;
+      const unit = priceEsc(r.unit || 'P');
+      const valHtml = ok
+        ? '<div class="price-val">' + fmtPrice(r.price) + '<small>' + unit + '</small></div>'
+        : '<div class="price-val na">—</div>';
+      const extra = ok && r.avg
+        ? '<div class="price-sub">최저 ' + fmtPrice(r.lowest) + unit + ' · 일평균 ' + fmtPrice(r.avg) + unit + '</div>'
+        : '';
+      const basis = ok
+        ? '<div class="price-basis">' + priceEsc(r.basis || '') + '</div>'
+        : '<div class="price-basis">' + priceEsc(r.basis || '업데이트 대기') + ' · <a href="' + priceEsc(r.link || PLAYNOTE_MARKET) + '" target="_blank" rel="noopener">플레이노트에서 확인</a></div>';
+      card.innerHTML =
+        '<div class="price-top">' +
+          '<div class="price-name">' + priceEsc(r.ko || '') + '<span class="rw-en">' + priceEsc(r.en || '') + '</span></div>' +
+          valHtml +
+        '</div>' + extra + basis;
+      listEl.appendChild(card);
     });
   }
 
-  document.getElementById('log-add-btn').addEventListener('click', () => {
-    const nameEl = document.getElementById('log-name');
-    const name = (nameEl.value || '').trim();
-    if (!name) {
-      nameEl.focus();
-      return;
-    }
-    const price = parseInt(document.getElementById('log-price').value || '0', 10) || 0;
-    const server = document.getElementById('log-server').value;
-    const place = (document.getElementById('log-place').value || '').trim();
-    const status = document.getElementById('log-status').value;
-    const now = new Date();
-    const dateStr = (now.getMonth() + 1) + '/' + now.getDate();
-    const key = PREFIX + now.getTime().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
-    localStorage.setItem(key, JSON.stringify({ name, price, server, place, status, date: dateStr, ts: now.getTime() }));
-    nameEl.value = '';
-    document.getElementById('log-price').value = '';
-    document.getElementById('log-place').value = '';
-    pendingDel = null;
-    renderLog();
-  });
+  function loadPrices() {
+    renderPrices(FALLBACK_PRICES, '내장 기본값 표시 중');
+    try {
+      const httpOk = (location.protocol === 'https:' || location.protocol === 'http:');
+      if (!httpOk || typeof fetch !== 'function') return;
+      fetch(PRICE_URL + '?t=' + Date.now(), { cache: 'no-store' })
+        .then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+        .then(json => {
+          if (!json || !Array.isArray(json.runes) || !json.runes.length) throw new Error('bad prices.json');
+          renderPrices(json, 'prices.json 최신');
+        })
+        .catch(() => { renderPrices(FALLBACK_PRICES, '내장 기본값 표시 중'); });
+    } catch (e) { renderPrices(FALLBACK_PRICES, '내장 기본값 표시 중'); }
+  }
 
-  renderLog();
+  loadPrices();
 
   // ================= MUST-PICKUP GUIDE =================
   const PICK_ITEMS = [
@@ -1827,15 +2094,130 @@
       why: '40/15(지증속) 주얼은 디아2 최상위 화폐급. 레어 7패힛+힘+민+올레·리콰도 초대박.',
       skip: '단순 레지 10%나 소량 원소 데미지만 붙은 주얼은 크래프트 재료용.'
     }
+    ,
+    {
+      name: '유니크 투구 — 샤코(하피의 얼굴) · 안다리엘의 얼굴',
+      base: '유니크 투구 (하피의 얼굴 / 안다리엘의 얼굴)',
+      rarity: 'value', cat: '유니크·세트', tier: '꿀템',
+      must: '샤코: 모든 기술 +2 · 매찬 +50% · 방어·생명력 · 안다리엘의 얼굴: 공속 +20% · 치명타 · 독저',
+      why: '캐스터·용병 모두 쓰는 국민 유니크 투구. 필드에서 주우면 일단 감정부터.',
+      skip: '잡옵 유니크 투구(방어만 높은 것)는 대부분 상점행.'
+    },
+    {
+      name: '유니크 장갑 — 마수 · 안수(장갑)',
+      base: '메이지피스트(마수) / 안수의 손길',
+      rarity: 'value', cat: '유니크·세트', tier: '꿀템',
+      must: '마수: 패캐 +20% · 마나 재생 / 안수: 악마 피해 +350% · 화염 저항 +50%',
+      why: '패캐·악마딜 가성비 장갑. 초중반 캐스터가 가장 먼저 찾는 장갑이에요.',
+      skip: '스킬·20공속 없는 레어·매직 장갑은 상점행.'
+    },
+    {
+      name: '유니크 벨트·부츠 — 스웹 · 금박 허리띠 · 배추(워 트래블러)',
+      base: '스파이더웹 사시 / 골드랩 / 워 트래블러',
+      rarity: 'value', cat: '유니크·세트', tier: '고가',
+      must: '스웹: 모든 기술 +1 · 패캐 +20% / 금박: 골드·매찬 / 배추: 달려 +30~40% · 매찬 +30~50%',
+      why: '벨트·부츠 중 가장 잘 팔리는 유니크 3종. 달려·매찬·패캐 수요가 꾸준해요.',
+      skip: '방어력만 높은 잡 유니크 벨트·부츠는 상점행.'
+    },
+    {
+      name: '기드의 행운 (유니크 그랜드 참)',
+      base: '유니크 거대 부적',
+      rarity: 'value', cat: '유니크·세트', tier: '꿀템',
+      must: '매찬 +20~40% · 골드 획득 +80~160% · 상점 가격 -10~15%',
+      why: '매찬 세팅 필수 그랜드 참. 매찬 40% 으뜸은 값이 오릅니다.',
+      skip: '매찬 20%대 낮은 건 저가 거래.'
+    },
+    {
+      name: '세트 — 탈 라샤 세트(탈셋) · 트랑-울 세트',
+      base: '세트 아이템 (탈셋 목걸이·갑옷·투구 / 트랑장·트랑벨트)',
+      rarity: 'value', cat: '유니크·세트', tier: '고가',
+      must: '탈셋 목걸이: 모든 기술 +2 · 탈 갑옷 / 트랑장: 패캐 +20%',
+      why: '세트라서 지나치기 쉬운데 목걸이·갑옷·트랑장은 수요가 꾸준해요. 안 쓰는 조각도 팔려요.',
+      skip: '일반 세트 무기·투구는 대부분 상점행.'
+    },
+    {
+      name: '유니크 목걸이·반지 — 대군주 · 마라 · 칠흑 서리 · 왜성',
+      base: '하이로드의 분노 / 마라의 만화경 / 칠흑 서리 / 드워프 스타(왜성)',
+      rarity: 'value', cat: '유니크·세트', tier: '고가',
+      must: '대군주: 모든 기술 +1 · 공속 +20% · 치명타 / 마라: 모든 기술 +2 · 올레 +20~30 / 칠흑: 빙결 안 됨 / 왜성: 화염 흡수',
+      why: '중가 시세가 안정적인 유니크 악세. 칠흑·왜성은 저렴하게 빙결·화염 대비로 써요.',
+      skip: '옵션이 낮은 유니크 반지(마날드 등)는 저가.'
+    },
+    {
+      name: '주얼 — 15공속 주얼 · 5/5 주얼 · 7패힛 주얼',
+      base: '매직·레어 주얼',
+      rarity: 'value', cat: '참·주얼', tier: '고가',
+      must: '15공속 + 다른 옵션(15올레·30화저 등) · 5/5(속성 피해/저항) 주얼 · 7패힛 + 힘·민·올레',
+      why: '증뎀 40 없는 15공속 주얼도 꾸준히 팔려요. 라깎 5/5·화깎 5/5는 중고가.',
+      skip: '단일 레지 10%·소량 원소 피해만 붙은 주얼은 크래프트 재료.'
+    },
+    {
+      name: '부적 — 7매찬·20피·5올레 스몰참 · 인기 스킬참',
+      base: '작은 부적 / 거대 부적',
+      rarity: 'value', cat: '참·주얼', tier: '꿀템',
+      must: '작은 부적: 7매찬 · 20피 · 5올레(20피 붙으면 대박) / 거대 부적: +1 스킬 + 피 35~45',
+      why: '인벤을 채우는 소소한 부수입. 비인기 스킬 스킬참도 저가에 꾸준히 거래돼요.',
+      skip: '한 줄짜리 잡옵(달려 3%, 단일 레지 5 등)은 버려도 됨.'
+    },
+    {
+      name: '최상급 보석 · 중간 룬 (룸·코·팔·우움·말·이스트·굴)',
+      base: '보석 / 룬',
+      rarity: 'value', cat: '참·주얼', tier: '꿀템',
+      must: '최상급 자수정·토파즈·루비·사파이어·다이아몬드·에메랄드 · 룸·코·팔·우움·말·이스트·굴',
+      why: '큐브 소켓·룬 합성 재료로 늘 수요가 있어요. 룬워드 만들 때 아끼지 말고 모아 두세요.',
+      skip: '하급·상급 보석은 거의 가치 없음.'
+    },
+    {
+      name: '에테 4솟 폴암 — 쓰레셔 · 크립틱 액스 · 그레이트 폴액스',
+      base: '에테 엘리트 폴암',
+      rarity: 'merc', cat: '에테·용병', tier: '초대박',
+      must: '에테(무형) + 4솟 + 엘리트 폴암 → 무한 · 통찰 · 긍지 · 순종',
+      why: '용병 종결 무기 재료. 4솟이 없어도 에테 엘리트면 큐브로 소켓을 노려 볼 만해요(고급은 소켓 타고 나와야).',
+      skip: '노멀·익셉 에테나 5·6솟(무한 불가)은 가치 낮음. 맨캐처는 무한 전용(통찰 불가).'
+    },
+    {
+      name: '에테 3·4솟 갑옷 (방어 700~800+)',
+      base: '에테 엘리트 갑옷 (세이크리드 아머 · 라커드 · 쉐도우 플레이트 · 발록 스킨 · 크라켄 쉘 등)',
+      rarity: 'merc', cat: '에테·용병', tier: '고가',
+      must: '에테 + 3솟(배신·투지) 또는 4솟(인내·명굴) · 방어 700~800+',
+      why: '용병은 내구도가 안 닳아 에테 갑옷이 정석. 방어 800 이상 4솟이 고급 매물.',
+      skip: '방어 500대 이하나 2솟은 가치 낮음.'
+    },
+    {
+      name: '에테 3솟 투구 — 스파이어드 헬름 · 데몬헤드 · 코로나 · 본비지즈',
+      base: '에테 엘리트 투구 (숨렙 41+ 라주크 3솟)',
+      rarity: 'merc', cat: '에테·용병', tier: '고가',
+      must: '에테 + 3솟 → 용병 치료 · 방벽 · 접지 · 담금질 · 화로',
+      why: '3솟 에테 투구는 용병용 인기 재료. 방상(방어력 +%)이 붙으면 값이 더 올라요.',
+      skip: '2솟 에테 투구는 저가.'
+    },
+    {
+      name: '에테 무기 — 버서커 액스 · 콜로서스 블레이드 · 썬더 마울 · 워 파이크',
+      base: '에테 엘리트 무기',
+      rarity: 'merc', cat: '에테·용병', tier: '초대박',
+      must: '에테 + 5·6솟(죽음·죽숨·영원) / 에테 4솟 버서커 액스(불사조 무기)',
+      why: '물리·용병 종결 룬워드 베이스. 에테 + 증뎀(고급)이면 최상급이에요.',
+      skip: '노멀·익셉 에테는 업그레이드용으로만 저가.'
+    },
+    {
+      name: '에테 타이탄의 복수 (유니크 자벨린)',
+      base: '타이탄의 복수 (에테)',
+      rarity: 'merc', cat: '에테·용병', tier: '초대박',
+      must: '에테 + 투창 기술 + 수량 회복 옵션',
+      why: '자벨마 종결 창. 에테가 아니어도 값어치가 있고, 에테는 최고가.',
+      skip: '수량 회복 옵션이 없으면 1회용이라 저가.'
+    }
   ];
 
   const RARITY_META = {
     all: { label: '전체' },
     magic: { label: '매직 (파랑)', cls: 'badge-magic', tag: '매직' },
     rare: { label: '레어 (노랑)', cls: 'badge-rare', tag: '레어' },
-    charm: { label: '참·주얼', cls: 'badge-charm', tag: '참·주얼' }
+    charm: { label: '참·주얼', cls: 'badge-charm', tag: '참·주얼' },
+    value: { label: '유니크·세트', cls: 'badge-uniq', tag: '유니크' },
+    merc: { label: '에테·용병', cls: 'badge-merce', tag: '에테' }
   };
-  const PICK_CATS = ['전체', '방어구·방패', '장갑·신발', '무기', '악세', '직업전용', '참·주얼'];
+  const PICK_CATS = ['전체', '방어구·방패', '장갑·신발', '무기', '악세', '직업전용', '참·주얼', '유니크·세트', '에테·용병'];
   let pickRarity = 'all';
   let pickCat = '전체';
   let pickQuery = '';
@@ -1980,12 +2362,41 @@
         { name: '고대인의 길 → 아리앗 정상', tag: '레벨 제한', dir: '정상 3바바는 <strong>노말 20 / 나메 40 / 헬 60 레벨</strong> 이상이어야 경험치·입장 가능.', note: '중간에 포탈 열면 3바바가 초기화되니 포션 미리 충분히 깔아 두기.' },
         { name: '세계석 성채 2층', tag: '바알', dir: '<strong>웨이 방 출구 기준 캐릭터 오른쪽</strong> 방향에 3층 계단 위치!', note: '3층 → 파괴의 왕좌(5웨이브) → 바알. 바알 클리어 후 다음 난이도 진입!' }
       ]
+    },
+    {
+      act: '보스·내성',
+      title: '보스 · 내성 핵심 팁',
+      badge: '지옥 난이도',
+      rewards: '보스전 공식: <strong>해당 속성 저항 75% + 해독·해빙 물약 + 파괴 부적</strong>. 내성 몹은 선고(무한)·숙련·주얼로 저항을 깎아야 딜이 들어가요.',
+      rows: [
+        { name: '안다리엘 (1막)', tag: '독', dir: '독 공격이 아파요 → <strong>독 저항 75%</strong> + 해독 물약 1~2개. 지하 묘지 3층 계단은 웨이 기준 <span class="key-dir">오른쪽</span>.', note: '저렙 앵벌 1순위. 처치 후 안다가 죽을 때 터지는 독 폭발도 조심!' },
+        { name: '듀리엘 (2막)', tag: '냉기', dir: '<strong>냉기 저항</strong> + 해빙 물약. 2막 용병이 잘 녹으니 소환수·해골로 몸빵. 비전의 성역에서 빠진 기호가 진짜 무덤!', note: '냉기 둔화가 심해요. 해빙 물약을 미리 2~3개 드세요.' },
+        { name: '메피스토 (3막)', tag: '냉기·번개', dir: '냉기·번개 저항 위주. 웨이 방 출구 기준 <span class="key-dir">왼쪽</span>이 3층. 딜이 부족하면 강 건너편에서 원거리로.', note: '지옥 메피는 오라(저주)가 붙어 있습니다. 속죄·기도 오라로 유지.' },
+        { name: '디아블로 (4막)', tag: '번개 숨결', dir: '가장 아픈 건 <strong>번개 숨결(라이트닝 브레스)</strong>. 3.1 패치부터는 <strong>바짝 붙어 있어도 맞으니</strong> 뒤·옆으로 돌거나 거리 유지! 5개 봉인 후 중앙에 서 있지 말 것.', note: '봉인은 좌·상·우 3방향 5개. 섬멸자(우버 몹)가 나오면 먼저 정리.' },
+        { name: '바알 (5막)', tag: '5웨이브', dir: '5웨이브 소환몹을 먼저 정리하고 바알은 냉기 저항·빙결 대비. 소환몹에 막히지 않게 광역기를 쓰세요.', note: '5웨이브에는 고문자 리스터(둘리)도 나와요 — 속박 타이밍!' },
+        { name: '내성(면역) 공략', tag: '면역', dir: '<strong>파괴 부적</strong>은 해당 속성 면역을 없애 주지만 저항을 95%로 만듦 → 저항 감소(선고·숙련·주얼)와 같이 써야 딜이 나와요. <strong>무한(선고 12렙, -85%)</strong>은 면역 몹에 1/5만 적용 → 면역 저항 116% 이하만 면역 해제.', note: '화염 면역은 파괴참이 거의 필수. 마법 면역은 거의 없어서 심연이 올라운더!' },
+        { name: '잠복하는 부적 → 파괴 부적 (3.0+)', tag: '제작', dir: '잠복하는 부적 + 룬 + 최상급 보석 + 세계석 조각: 화염(이오+최상급 루비+깊은) · 냉기(룸+최상급 사파이어+동부) · 번개(팔+최상급 토파즈+남부) · 독(코+최상급 에메랄드+서부) · 물리(풀+최상급 자수정+북부) · 마법(말+최상급 다이아몬드+남부+깊은+북부).', note: '3.2부터는 전령이 아닌 몹도 파괴 부적을 드랍해요.' },
+        { name: '사냥터 추천', tag: '앵벌', dir: '초반: 백작 → 안다리엘 → 메피스토·트라빈칼 / 중반: 카우방·피트·고대 하수도 / 고렙: 혼돈의 성역·바알·공포의 영역.', note: '삥바바는 트라빈칼, 자벨마는 카우방·혼돈의 성역이 최고 효율.' }
+      ]
+    },
+    {
+      act: 'TZ·열쇠',
+      title: '공포의 영역(TZ) · 열쇠·횃불 파밍',
+      badge: '엔드게임',
+      rewards: '<strong>공포의 영역</strong>은 지옥에서 몬스터 레벨이 <strong>내 캐릭터 레벨 + 2</strong>까지 올라가 — 고급 룬·파괴 부적·최고 등급 아이템·경험치가 여기서 나와요.',
+      rows: [
+        { name: '공포의 영역 (Terror Zone)', tag: '30분마다 변경', dir: '악마술사의 군림에서는 <strong>30분마다 다른 묶음</strong>으로 옮겨 가요(예전 1시간 → 30분). 지도·웨이포인트에 공포의 영역 표시가 뜹니다.', note: '파밍 성지: 혼돈의 성역 · 바알 · 카우방 · 트라빈칼 · 피트가 뜨면 바로 달려가세요!' },
+        { name: '속박몹 최대 오라', tag: '악마술사', dir: '공포의 영역에서 <strong>몬스터 레벨 96+</strong>를 잡아야 속박 오라 최대 레벨(광신 12·집중 16·신성한 빙결 14 등)이 나와요. 캐릭터 94레벨↑에서 노려요.', note: '니흘라탁의 사원·고뇌의 전당·고통의 전당·보트의 전당은 한 묶음으로 함께 TZ!' },
+        { name: '열쇠 3종 (헬 전용)', tag: '열쇠', dir: '<strong>백작(1막 잊힌 탑 5층)</strong> → 공포의 열쇠 · <strong>소환술사(2막 비전의 성역)</strong> → 증오의 열쇠 · <strong>니흘라탁(5막 웨이 "고통의 전당" → 보트의 전당)</strong> → 파괴의 열쇠.', note: '보트의 전당 4방향 중 기둥이 하나만 있는 문(얼굴 문양) 쪽이 니흘라탁!' },
+        { name: '우버 트리스트럼 → 횃불', tag: '횃불', dir: '지옥 난이도의 하로가스에서 큐브로 열쇠 3종 1세트(공포·증오·파괴 각 1개)를 넣으면 붉은 문이 열려요 → 안다·듀리엘·메피스토 → 장기 3종 → 우버 트리스트럼(디아·바알) → <strong>지옥불 횃불</strong>(작은 부적: 모든 기술 +3 · 올레 +10~20 · 스탯 +10~20).', note: '열리는 곳은 여제의 소굴·잊힌 사막·고통의 용광로 중 무작위. 장기 3종을 큐브에 넣으면 우버 트리스트럼!' },
+        { name: '횃불 준비물', tag: '주의', dir: '<strong>파괴 부적 · 올레 75% · 피통 2,000+ · 해독·해빙 물약</strong>. 메피스토는 선고 오라로 저항을 크게 깎으니 레지가 음수가 되지 않게!', note: '니흘라탁은 시체 폭발을 씁니다. 시체를 남기지 않거나 멀리서 잡으세요.' }
+      ]
     }
   ];
 
   const wpActsEl = document.getElementById('wp-acts');
   const wpListEl = document.getElementById('wp-list');
-  const WP_FILTERS = ['전체', '1막', '2막', '3막', '4막', '5막'];
+  const WP_FILTERS = ['전체', '1막', '2막', '3막', '4막', '5막', '보스·내성', 'TZ·열쇠'];
   let wpFilter = '전체';
 
   WP_FILTERS.forEach(a => {
@@ -2200,6 +2611,95 @@
           </div>
         </div>
       `
+    },
+    compare: {
+      label: '조합 비교',
+      html: `
+        <div class="wp-card">
+          <div class="wp-act-head">
+            <h3 class="wp-act-title">빌드별 속박 조합 — 단일 vs 보조</h3>
+            <span class="badge ok">악마 숙련 10 = 3마리</span>
+          </div>
+          <p class="wp-sub" style="margin:0 0 10px;">악마 숙련 10이면 악마 3마리까지 데려가요. <strong>주 오라 1마리 + 보조 1~2마리</strong> 조합이 핵심!</p>
+          <div class="wp-row">
+            <div class="wp-name"><span>심연·독기 (마법)</span><span class="badge ok">1순위</span></div>
+            <div class="wp-dir"><strong>단일:</strong> 신성한 빙결(주변 둔화 → 생존) · <strong>보조:</strong> 저주받음(앰플) · <strong>3번째:</strong> 돌가죽 탱커(헤파스토)</div>
+            <div class="wp-sub">무한(선고)은 번개·화염·냉기 저항만 깎아서 마법 저항엔 안 먹혀요. 그래서 빙결로 안정성 챙기는 게 체감이 커요.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>종말 (화염)</span><span class="badge warn">고점</span></div>
+            <div class="wp-dir"><strong>단일:</strong> 신성한 빙결 · <strong>보조:</strong> 저주받음(앰플로 용병 딜↑) · <strong>3번째:</strong> 집중(용병 있을 때)</div>
+            <div class="wp-sub">화염 저항 감소는 본인 스킬·주얼·무한으로 챙기고, 속박몹은 생존·용병 보조 역할.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>물리 메아리</span><span class="badge accent">광신 + 앰플</span></div>
+            <div class="wp-dir"><strong>단일:</strong> 광신(공속·피해 1순위) · <strong>보조:</strong> 저주받음(앰플) · <strong>3번째:</strong> 집중(물리 피해↑)</div>
+            <div class="wp-sub">3.2부터 선고 악마는 광신으로 치환 — 예전처럼 선고를 노리지 마세요!</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>가르기 (근접 물리)</span><span class="badge accent">광신</span></div>
+            <div class="wp-dir"><strong>단일:</strong> 광신 · <strong>보조:</strong> 저주받음 · <strong>3번째:</strong> 집중 또는 돌가죽</div>
+            <div class="wp-sub">공속은 무기 WSM과 주술: 처단 레벨을 봐요. 광신까지 겹치면 프레임이 크게 올라가요.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>소환·속박 중심</span><span class="badge ok">편함</span></div>
+            <div class="wp-dir"><strong>단일:</strong> 헤파스토 탱커(돌가죽) · <strong>보조:</strong> 신성한 빙결 + 저주받음</div>
+            <div class="wp-sub">저주받음+광신 조합을 뽑기 어려우면 돌가죽+빙결로 안정적으로 가요.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>저레벨 · 장비 없는 초반</span><span class="badge neutral">참고</span></div>
+            <div class="wp-dir"><strong>오라 강화는 Lv20(하드포인트)</strong>부터! 그 전에는 오라 없이 기본 옵션만 붙으니 <strong>탱커 악마</strong>나 <strong>저주받음</strong>이 붙은 놈을 고르세요.</div>
+            <div class="wp-sub">스킬 +장비는 이 하드포인트를 못 채워요. 악마 속박을 직접 찍어야 해요.</div>
+          </div>
+        </div>
+      `
+    },
+    qa: {
+      label: 'Q&A',
+      html: `
+        <div class="wp-card">
+          <div class="wp-act-head">
+            <h3 class="wp-act-title">자주 묻는 질문</h3>
+            <span class="badge ok">3.4 기준</span>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>Q. 속박 성공 확률은?</span></div>
+            <div class="wp-dir">A. 스킬 Lv20 기준 <strong>약 55%</strong>. 실패하면 소리로 알려 주고 스킬이 안 나가니, HP를 먼저 깎아 두고 여러 번 시도하세요.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>Q. 장비 +스킬로 용사·고유급을 속박할 수 있나요?</span></div>
+            <div class="wp-dir">A. 아니요. <strong>용사 10 · 고유 15 · 하위 우두머리 20</strong>은 직접 찍은 하드포인트 기준이에요. 장비의 +스킬은 계산되지 않아요.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>Q. 속박했는데 오라가 안 보여요.</span></div>
+            <div class="wp-dir">A. <strong>오라 강화는 악마 속박 Lv20(하드포인트)</strong>부터 붙어요. 그 전에는 Lv5·10·15의 기본 옵션(피해·이속·혼령 공격)만 붙어요.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>Q. 악마 숙련은 몇 포인트?</span></div>
+            <div class="wp-dir">A. <strong>5 → 악마 2마리, 10 → 3마리</strong>. 보통 10을 찍어요. 이것도 직접 찍은 하드포인트 기준!</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>Q. 어떤 유니크 옵션이 제일 좋나요?</span></div>
+            <div class="wp-dir">A. <strong>저주받음</strong>(공격 시 5% 확률로 피해 증폭) 최우선. 다음으로 돌가죽(탱킹)·마법 저항, 오라는 Lv20 이상에서 5종 중 1종이 붙어요.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>Q. 예전에 잡아 둔 선고 악마가 광신이 됐어요.</span></div>
+            <div class="wp-dir">A. 3.2+ 오라 치환 규칙: <strong>선고·광신 → 광신, 위세 → 집중, 신성한 불꽃·충격 → 원기, 축복받은 조준 → 가시, 신성한 빙결 → 신성한 빙결</strong>. 정상이에요.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>Q. 소집(전투 명령)을 걸면 달라지나요?</span></div>
+            <div class="wp-dir">A. 네. <strong>속박 악마의 오라 레벨도 +1</strong> 올라가요(예: 광신 12 → 13).</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>Q. 방을 나가면 속박이 풀리나요?</span></div>
+            <div class="wp-dir">A. 죽거나 포식으로 먹기 전까지는 따라와요(스킬 초기화하면 소멸). 장비의 자동 옵션으로 속박한 일반 몹은 <strong>장비를 벗으면 풀려요</strong>.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>Q. 속박 악마는 어떻게 딜에 도움이 되나요?</span></div>
+            <div class="wp-dir">A. 평타·오라·유니크 옵이 다 들어가요. 보스는 강타 25% 우르다르, 몹 무리는 다발사격+저주받음 핏로드, 탱커는 헤파스토가 정석.</div>
+          </div>
+        </div>
+      `
     }
   };
 
@@ -2244,8 +2744,572 @@
 
   renderBd();
 
-  // ================= RUNEWORD BASES & ANTI-GEMMED GUIDE =================
+  // ===== DATA: WHITE (NORMAL) SKILL BASE ITEMS — 직업별 스킬 붙은 흰템 (3.4 기준) =====
+  const SKILL_BASES = [
+    // ---------- 악마술사 ----------
+    {
+      cls: '악마술사', tier: '초대박',
+      name: '마법서(고서) — +3 심연 3줄',
+      bases: '노멀 오래된 책·고서·고문서·전서·마법서 → 익셉 불탄 문헌·어두운 고서·어두운 고문서·빙의된 전서·빙의된 마법서 → 엘리트 잊힌 책자·비술 고서·비술 고문서·신성모독 전서·신성모독 마법서(힘 106)',
+      socks: '최대 2솟 (3솟은 없음) · 2솟이면 방패 룬워드 경계(돌+굴) 베이스',
+      skills: '+3 심연 최우선 · +2~3 독기 사슬 · +2~3 향상된 엔트로피 · 인장: 죽음',
+      use: '흰색이면 경계 2솟 재료 / 매직·레어는 세팅용',
+      tip: '마법서는 개별 악마술사 스킬 +1~3이 최대 3줄 붙어요. +3 심연에 독기 사슬·향엔이 겹치면 최상급. 스킬 옵션은 룬워드로 만들어도 그대로 남습니다.'
+    },
+    {
+      cls: '악마술사', tier: '초대박',
+      name: '마법서(고서) — +3 종말 3줄',
+      bases: '위와 같은 마법서 전 계열 (엘리트 선호)',
+      socks: '최대 2솟 · 경계(돌+굴) 베이스',
+      skills: '+3 종말 최우선 · +2~3 화염 파도 · +2~3 화염 고리 · 오염된 자 소환',
+      use: '화염(종말) 악마술사 세팅',
+      tip: '종말 없이 화염 보조 스킬만 붙은 건 한 단계 낮게 평가. +3 종말에 화염 파도가 동반되면 상급!'
+    },
+    {
+      cls: '악마술사', tier: '고가',
+      name: '마법서(고서) — 메아리·처단(기괴)',
+      bases: '마법서 전 계열 · 익셉/엘리트 선호',
+      socks: '최대 2솟 · 경계(돌+굴) 베이스',
+      skills: '메아리형: +3 메아리치는 타격 + 거울상 칼날·칼날 이동 / 처단형: +3 주술: 처단 + 주술: 재앙 + 기괴한 작렬',
+      use: '메아리·처단 악마술사 세팅',
+      tip: '물리 메아리는 무기 피해량이 먼저지만, 마법서 3줄에 주력 + 시너지가 겹치면 거래가 잘 돼요.'
+    },
+    {
+      cls: '악마술사', tier: '고가',
+      name: '마법서(고서) — 끓는 피·악마(소환)',
+      bases: '마법서 전 계열',
+      socks: '최대 2솟 · 경계(돌+굴) 베이스',
+      skills: '+3 끓는 피 최우선 · +2~3 포식 · 피의 맹세 · 오염된 자 소환 · 염소인간/파멸자 소환',
+      use: '소환·끓는 피 세팅',
+      tip: '악마 숙련·악마 속박의 소환 수·속박 조건은 직접 찍은 하드포인트 기준이라 +스킬로 채워지지 않아요. +스킬만 보고 과대평가하지 말 것.'
+    },
+    {
+      cls: '악마술사', tier: '초대박',
+      name: '단검 3솟 — 공허 · 의식 베이스',
+      bases: '노멀 다거·더크·크리스 → 익셉 푸아냐르·론델·생크디아 → 엘리트 스틸레토·본 나이프·팽드 나이프·레전드 스파이크',
+      socks: '3솟 흰색(노멀·고급) · 공허(주울+조드+이스트) · 의식(앰+샤엘+오움) · 역병·원한·투지',
+      skills: '+3 심연 · +3 향상된 엔트로피 · +3 독기 사슬 · +3 종말 · +3 메아리치는 타격 · +3 주술: 처단 · +3 끓는 피 · +3 거울상 칼날 · +3 인장: 죽음',
+      use: '공허(심연 종결) / 의식(악마딜 근접)',
+      tip: '단검에도 악마술사 개별 스킬 +1~3이 붙어요. 상점에서 산 일반 단검도 룬워드 재료로 확인! 단검은 도박 목록에서 빠져 있어요.'
+    },
+    {
+      cls: '악마술사', tier: '고가',
+      name: '스태프 — 집착(6솟) · 기억(4솟)',
+      bases: '엘더 스태프 · 아콘 스태프(최대 6솟) · 워/룬 스태프 등 · 힘제 낮은 에테 선호',
+      socks: '6솟 = 집착 · 4솟 = 기억',
+      skills: '스태프 스킬 옵션은 원소술사 스킬(에쉴·냉기 갑옷 등)만 붙어요. 악마술사는 소켓 수와 에테 여부로 판단!',
+      use: '집착(조드+이스트+렘+룸+이오+네프) · 기억 · 소집 스왑',
+      tip: '3.2부터 양손 무기를 한 손에 들면 반대 손에 마법서가 필요해요. 악마술사는 스태프를 한 손에 들어요(집착 심연악술 주력).'
+    },
+
+    // ---------- 원소술사 ----------
+    {
+      cls: '원소술사', tier: '초대박',
+      name: '4솟 스태프 — 기억(에쉴 봉)',
+      bases: '나알드·시더·엘더·배틀·고딕 스태프 · 쉴레일리 · 워/룬/아콘 스태프는 최대 6솟 주의',
+      socks: '4솟 (룸+이오+솔+에드 = 기억)',
+      skills: '+3 마력 보호막(에쉴) 필수 · +3 냉기 갑옷 3종(얼어붙은·오한·냉기 갑옷) · +3 마법부여(인챈트) · +3 히드라',
+      use: '소서 스왑 버프용(기억)',
+      tip: '에쉴 + 냉기 갑옷 + 인챈트(또는 히드라) 3/3/3이 으뜸. 라주크로 4솟이 안 나오는 베이스(6솟 최대)는 큐브/드랍 4솟만 가능!'
+    },
+    {
+      cls: '원소술사', tier: '고가',
+      name: '6솟 스태프 — 집착 베이스',
+      bases: '에테 아콘 스태프 · 엘더 스태프 · 워 스태프 (최대 6솟)',
+      socks: '6솟 (조드+이스트+렘+룸+이오+네프 = 집착)',
+      skills: '+3 에쉴 + 냉기 갑옷 + 히드라/인챈트 조합 (3/3/3)',
+      use: '집착(모든 기술 +4) — 소서·악마술사 주력',
+      tip: '에테는 힘제를 낮춰줘요. 스킬 옵션이 붙은 6솟 에테는 가격이 급등!'
+    },
+    {
+      cls: '원소술사', tier: '고가',
+      name: '5솟 스태프 — 소집 스왑',
+      bases: '워 스태프 · 룬 스태프 · 아콘 스태프 · 엘더 스태프',
+      socks: '5솟 (앰+랄+말+이스트+오움 = 소집)',
+      skills: '+3 에쉴 + 냉기 갑옷 + 히드라 (소서 스왑용)',
+      use: '소집(전투 지시·전투 명령) 스왑',
+      tip: '소서 스왑 소집에 에쉴 + 냉기 갑옷이 붙으면 스왑만 해도 버프가 올라가요.'
+    },
+    {
+      cls: '원소술사', tier: '꿀템',
+      name: '2솟 스태프 — 잎새(불소서 육성)',
+      bases: '에테 포함 아무 스태프(2솟) — 초반',
+      socks: '2솟 (티르+랄 = 잎새)',
+      skills: '+3 파이어 볼트 · +3 온기(웜쓰) · +3 화염 스킬',
+      use: '초반 불소서',
+      tip: '노말 1막~2막에서 쉽게 나와요. +3 파이어 볼트·+3 온기에 화염 스킬까지 붙으면 초반이 편해요.'
+    },
+    {
+      cls: '원소술사', tier: '참고',
+      name: '오브(원소술사 전용)는 룬워드 베이스가 아님',
+      bases: '원소술사 전용 오브류',
+      socks: '—',
+      skills: '+3 화염+3 인챈트 · +3 번개+3 노바/체라(매직) 등 — 줍줍 탭 참고',
+      use: '매직·레어 오브 세팅 전용',
+      tip: '오브로 만드는 룬워드는 없어요. 오브는 매직(파랑)으로 나오면 줍줍 탭의 매직 오브 기준으로 감정하세요.'
+    },
+
+    // ---------- 성기사 ----------
+    {
+      cls: '성기사', tier: '초대박',
+      name: '성기사 전용 방패 4솟 — 영혼 · 불사조',
+      bases: '세이크리드 타아지(힘 86) · 세이크리드 론다쉬 · 쿠라스트 쉴드 · 볼텍스 쉴드 · 자카룸 쉴드',
+      socks: '4솟 (흰색 4솟 드랍 또는 숨렙 26+ 라주크 4솟)',
+      skills: '모든 저항 +40~45(45 으뜸) 최우선 · 또는 증뎀 65%/어레 121(으뜸)',
+      use: '영혼 · 불사조 (노에테)',
+      tip: '세이크리드 타아지가 가장 낮은 힘제에 막기 확률 최고. 올레 40 미만은 매물 가치가 낮아요.'
+    },
+    {
+      cls: '성기사', tier: '초대박',
+      name: '성기사 전용 방패 — 에테 4솟 (망명)',
+      bases: '세이크리드 타아지 · 볼텍스 쉴드 · 세이크리드 론다쉬 등 (에테)',
+      socks: '에테 + 4솟 (오움+벡스+벡스+돌 = 추방/망명)',
+      skills: '모든 저항 +40~45 · 에테(무형) 4솟',
+      use: '추방(망명) — 슴딘 종결',
+      tip: '에테 방패는 내구도가 닳지 않는 망명·용병 전용. 에테 + 올레 40+ 4솟이 종결급!'
+    },
+    {
+      cls: '성기사', tier: '초대박',
+      name: '셉터 5솟 — 소집 · 야수',
+      bases: '워 셉터 · 디바인 셉터 · 캐두세우스 (숨렙 26+ 라주크 5솟)',
+      socks: '5솟 (소집: 앰+랄+말+이스트+오움 / 야수: 베르+티르+우움+말+룸)',
+      skills: '소집: +3 천상의 주먹 +3 선고 / +3 축복받은 망치 +3 집중 / +3 신성한 방패 · 야수: +3 축복받은 망치 등',
+      use: '소집 스왑 · 야수(광신)',
+      tip: '스킬이 안 붙어도 소집 재료로 쓰여요. +3 천상의 주먹이나 +3 축복받은 망치가 붙으면 고가!'
+    },
+    {
+      cls: '성기사', tier: '고가',
+      name: '셉터 4솟 — 균열 · 정의의 손길',
+      bases: '워 셉터 · 디바인 셉터 · 캐두세우스',
+      socks: '4솟 (균열: 헬+코+렘+굴 / 정의의 손길: 수르+참+앰+로)',
+      skills: '균열: +3 천상의 주먹 · 정의의 손길: +3 선고 +3 천상의 주먹 +3 신성한 빛줄기 · +3 속죄·원기·정화',
+      use: '균열 · 정의의 손길(정손딘·용딘)',
+      tip: '정손딘 셉터는 +3 선고 +3 천상의 주먹 조합이 핵심이에요.'
+    },
+    {
+      cls: '성기사', tier: '꿀템',
+      name: '셉터 3솟 — 육성 초반(고대인의 서약)',
+      bases: '그랜드 셉터 · 홀리 워터 스프링클러 · 세라프 로드',
+      socks: '3솟 (랄+오르트+탈 = 고대인의 서약)',
+      skills: '+3 축복받은 망치 · +3 집중 · +3 축복받은 조준',
+      use: '성기사 초반 육성',
+      tip: '초반 3솟 셉터에 +3 축복받은 망치가 붙으면 액트1~3이 아주 편해져요.'
+    },
+
+    // ---------- 강령술사 ----------
+    {
+      cls: '강령술사', tier: '초대박',
+      name: '2솟 완드 — 순백(화이트)',
+      bases: '노멀 완드·야위 완드·본 완드 → 엘리트 고스트 완드·리치 완드·언얼스드 완드 (완드는 최대 2솟)',
+      socks: '2솟 (돌+이오 = 순백)',
+      skills: '+3 뼈 창 · +3 뼈 영혼 · +3 이빨 · +3 부활 · +3 노화 · +3 시체 폭발 · +3 아이언 골렘 · +3 맹독 확산',
+      use: '순백 — 본네크 종결급 스왑',
+      tip: '본네크는 +3 뼈 창(+3 뼈 영혼·이빨 시너지) 2솟 완드가 사실상 종결급. 에테도 OK(시전만 하니까).'
+    },
+    {
+      cls: '강령술사', tier: '초대박',
+      name: '2솟 강령 머리 — 각운 · 광채 · 경계',
+      bases: '프리저브드·좀비·언레이블러·가고일 헤드 → 익셉 트로피 → 엘리트 미니언 스컬·헬스폰 스컬·오버시어 스컬·서큐버스 스컬·블러드로드 스컬 (최대 2솟)',
+      socks: '최대 2솟 (각운: 샤엘+에드 / 광채: 에드+룸 / 경계: 돌+굴)',
+      skills: '+3 뼈 창 · +3 시체 폭발 · +3 해골 되살리기 · +3 저항 감소 · +3 노화 · +3 뼈 영혼',
+      use: '본네크·조폭네크 스왑 / 2솟 룬워드',
+      tip: '+3 뼈 창에 광채(모든 기술 +1·패캐 +10%·매찬 +20%)나 각운(빙결 안 됨·올레 +25)을 만들면 좋은 스왑템!'
+    },
+    {
+      cls: '강령술사', tier: '고가',
+      name: '2솟 완드 — 독 네크(맹독 확산)',
+      bases: '완드 전 계열 (최대 2솟)',
+      socks: '2솟 (순백 등)',
+      skills: '+3 맹독 확산 · +3 맹독 폭발 · 독과 뼈 스킬 +3',
+      use: '독네크(순백)',
+      tip: '매직(파랑) 완드의 독과 뼈 +3도 매물이에요 — 줍줍 탭 참고.'
+    },
+
+    // ---------- 야만용사 ----------
+    {
+      cls: '야만용사', tier: '고가',
+      name: '3솟 야만 투구 — 착란 · 지혜 · 마녀단',
+      bases: '엘리트: 카니지 헬름·퓨리 바이저·디스트로이어 헬름·컨커러 크라운·가디언 크라운 · 익셉 슬레이어 가드',
+      socks: '3솟 (착란: 렘+이스트+이오 / 지혜: 풀+아이드+엘드 / 마녀단: 이스트+랄+이오)',
+      skills: '+3 전투 지시(오더) · +3 전투 명령 · +3 전투의 함성 · +3 광폭화 · +3 소용돌이 · +3 함성',
+      use: '오더바바 스왑 · 착란/지혜/마녀단 베이스',
+      tip: '+3 전투 지시 +3 전투 명령이 붙은 3솟 투구가 오더바바 스왑 인기 조합. 3솟 야만 투구는 화면에 스킬 옵션이 두세 줄 붙어요.'
+    },
+    {
+      cls: '야만용사', tier: '고가',
+      name: '3솟 에테 야만 투구 — 5막 야만 용병',
+      bases: '에테 엘리트 야만 투구 (가디언 크라운 등)',
+      socks: '에테 3솟 → 치료 · 방벽 · 접지 · 담금질 · 화로',
+      skills: '+3 광분 · +3 철갑피부 · +3 도발 · +3 함성',
+      use: '5막 야만 용병(치료·방벽)',
+      tip: '5막 야만 용병은 야만 전용 투구를 씁니다. 에테 3솟에 방상이 붙으면 고가.'
+    },
+
+    // ---------- 드루이드 ----------
+    {
+      cls: '드루이드', tier: '고가',
+      name: '3솟 드루 펠트 — 탈태(변신)',
+      bases: '엘리트: 블러드 스피릿 · 선 스피릿 · 어스 스피릿 · 스카이 스피릿 · 드림 스피릿',
+      socks: '3솟 (이오+참+팔 = 탈태)',
+      skills: '+3 늑대인간 · +3 곰인간 · +3 퓨리 · +3 후려치기 · +3 울버린 심장 · +3 곰의 징표',
+      use: '탈태(변신 기술 +5)',
+      tip: '탈태는 변신 기술 +5 — 변신 주력 스킬 +3이 붙은 3솟 펠트가 종결급.'
+    },
+    {
+      cls: '드루이드', tier: '고가',
+      name: '3솟 드루 펠트 — 꺼져가는 불길(화염)',
+      bases: '엘리트 드루 전용 투구 (위 5종)',
+      socks: '3솟 (네프+풀+벡스 = 꺼져가는 불길)',
+      skills: '+3 아마겟돈 · +3 화염 폭풍 · +3 화산 · +3 화염 발톱 · +3 참나무 현자',
+      use: '화염 드루 · 꺼져가는 불길 베이스',
+      tip: '화염 드루는 +3 아마겟돈 +3 화염 폭풍에 참나무 현자까지 겹치면 최상급!'
+    },
+    {
+      cls: '드루이드', tier: '고가',
+      name: '3솟 드루 펠트 — 엘리(회오리)',
+      bases: '엘리트 드루 전용 투구 (위 5종)',
+      socks: '3솟 (착란 · 지혜 · 마녀단 · 꿈)',
+      skills: '+3 회오리바람 · +3 허리케인 · +3 회오리 · +3 사이클론 아머 · +3 참나무 현자',
+      use: '엘리드루 · 3솟 투구 룬워드',
+      tip: '회오리바람 + 허리케인 + 참나무 현자 3줄이 엘리드루 로망 조합.'
+    },
+
+    // ---------- 암살자 ----------
+    {
+      cls: '암살자', tier: '초대박',
+      name: '3솟 클러 — 모자이크',
+      bases: '그레이터 탤론 · 루닉 탤론 · 페럴 클로 · 수웨이야 · 리스트 소드',
+      socks: '3솟 (말+굴+앰 = 모자이크) — 클러는 최대 3솟',
+      skills: '+3 불사조 일격 · +3 천둥 손톱 · +3 얼음 칼날 · +3 화염 주먹 · +3 호랑이 일격 · +3 분노의 칼날',
+      use: '모자이크 무술씬',
+      tip: '모자이크는 16시즌 온라인에서 비래더만 제작 가능(양쪽 래더 제작 불가)! 쌍수로 들면 충전 유지 100%.'
+    },
+    {
+      cls: '암살자', tier: '고가',
+      name: '3솟 클러 — 혼돈 · 역병',
+      bases: '그레이터 탤론 · 루닉 탤론 · 수웨이야 등 3솟 클러',
+      socks: '3솟 (혼돈: 팔+오움+우움 / 역병: 참+샤엘+우움)',
+      skills: '혼돈: +3 불사조 일격 · +3 용의 비상 · +3 정신 폭발 · +3 칼날 방패 · +3 무기 막기 / 역병: +3 흐리기 · +3 맹독',
+      use: '혼돈씬 · 스왑 역병',
+      tip: '혼돈은 소용돌이 +1과 얼음 보주 발동이 핵심. 주력 스킬 3줄 + 3솟이면 고가.'
+    },
+    {
+      cls: '암살자', tier: '꿀템',
+      name: '3솟 클러 — 트랩씬 스왑 · 귀감',
+      bases: '클러 전 계열 (최대 3솟)',
+      socks: '3솟 (귀감: 탈+오르트+주울)',
+      skills: '+3 번개 파수기 · +3 죽음 파수기 · +3 불의 파도 · +3 감전 그물',
+      use: '트랩씬 초반 · 스왑',
+      tip: '트랩씬 스킬은 +3 한 줄이 최대(같은 계열 3줄은 불가). 매직 6번개파수기 40공속은 줍줍 탭!'
+    },
+
+    // ---------- 아마존 ----------
+    {
+      cls: '아마존', tier: '초대박',
+      name: '4솟 아마존 활 — 신념 · 얼음',
+      bases: '그랜드 매트론 보우 · 메이트리어컬 보우 (최대 5솟: 숨렙 26~40 = 4솟, 41+ = 5솟)',
+      socks: '4솟 (신념: 오움+자+렘+엘드 / 얼음: 자+로+앰+샤엘)',
+      skills: '+3 활과 쇠뇌 스킬 필수 (활마용)',
+      use: '활마 신념 · 얼음 종결',
+      tip: '4솟 +3 활스킬이면 신념/얼음 종결. 15증뎀·3어레까지 붙으면 최상급! 용병 신념은 아마존 전용이 아닌 활(쉐도우·크루세이더·히드라).'
+    },
+    {
+      cls: '아마존', tier: '고가',
+      name: '5솟 아마존 활 — 안개 · 영원',
+      bases: '그랜드 매트론 보우 · 메이트리어컬 보우 (숨렙 41+ 라주크 5솟)',
+      socks: '5솟 (안개: 참+샤엘+굴+주울+아이드 / 영원: 앰+베르+이스트+솔+수르)',
+      skills: '+3 활과 쇠뇌 스킬',
+      use: '안개 · 3.4 영원(악군 래더·오프라인 원거리 가능)',
+      tip: '영원 3.4 개편은 악군 온라인 래더·오프라인에만 적용돼요.'
+    },
+    {
+      cls: '아마존', tier: '참고',
+      name: '창 · 자벨린 참고',
+      bases: '아마존 전용 창(세레모니얼·마테리어컬 파이크) · 자벨린(재벌린)',
+      socks: '자벨린은 소켓 불가! 창은 4솟 가능(무한·긍지)',
+      skills: '+3 투창과 창 기술(무기 옵션)',
+      use: '창아마 · 용병 무한/긍지 베이스',
+      tip: '재벌린은 소켓 자체가 안 뚫려요 — 매직 6자벨 40공속만 노리고, 창은 4솟 무한·긍지 재료로 봐요.'
+    },
+
+    // ---------- 공용 · 용병 ----------
+    {
+      cls: '공용·용병', tier: '초대박',
+      name: '에테 4솟 폴암 — 통찰 · 무한 · 긍지',
+      bases: '쓰레셔 · 크립틱 액스 · 그레이트 폴액스 · 자이언트 쓰레셔 · 콜로서스 불즈',
+      socks: '에테 4솟 (통찰: 랄+티르+탈+솔 / 무한: 베르+말+베르+이스트)',
+      skills: '— (소켓·에테·베이스가 전부)',
+      use: '2막 용병 종결 무기',
+      tip: '쓰레셔·크립틱 액스는 숨렙 41+ 라주크 5솟 → 4솟은 드랍/큐브로! 자이언트 쓰레셔는 6솟. 맨캐처는 무한 전용(통찰 불가).'
+    },
+    {
+      cls: '공용·용병', tier: '초대박',
+      name: '에테 4솟 갑옷 — 용병 인내 · 명굴',
+      bases: '에테 세이크리드 아머 · 라커드 플레이트 · 쉐도우 플레이트 · 발록 스킨 · 크라켄 쉘 등 (방어 800+)',
+      socks: '에테 4솟 (인내: 엘+솔+돌+로 / 명굴: 돌+우움+베르+이스트)',
+      skills: '—',
+      use: '용병 종결 갑옷',
+      tip: '용병은 내구도가 안 닳아 에테가 정석. 방어 800 이상 4솟이 고급 매물이에요.'
+    },
+    {
+      cls: '공용·용병', tier: '고가',
+      name: '에테 3솟 갑옷 — 용병 배신',
+      bases: '에테 엘리트 갑옷 (방어 700+)',
+      socks: '에테 3솟 (배신: 샤엘+주울+렘 / 투지)',
+      skills: '—',
+      use: '용병 배신 — 가성비 종결',
+      tip: '에테 700방 이상 3솟이면 거래 가능. 4솟 800방은 인내용으로 더 비싸요.'
+    },
+    {
+      cls: '공용·용병', tier: '고가',
+      name: '3솟 에테 투구 — 용병 치료 · 방벽',
+      bases: '에테 스파이어드 헬름 · 데몬헤드 · 코로나 · 본비지즈 (숨렙 41+ 라주크 3솟)',
+      socks: '에테 3솟 (치료: 샤엘+이오+탈 / 방벽: 샤엘+이오+솔)',
+      skills: '—',
+      use: '용병 생존 투구',
+      tip: '방상(방어력 +%)이 붙은 에테 3솟 투구가 용병용 치료·방벽 인기 재료예요.'
+    },
+    {
+      cls: '공용·용병', tier: '고가',
+      name: '3솟 노에테 투구 — 꺼져가는 불길',
+      bases: '다이어뎀(1/2/3솟) · 그랜드 크라운 · 코로나(2/3/3솟) · 스파이어드 헬름',
+      socks: '3솟 (네프+풀+벡스 = 꺼져가는 불길)',
+      skills: '— (룩·힘제 낮음이 선호)',
+      use: '화염 빌드 종결 투구',
+      tip: '다이어뎀은 힘제가 없어 인기. 숨렙 41+에서 3솟, 슈페리어(방상) 3솟은 타고 나와야 해요.'
+    },
+    {
+      cls: '공용·용병', tier: '고가',
+      name: '4솟 모너크 — 영혼 · 불사조',
+      bases: '모너크 (4솟 가능) · 방어 148 으뜸 (15방상 171)',
+      socks: '4솟 (영혼: 탈+주울+오르트+앰 / 불사조: 벡스+벡스+로+자)',
+      skills: '— (방어·리콰(생명력 감소) 옵션 확인)',
+      use: '캐스터 최고 가성비 방패',
+      tip: '모너크는 숨렙 41+ 라주크 4솟. 힘제 156이라 남는 힘에 맞춰 착용. 방상 15%·148방이 으뜸.'
+    }
+  ];
+
+  // ================= RUNEWORD BASES & ANTI-GEMMED GUIDE (v3) =================
   const BASE_SECTIONS = {
+    skill: {
+      label: '흰템 스킬베이스',
+      dynamic: true
+    },
+    items: {
+      label: '룬워드 베이스',
+      html: `
+        <div class="wp-card">
+          <div class="wp-act-head"><h3 class="wp-act-title">갑옷 재료</h3><span class="badge ok">이속 페널티 확인</span></div>
+          <div class="wp-row">
+            <div class="wp-name"><span>메이지 플레이트 (3솟)</span><span class="badge warn">수수 국룰</span></div>
+            <div class="wp-dir">힘제 55 · 기본 방어 225~261 · 라주크 무조건 3솟!</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>더스크 · 아콘 플레이트 (3~4솟)</span><span class="badge ok">경갑 인기</span></div>
+            <div class="wp-dir">가벼운 갑옷이라 이속·스태미나 손해 없음. 3솟=수수·배신, 4솟=본캐 인내. 아콘은 힘제 103.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>에테 세이크리드 아머 · 라커드 (4솟)</span><span class="badge accent">용병 인내</span></div>
+            <div class="wp-dir">용병은 내구도가 안 닳아 <strong>에테(무형)</strong>가 정석! 방어 800↑이면 고급 매물.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>에테 엘리트 갑옷 (3솟, 방어 700+)</span><span class="badge ok">용병 배신</span></div>
+            <div class="wp-dir">에테 3솟 700방↑ → 배신·투지. 4솟 800방↑은 인내·명굴.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>노멀·익셉 3솟 (링 메일·브레스트·라이트 플레이트)</span><span class="badge neutral">저렴 수수</span></div>
+            <div class="wp-dir">힘제가 아주 낮아 초반 수수·배신 재료로 쓰여요.</div>
+          </div>
+        </div>
+        <div class="wp-card">
+          <div class="wp-act-head"><h3 class="wp-act-title">무기 재료 (법사·스왑·물리·용병)</h3></div>
+          <div class="wp-row">
+            <div class="wp-name"><span>4솟 플레일 / 5솟 크리스탈 소드</span><span class="badge ok">오심 · 소집</span></div>
+            <div class="wp-dir"><strong>오심=4솟 플레일</strong>, <strong>소집=5솟 크리스탈 소드/플레일</strong>, 초반 <strong>영혼=4솟 크리스탈 소드</strong>.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>6솟 에테 아콘·엘더 스태프</span><span class="badge accent">집착</span></div>
+            <div class="wp-dir">에테가 힘제를 낮춰요. 악마술사·소서 주력(에쉴·냉기 갑옷·히드라) 스킬 옵션이 붙으면 가격 급등!</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>4솟 에테 쓰레셔 · 크립틱 액스 · 그레이트 폴액스</span><span class="badge warn">통찰 · 무한</span></div>
+            <div class="wp-dir">용병 1티어 폴암. <strong>맨캐처(창)</strong>는 공속이 빨라 <strong>무한 전용(통찰 불가)</strong>! 쓰레셔·크립틱 액스는 라주크 5솟(숨렙 41+)이라 4솟은 드랍/큐브!</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>5솟 페이즈 블레이드 / 6솟 에테 버서커 액스</span><span class="badge accent">슬픔 · 죽숨 · 영원</span></div>
+            <div class="wp-dir">페이즈 블레이드는 원래 파괴 불가라 <strong>노에테</strong>! 죽숨·영원은 <strong>에테</strong> 베이스가 인기.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>4·5솟 +3 활스킬 그랜드 매트론 보우</span><span class="badge ok">신념 · 얼음 · 안개</span></div>
+            <div class="wp-dir">본캐 활마는 +3 활 스킬 그랜드 매트론/메이트리어컬(최대 5솟). 용병 신념은 쉐도우·크루세이더·히드라 보우.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>3솟 흰색 단검 (악마술사 스킬)</span><span class="badge accent">공허 · 의식</span></div>
+            <div class="wp-dir">+3 심연·종말·메아리·독기 사슬 등이 붙어요. 흰템 스킬베이스 탭 참고!</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>3솟 클러</span><span class="badge accent">모자이크 · 혼돈 · 역병</span></div>
+            <div class="wp-dir">그레이터·루닉 탤론, 페럴 클로, 수웨이야. +3 불사조 일격·번개 파수기 등.</div>
+          </div>
+        </div>
+        <div class="wp-card">
+          <div class="wp-act-head"><h3 class="wp-act-title">방패 · 투구 · 직업 전용 재료</h3></div>
+          <div class="wp-row">
+            <div class="wp-name"><span>4솟 모너크</span><span class="badge warn">영혼 · 불사조</span></div>
+            <div class="wp-dir">일반 방패 중 4솟 가능. 힘제 156, 방어 148 으뜸(15방상 171). 숨렙 41+ 라주크 4솟.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>4솟 세이크리드 타아지 (올레지 40~45)</span><span class="badge ok">성기사 전용</span></div>
+            <div class="wp-dir">막기률 최고, 힘제 86. 노에테=영혼·불사조, <strong>에테 4솟=망명</strong>. 올레 45가 으뜸.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>3솟 에테 스파이어드 헬름 · 데몬헤드</span><span class="badge accent">용병 치료</span></div>
+            <div class="wp-dir">방상(10~15%) 붙은 에테 3솟 투구가 용병용 <strong>치료(Cure)</strong> 인기 재료. 숨렙 41+ 라주크 3솟.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>3솟 다이어뎀 · 그랜드 크라운 · 코로나</span><span class="badge ok">꺼져가는 불길</span></div>
+            <div class="wp-dir">화염 빌드 종결 투구. 다이어뎀은 힘제가 없어 인기, 3솟은 숨렙 41+.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>2솟 마법서 (악마술사)</span><span class="badge accent">경계</span></div>
+            <div class="wp-dir">마법서는 최대 2솟. 2솟 흰색에 <strong>경계(돌+굴)</strong>를 만들면 +3 심연 같은 스킬 옵션도 살아남아요.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>3솟 드루 펠트 · 야만 투구</span><span class="badge ok">탈태 · 착란 · 지혜</span></div>
+            <div class="wp-dir">엘리트 펠트(스카이·드림 스피릿 등)와 가디언 크라운. 스킬 옵션 2~3줄이 붙어요.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>2솟 강령 머리</span><span class="badge ok">각운 · 광채</span></div>
+            <div class="wp-dir">엘리트 미니언 스컬·헬스폰 스컬·서큐버스 스컬 등. 완드는 최대 2솟.</div>
+          </div>
+        </div>
+        <div class="wp-card">
+          <div class="wp-act-head"><h3 class="wp-act-title">용병 룬워드 베이스 한눈에</h3><span class="badge accent">2막 · 5막</span></div>
+          <div class="wp-row">
+            <div class="wp-name"><span>2막 용병 무기</span><span class="badge ok">통찰 → 무한 · 긍지</span></div>
+            <div class="wp-dir"><strong>통찰</strong>: 4솟 에테 폴암(랄+티르+탈+솔) · <strong>무한</strong>: 4솟 에테 폴암·창(베르+말+베르+이스트) · <strong>긍지</strong>: 4솟 에테 폴암(참+수르+이오+로) · <strong>순종</strong>: 5솟 에테 폴암(순종)</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>용병 갑옷</span><span class="badge ok">배신 → 인내</span></div>
+            <div class="wp-dir">에테 3솟 700방↑ <strong>배신</strong>(샤엘+주울+렘) → 에테 4솟 800방↑ <strong>인내</strong>(엘+솔+돌+로) / <strong>명굴</strong>(돌+우움+베르+이스트).</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>용병 투구</span><span class="badge ok">치료 · 방벽 · 5종</span></div>
+            <div class="wp-dir">에테 3솟 투구에 <strong>치료</strong>(샤엘+이오+탈) · <strong>방벽</strong>(샤엘+이오+솔) · <strong>접지·담금질·화로</strong>는 상황별.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>5막 야만 용병</span><span class="badge neutral">참고</span></div>
+            <div class="wp-dir">에테 3솟 <strong>야만 투구</strong>(치료·방벽) + 슬픔·죽음·영원 검. 액트2 용병과 취향 차이.</div>
+          </div>
+        </div>
+      `
+    },
+    socket: {
+      label: '라주크·큐브',
+      html: `
+        <div class="wp-card">
+          <div class="wp-act-head"><h3 class="wp-act-title">라주크 소켓 퀘스트 (5막 퀘1)</h3><span class="badge warn">난이도별 1회</span></div>
+          <div class="wp-row">
+            <div class="wp-name"><span>일반 · 고급 · 무형 (회색/흰색)</span><span class="badge ok">최대 소켓</span></div>
+            <div class="wp-dir">아이템 레벨(숨렙)에 따라 가능한 <strong>최대 소켓</strong>을 확정으로 뚫어 줌.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>매직 (파랑)</span><span class="badge neutral">1~2소켓 (랜덤)</span></div>
+            <div class="wp-dir">오브·써클릿·드루/바바 투구·마법서에서 2솟 뜨면 대박!</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>레어 · 유니크 · 세트</span><span class="badge neutral">무조건 1소켓</span></div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>실수 주의 대표 베이스</span><span class="badge bad">체크!</span></div>
+            <div class="wp-dir">· <strong>노말 카우방 크리스탈 소드</strong> → <strong>4솟</strong> (영혼 OK!) / 헬 크소 → 6솟!<br>· <strong>메이지 플레이트</strong> → 최대 <strong>3솟</strong> (수수 안전)<br>· <strong>아콘 플레이트</strong> → 최대 <strong>4솟</strong> (라주크로 3솟 안 나옴!)<br>· <strong>모너크</strong> → 숨렙 41+ <strong>4솟</strong> (영혼·불사조 안전)</div>
+          </div>
+        </div>
+        <div class="wp-card">
+          <div class="wp-act-head"><h3 class="wp-act-title">라주크 최대 소켓 요약 (숨렙별)</h3><span class="badge accent">1~25 · 26~40 · 41+</span></div>
+          <div class="wp-row">
+            <div class="wp-name"><span>메이지 플레이트</span><span class="badge neutral">3 · 3 · 3</span></div>
+            <div class="wp-dir">숨렙과 무관하게 항상 3솟 → 수수께끼 재료.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>엘리트 갑옷 (더스크·아콘·세이크리드 아머 등)</span><span class="badge neutral">3 · 4 · 4</span></div>
+            <div class="wp-dir">숨렙 26+부터 4솟. 3솟 수수가 필요하면 드랍 3솟/큐브.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>크리스탈 소드</span><span class="badge warn">3 · 4 · 6</span></div>
+            <div class="wp-dir">노멀 카우(숨렙 26~40)에서 4솟 영혼! 헬에서 나온 건 6솟.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>프레일</span><span class="badge neutral">3 · 4 · 5</span></div>
+            <div class="wp-dir">오심 4솟은 숨렙 26~40(나이트메어)에서. 헬산은 5솟이면 큐브로 뚫기.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>페이즈 블레이드 · 버서커 액스</span><span class="badge neutral">3 · 4·5 · 6</span></div>
+            <div class="wp-dir">페이즈 블레이드 4·6솟: 5솟 슬픔은 큐브/드랍. 버서커 액스 숨렙 26~40 = 5솟.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>쓰레셔 · 크립틱 액스 / 자이언트 쓰레셔</span><span class="badge neutral">3·4·5 / 3·5·6</span></div>
+            <div class="wp-dir">헬산은 5·6솟이라 무한 4솟은 큐브/드랍으로!</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>워 셉터 · 디바인 셉터 · 캐두세우스</span><span class="badge neutral">3 · 5 · 5</span></div>
+            <div class="wp-dir">소집 5솟·야수 5솟이 안전. 4솟 셉터는 큐브/드랍.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>모너크 / 성기사 엘리트 방패</span><span class="badge neutral">3·3·4 / 3·4·4</span></div>
+            <div class="wp-dir">영혼·불사조 4솟은 숨렙 26+ / 모너크는 41+.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>다이어뎀 / 코로나</span><span class="badge neutral">1·2·3 / 2·3·3</span></div>
+            <div class="wp-dir">3솟 꺼져가는 불길은 다이어뎀 숨렙 41+, 코로나는 26+.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>스파이어드 헬름 · 데몬헤드 · 본비지즈</span><span class="badge neutral">2 · 2 · 3</span></div>
+            <div class="wp-dir">3솟 용병 치료·방벽은 숨렙 41+.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>그랜드 매트론 보우 · 메이트리어컬 보우</span><span class="badge neutral">3 · 4 · 5</span></div>
+            <div class="wp-dir">신념 4솟은 숨렙 26~40, 안개·영원 5솟은 41+.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>완드 · 강령 머리 · 마법서</span><span class="badge neutral">2 · 2 · 2</span></div>
+            <div class="wp-dir">최대 2솟 고정. 각운·광채·경계·순백 재료.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>클러 · 바바 투구 · 드루 펠트</span><span class="badge neutral">최대 3솟</span></div>
+            <div class="wp-dir">숨렙 26+부터 3솟. 모자이크·혼돈·탈태·꺼져가는 불길·착란 재료.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>히드라/크루세이더 보우 · 쉐도우 보우</span><span class="badge neutral">3·4·6 / 3·4·5</span></div>
+            <div class="wp-dir">용병 신념(4솟)·안개(5솟)용 일반 활.</div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>자벨린(재벌린)</span><span class="badge bad">소켓 불가</span></div>
+            <div class="wp-dir">라주크도 큐브도 안 뚫려요 — 매직 6자벨 40공속만 노림.</div>
+          </div>
+        </div>
+        <div class="wp-card">
+          <div class="wp-act-head"><h3 class="wp-act-title">호라드림의 함(큐브) 소켓 공식</h3><span class="badge bad">고급 불가</span></div>
+          <p class="wp-sub" style="margin:0 0 10px;">무조건 <strong>일반(노말/에테, 소켓 없음)</strong> 아이템만 가능. 개수는 1~최대 사이 랜덤!</p>
+          <div class="wp-row">
+            <div class="wp-name"><span>무기</span><span class="badge neutral">랄 + 앰 + 최상급 자수정</span></div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>갑옷</span><span class="badge neutral">탈 + 주울 + 최상급 토파즈</span></div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>투구</span><span class="badge neutral">랄 + 주울 + 최상급 사파이어</span></div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>방패</span><span class="badge neutral">탈 + 앰 + 최상급 루비</span></div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-name"><span>소켓 비우기</span><span class="badge neutral">헬 + 마을 귀환 주문서</span></div>
+            <div class="wp-dir">잘못 박은 룬을 뺄 수 있지만 <strong>룬은 사라져요</strong>.</div>
+          </div>
+        </div>
+      `
+    },
     anti: {
       label: '잼드 방지 5원칙',
       html: `
@@ -2264,7 +3328,7 @@
           </div>
           <div class="wp-row">
             <div class="wp-name"><span>3. 무기 종류 착각 (가장 아픈 잼드!)</span><span class="badge bad">단골 실수</span></div>
-            <div class="wp-dir">· <strong>통찰(Insight)</strong>: 폴암·지팡이·활·쇠뇌 OK / <strong>창(스피어) 불가!</strong><br>· <strong>무한(Infinity)</strong>: 폴암·창(스피어) OK (2.4+ 패치 허용)<br>· <strong>오심(HotO)</strong>: <strong>4솟 플레일</strong> 고정! (해머·셉터·도끼 불가)<br>· <strong>야수(Beast)</strong>: 도끼·셉터·해머 OK / 검 불가</div>
+            <div class="wp-dir">· <strong>통찰(Insight)</strong>: 폴암·지팡이·활·쇠뇌 OK / <strong>창(스피어) 불가!</strong><br>· <strong>무한(Infinity)</strong>: 폴암·창 OK (2.4+ 패치 허용)<br>· <strong>오심(HotO)</strong>: <strong>4솟 플레일</strong> 고정! (해머·셉터·도끼 불가)<br>· <strong>야수(Beast)</strong>: 도끼·셉터·해머 OK / 검 불가<br>· <strong>경계(Vigilance)</strong>: 방패·마법서 2솟 전용 · <strong>공허·의식</strong>: 단검 3솟 전용</div>
           </div>
           <div class="wp-row">
             <div class="wp-name"><span>4. 룬 순서 바뀜</span><span class="badge warn">주의</span></div>
@@ -2276,113 +3340,15 @@
           </div>
         </div>
       `
-    },
-    items: {
-      label: '부위별 핵심 재료',
-      html: `
-        <div class="wp-card">
-          <div class="wp-act-head"><h3 class="wp-act-title">갑옷 재료</h3><span class="badge ok">이속 페널티 확인</span></div>
-          <div class="wp-row">
-            <div class="wp-name"><span>메이지 플레이트 (3솟)</span><span class="badge warn">수수 국룰</span></div>
-            <div class="wp-dir">힘제 55 · 기본 방어 225~261 (15방상 301). 라주크 무조건 3솟!</div>
-          </div>
-          <div class="wp-row">
-            <div class="wp-name"><span>더스크 · 아콘 플레이트 (3~4솟)</span><span class="badge ok">경갑 인기</span></div>
-            <div class="wp-dir">가벼운 갑옷이라 이속/스태미나 손해 없음. 3솟=수수·배신, 4솟=본캐 인내.</div>
-          </div>
-          <div class="wp-row">
-            <div class="wp-name"><span>에테 세이크리드 아머 · 라커드 (4솟)</span><span class="badge accent">용병 인내</span></div>
-            <div class="wp-dir">용병은 내구도 안 닳으니 <strong>에테(무형)</strong> 필수! 방어 800↑이면 고급 매물.</div>
-          </div>
-        </div>
-        <div class="wp-card">
-          <div class="wp-act-head"><h3 class="wp-act-title">무기 재료 (법사·스왑·물리·용병)</h3></div>
-          <div class="wp-row">
-            <div class="wp-name"><span>4솟 플레일 / 5솟 크리스탈 소드</span><span class="badge ok">오심 · 소집</span></div>
-            <div class="wp-dir"><strong>오심=4솟 플레일</strong>, <strong>소집(CTA)=5솟 크리스탈 소드/플레일</strong>, 초반 <strong>영혼=4솟 크소</strong>.</div>
-          </div>
-          <div class="wp-row">
-            <div class="wp-name"><span>6솟 에테 아콘 스태프</span><span class="badge accent">집착(Obsession)</span></div>
-            <div class="wp-dir">힘제 낮추는 에테 선호. 악마술사·소서 주력 스킬 옵션이 붙으면 가격 급등!</div>
-          </div>
-          <div class="wp-row">
-            <div class="wp-name"><span>4솟 에테 쓰레셔 · 자쓰 · 그폴</span><span class="badge warn">통찰 · 무한</span></div>
-            <div class="wp-dir">용병 1티어 폴암. <strong>맨캐처(창)</strong>는 공속 빠르지만 <strong>무한 전용(통찰 불가)</strong>!</div>
-          </div>
-          <div class="wp-row">
-            <div class="wp-name"><span>5솟 페이즈 블레이드 / 6솟 에테 버서커</span><span class="badge accent">슬픔 · 죽숨</span></div>
-            <div class="wp-dir">페이즈 블레이드는 원래 파괴 불가라 <strong>노에테</strong>! 죽숨은 <strong>에테 필수</strong>.</div>
-          </div>
-          <div class="wp-row">
-            <div class="wp-name"><span>4솟 +3활스킬 그랜드 매트런 보우</span><span class="badge ok">신념(Faith)</span></div>
-            <div class="wp-dir">본캐 활마용은 +3활 그메보우, 용병용은 쉐도우·다이아 보우 선호.</div>
-          </div>
-        </div>
-        <div class="wp-card">
-          <div class="wp-act-head"><h3 class="wp-act-title">방패 · 투구 재료</h3></div>
-          <div class="wp-row">
-            <div class="wp-name"><span>4솟 모너크</span><span class="badge warn">영혼 · 불사조</span></div>
-            <div class="wp-dir">일반 방패 중 가장 낮은 힘제(156)로 4솟 가능. 148방 으뜸 (15방상 171).</div>
-          </div>
-          <div class="wp-row">
-            <div class="wp-name"><span>4솟 세이크리드 타아지 (올레지 40~45)</span><span class="badge ok">성기사 전용</span></div>
-            <div class="wp-dir">블럭률 최고. 노에테=영혼·불사조, <strong>에테 4솟=망명</strong>.</div>
-          </div>
-          <div class="wp-row">
-            <div class="wp-name"><span>3솟 에테 스파이어드 헬름 · 데몬헤드</span><span class="badge accent">용병 치료</span></div>
-            <div class="wp-dir">방상(10~15%) 붙은 에테 3솟 투구가 용병용 <code>치료(Cure)</code> 인기 재료.</div>
-          </div>
-          <div class="wp-row">
-            <div class="wp-name"><span>3솟 다이어뎀 · 그랜드 크라운</span><span class="badge ok">꺼져가는 불길</span></div>
-            <div class="wp-dir">화염 빌드 종결 투구. 힘제 부담 없고 룩도 좋아 노에테 3솟 인기.</div>
-          </div>
-        </div>
-      `
-    },
-    socket: {
-      label: '라주크·큐브 공식',
-      html: `
-        <div class="wp-card">
-          <div class="wp-act-head"><h3 class="wp-act-title">라주크 소켓 퀘스트 (5막 퀘1)</h3><span class="badge warn">난이도별 1회</span></div>
-          <div class="wp-row">
-            <div class="wp-name"><span>일반 · 고급 · 무형 (회색/흰색)</span><span class="badge ok">최대 소켓</span></div>
-            <div class="wp-dir">아이템 레벨(숨렙)에 따라 가능한 <strong>최대 소켓</strong>을 확정으로 뚫어 줌.</div>
-          </div>
-          <div class="wp-row">
-            <div class="wp-name"><span>매직 (파랑)</span><span class="badge neutral">1~2소켓 (50/50)</span></div>
-            <div class="wp-dir">오브·써클릿·드루/바바 투구에서 2솟 뜨면 대박!</div>
-          </div>
-          <div class="wp-row">
-            <div class="wp-name"><span>레어 · 유니크 · 세트</span><span class="badge neutral">무조건 1소켓</span></div>
-          </div>
-          <div class="wp-row">
-            <div class="wp-name"><span>실수 주의 대표 베이스</span><span class="badge bad">체크!</span></div>
-            <div class="wp-dir">· <strong>노말 카우방 크리스탈 소드</strong> → <strong>4솟</strong> (영혼 OK!) / 헬 크소 → 6솟!<br>· <strong>메이지 플레이트</strong> → 최대 <strong>3솟</strong> (수수 안전)<br>· <strong>아콘 플레이트</strong> → 최대 <strong>4솟</strong> (라주크로 3솟 안 나옴!)<br>· <strong>모너크</strong> → 최대 <strong>4솟</strong> (영혼·불사조 안전)</div>
-          </div>
-        </div>
-        <div class="wp-card">
-          <div class="wp-act-head"><h3 class="wp-act-title">호라드림의 함(큐브) 소켓 공식</h3><span class="badge bad">고급 불가</span></div>
-          <p class="wp-sub" style="margin:0 0 10px;">무조건 <strong>일반(노말/에테)</strong> 아이템만 가능. 개수는 1~최대 사이 랜덤!</p>
-          <div class="wp-row">
-            <div class="wp-name"><span>무기</span><span class="badge neutral">랄 + 앰 + 최상급 자수정</span></div>
-          </div>
-          <div class="wp-row">
-            <div class="wp-name"><span>갑옷</span><span class="badge neutral">탈 + 주울 + 최상급 토파즈</span></div>
-          </div>
-          <div class="wp-row">
-            <div class="wp-name"><span>투구</span><span class="badge neutral">랄 + 주울 + 최상급 사파이어</span></div>
-          </div>
-          <div class="wp-row">
-            <div class="wp-name"><span>방패</span><span class="badge neutral">탈 + 앰 + 최상급 루비</span></div>
-          </div>
-        </div>
-      `
     }
   };
 
   const baseTabsEl = document.getElementById('base-tabs');
   const baseContentEl = document.getElementById('base-content');
-  let baseTab = 'anti';
+  let baseTab = 'skill';
+  let sbCls = '전체';
+  let sbQuery = '';
+  const SB_CLASSES = ['전체', '악마술사', '원소술사', '성기사', '강령술사', '야만용사', '드루이드', '암살자', '아마존', '공용·용병'];
 
   Object.keys(BASE_SECTIONS).forEach(k => {
     const b = document.createElement('button');
@@ -2397,11 +3363,81 @@
     baseTabsEl.appendChild(b);
   });
 
+  function sbTierCls(t) {
+    return t === '초대박' ? 'warn' : (t === '고가' ? 'accent' : (t === '꿀템' ? 'ok' : 'neutral'));
+  }
+
+  function renderSkillTab() {
+    const filtered = SKILL_BASES.filter(it => {
+      if (sbCls !== '전체' && it.cls !== sbCls) return false;
+      if (sbQuery) {
+        const hay = (it.cls + ' ' + it.name + ' ' + it.bases + ' ' + it.socks + ' ' + it.skills + ' ' + it.use + ' ' + it.tip).toLowerCase();
+        if (!hay.includes(sbQuery)) return false;
+      }
+      return true;
+    });
+    baseContentEl.innerHTML =
+      '<div class="card">' +
+        '<div class="field-row" style="margin-bottom:10px;">' +
+          '<input type="search" class="input" id="sb-search" placeholder="베이스·스킬 검색 (예: 심연, 뼈 창, 4솟, 세이크리드, 탈론)" value="' + escHtml(sbQuery) + '">' +
+        '</div>' +
+        '<div class="chips wrap-chips" id="sb-cls"></div>' +
+        '<div class="sub" id="sb-count" style="margin-top:10px;"></div>' +
+      '</div>' +
+      '<div class="pick-list" id="sb-list"></div>';
+
+    const clsBox = baseContentEl.querySelector('#sb-cls');
+    SB_CLASSES.forEach(c => {
+      const b = document.createElement('button');
+      b.className = 'chip' + (c === sbCls ? ' active' : '');
+      b.textContent = c;
+      b.addEventListener('click', () => {
+        sbCls = c;
+        renderSkillTab();
+      });
+      clsBox.appendChild(b);
+    });
+    baseContentEl.querySelector('#sb-search').addEventListener('input', e => {
+      sbQuery = (e.target.value || '').trim().toLowerCase();
+      const pos = e.target.selectionStart;
+      renderSkillTab();
+      const inp = baseContentEl.querySelector('#sb-search');
+      inp.focus();
+      try { inp.setSelectionRange(pos, pos); } catch (err) {}
+    });
+    baseContentEl.querySelector('#sb-count').textContent = '총 ' + filtered.length + '개 항목 · 직업별 스킬 붙은 흰색(노멀·에테) 베이스';
+    const listEl = baseContentEl.querySelector('#sb-list');
+    if (!filtered.length) {
+      listEl.innerHTML = '<div class="empty" style="grid-column:1/-1;">일치하는 항목이 없어요. 직업 칩을 눌러 보거나 검색어를 줄여 보세요.</div>';
+      return;
+    }
+    filtered.forEach(it => {
+      const card = document.createElement('article');
+      card.className = 'pick-card';
+      card.innerHTML =
+        '<div class="pick-head">' +
+          '<h3 class="pick-title">' + escHtml(it.name) + '</h3>' +
+          '<div style="display:flex;gap:4px;flex:0 0 auto;">' +
+            '<span class="badge neutral">' + escHtml(it.cls) + '</span>' +
+            '<span class="badge ' + sbTierCls(it.tier) + '">' + escHtml(it.tier) + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<p class="pick-base">' + escHtml(it.bases) + '</p>' +
+        '<div class="pick-must">소켓 · ' + escHtml(it.socks) + '<br>스킬 · ' + escHtml(it.skills) + '</div>' +
+        '<p class="pick-note"><strong>쓰임:</strong> ' + escHtml(it.use) + '</p>' +
+        '<p class="pick-note" style="margin-top:6px;">' + escHtml(it.tip) + '</p>';
+      listEl.appendChild(card);
+    });
+  }
+
   function renderBase() {
-    baseContentEl.innerHTML = BASE_SECTIONS[baseTab].html;
+    const sec = BASE_SECTIONS[baseTab];
+    if (sec.dynamic) { renderSkillTab(); return; }
+    baseContentEl.innerHTML = sec.html;
   }
 
   renderBase();
+
 })();
 </script>
 <script>
