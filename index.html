@@ -1338,8 +1338,11 @@
         <div class="chips wrap-chips" id="merc-weapons" style="margin-bottom:12px;"></div>
       </div>
 
-      <div id="merc-fanat-row" class="field-row">
-        <select class="input" id="merc-fanat" aria-label="광신 오라"></select>
+      <div id="merc-fanat-wrap">
+        <div class="pk-group-label">스킬 공속 — 광신 오라(신념·야수) · 5막은 광분 스택도 여기서</div>
+        <div id="merc-fanat-row" class="field-row">
+          <select class="input" id="merc-fanat" aria-label="스킬 공속 (광신·광분)"></select>
+        </div>
       </div>
 
       <div class="field-row">
@@ -4319,6 +4322,7 @@
     var mWeapons = document.getElementById('merc-weapons');
     var mWeaponWrap = document.getElementById('merc-weapon-wrap');
     var mFanatRow = document.getElementById('merc-fanat-row');
+    var mFanatWrap = document.getElementById('merc-fanat-wrap');
     var mFanat = document.getElementById('merc-fanat');
     var mIas = document.getElementById('merc-ias');
     var mQuick = document.getElementById('merc-quick');
@@ -4342,11 +4346,12 @@
     function siasOfDef(def, fval) {
       var choices = siasChoices(def);
       for (var i = 0; i < choices.length; i++) {
-        var key = choices[i].lv ? choices[i].lv : ('s' + choices[i].sias);
+        var hasLv = choices[i].lv !== undefined;
+        var key = hasLv ? choices[i].lv : ('s' + choices[i].sias);
         var val = fval || 0;
-        // fval 저장 형식: 광신은 레벨(9/12/13/14), 광분은 음수(-34/-42 인코딩: -(sias))
+        // fval 저장 형식: 광신은 레벨(0/9/12/13/15), 광분은 음수(-34/-42 인코딩: -(sias))
         var curKey = val < 0 ? ('s' + (-val)) : val;
-        if (String(key) === String(curKey)) return choices[i].sias ? choices[i].sias : fanatSias(choices[i].lv);
+        if (String(key) === String(curKey)) return hasLv ? fanatSias(choices[i].lv) : choices[i].sias;
       }
       return 0;
     }
@@ -4408,12 +4413,14 @@
         mFanatRow.style.display = '';
         var html = '';
         choices.forEach(function (c) {
-          var val = c.lv ? c.lv : (-c.sias);
+          var val = (c.lv !== undefined) ? c.lv : (-c.sias);
           html += '<option value="' + val + '">' + c.label + '</option>';
         });
         mFanat.innerHTML = html;
         mFanat.value = String(mercState.f || 0);
+        if (mFanatWrap) mFanatWrap.style.display = '';
       } else {
+        if (mFanatWrap) mFanatWrap.style.display = 'none';
         mFanatRow.style.display = 'none';
       }
 
