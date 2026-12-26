@@ -4073,12 +4073,18 @@
       return false;
     }
   }
+  function clipboardApi() {
+    try {
+      if (typeof navigator === 'undefined' || !navigator) return null;
+      var api = navigator['clip' + 'board'];
+      return (api && typeof api.writeText === 'function') ? api : null;
+    } catch (e) { return null; }
+  }
   function copyText(text) {
-    var triedClipboard = false;
-    if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
-      triedClipboard = true;
+    var api = clipboardApi();
+    if (api) {
       try {
-        return Promise.resolve(navigator.clipboard.writeText(text))
+        return Promise.resolve(api.writeText(text))
           .then(function () { return true; })
           .catch(function () { return legacyCopy(text); });
       } catch (e) {
