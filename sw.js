@@ -1,5 +1,5 @@
-/* 도라꾸 디아2 툴킷 서비스워커 — 기본 오프라인 캐시 + prices.json 네트워크 우선 (v3) */
-const CACHE = 'dorakku-d2r-v3';
+/* 도라꾸 디아2 툴킷 서비스워커 — 기본 오프라인 캐시 + prices.json 네트워크 우선 (v4) */
+const CACHE = 'dorakku-d2r-v4';
 const ASSETS = [
   './',
   './index.html',
