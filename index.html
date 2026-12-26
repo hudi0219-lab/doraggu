@@ -6,8 +6,8 @@
 <title>도라꾸 디아2 툴킷</title>
 
 <!-- ===== SEO ===== -->
-<meta name="description" content="도라꾸 디아2 툴킷 — 디아2 레저렉션 레더 16기 · 3.4 패치 기준 패캐·패힛 프레임, 빌드, 룬워드 80종, 재료(흰템 스킬베이스·잼드 방지), 줍줍(매직·레어·가성비), 길찾기, 속박몹, 룬 시세, 인기 스킨 4종·명령줄 복사, 추천 유튜버 9채널을 한 화면에. 설치 없이 무료, 홈 화면·바탕화면 앱처럼 설치 가능.">
-<meta name="keywords" content="디아2, 디아블로2 레저렉션, 패캐, 패힛, 프레임 계산기, 룬워드, 잼드, 줍줍, 길찾기, 속박몹, 룬 시세, 스킨, 스킨 적용법, 유튜버, 악마술사, 도라꾸">
+<meta name="description" content="도라꾸 디아2 툴킷 — 디아2 레저렉션 레더 16기 · 3.4 패치 기준 패캐·패힛 프레임, 빌드, 룬워드 80종, 재료(흰템 스킬베이스·잼드 방지), 줍줍(매직·레어·가성비), 길찾기, 속박몹, 룬 시세, 인기 스킨 4종·명령줄 복사, 추천 유튜버 9채널, 용병(1·2·3·5막) 공속·패캐 프레임, 버릴까? 말까? 3초 판별기까지 한 화면에. 설치 없이 무료, 홈 화면·바탕화면 앱처럼 설치 가능.">
+<meta name="keywords" content="디아2, 디아블로2 레저렉션, 패캐, 패힛, 프레임 계산기, 룬워드, 잼드, 줍줍, 길찾기, 속박몹, 룬 시세, 스킨, 스킨 적용법, 유튜버, 용병 공속, 용병 프레임, 판별기, 악마술사, 도라꾸">
 <meta name="author" content="도라꾸">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#101114">
@@ -23,7 +23,7 @@
 <meta property="og:site_name" content="도라꾸 디아2 툴킷">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="도라꾸 디아2 툴킷 — 디아2 필수 정보 9탭 한 화면">
-<meta property="og:description" content="패캐·패힛 프레임, 빌드 16종, 룬워드 80종, 재료(흰템 스킬베이스), 줍줍, 길찾기, 속박몹, 룬 시세, 인기 스킨 4종·명령줄 인수 복사, 추천 유튜버 9채널까지. 무료 웹 툴킷, 바탕화면·홈 화면 앱 설치 가능.">
+<meta property="og:description" content="패캐·패힛 프레임, 빌드 16종, 룬워드 80종, 재료(흰템 스킬베이스), 줍줍, 길찾기, 속박몹, 룬 시세, 인기 스킨 4종·명령줄 인수 복사, 추천 유튜버 9채널, 용병 공속·패캐 프레임, 버릴까? 말까? 3초 판별기까지. 무료 웹 툴킷, 바탕화면·홈 화면 앱 설치 가능.">
 <meta property="og:url" content="https://hudi0219-lab.github.io/doraggu/">
 <meta property="og:image" content="https://hudi0219-lab.github.io/doraggu/icon-512.png">
 <meta property="og:image:width" content="512">
@@ -1129,13 +1129,65 @@
     text-align: center;
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ===== v5: 용병 공속·패캐 서브탭 ===== */
+  .subtabs { margin-bottom: 12px; }
+  .subtabs .chip { min-height: 44px; }
+  .merc-preset {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3px 10px;
+    align-items: baseline;
+    text-align: left;
+    background: var(--fill);
+    border: 0;
+    border-radius: 14px;
+    padding: 11px 13px;
+    margin-top: 8px;
+    font: inherit;
+    color: var(--text);
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .merc-preset:active { transform: scale(.985); }
+  .merc-preset.active { box-shadow: 0 0 0 2px var(--accent) inset; }
+  .merc-preset .mp-name { font-size: 13.5px; font-weight: 700; line-height: 1.4; }
+  .merc-preset .mp-total { font-size: 12px; font-weight: 800; color: var(--accent); text-align: right; white-space: nowrap; }
+  .merc-preset .mp-frame { font-size: 12.5px; color: var(--quiet); line-height: 1.45; }
+  .merc-preset .mp-frame strong { color: var(--text); font-size: 15px; font-weight: 800; }
+  .merc-preset .mp-next { font-size: 12px; color: var(--quiet); text-align: right; white-space: nowrap; line-height: 1.45; }
+  .merc-preset .mp-next strong { color: var(--text); }
+  .merc-note { font-size: 12.5px; color: var(--quiet); line-height: 1.55; margin: 10px 2px 0; }
+  .merc-src { font-size: 12px; color: var(--faint); line-height: 1.5; margin: 8px 2px 0; }
+
+  /* ===== v5: 버릴까? 말까? 3초 판별기 ===== */
+  .pk-group-label { font-size: 12px; color: var(--quiet); font-weight: 600; margin: 2px 2px 6px; }
+  .pk-list { display: grid; gap: 10px; margin-top: 10px; }
+  .pk-card { background: var(--fill); border-radius: 16px; padding: 14px 15px; }
+  .pk-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .pk-title { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
+  .pk-en { font-size: 11.5px; color: var(--quiet); font-weight: 500; margin-left: 4px; }
+  .pk-signal { font-size: 12.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; white-space: nowrap; flex: 0 0 auto; }
+  .pk-g { background: var(--ok-bg); color: var(--ok); }
+  .pk-y { background: var(--warn-bg); color: var(--warn); }
+  .pk-r { background: var(--bad-bg); color: var(--bad); }
+  .pk-row { font-size: 13px; line-height: 1.55; margin: 5px 0 0; }
+  .pk-row .pk-k { font-weight: 800; color: var(--text); }
+  .pk-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .pk-chip { font-size: 11.5px; font-weight: 700; background: var(--card); color: var(--quiet); padding: 3px 9px; border-radius: 999px; }
+  .pk-empty { font-size: 13px; color: var(--quiet); line-height: 1.6; margin: 12px 2px 0; }
+  .pk-fallback { background: var(--fill); border-radius: 14px; padding: 12px 14px; margin-top: 10px; font-size: 13px; line-height: 1.55; }
+  .pk-fallback strong { color: var(--text); }
+  .pk-fb-item { display: block; font-size: 12.5px; color: var(--quiet); padding: 3px 0; border-top: 1px dashed var(--fill); }
+  .pk-fb-item b { color: var(--text); font-weight: 700; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <h1>도라꾸 디아2 툴킷</h1>
-    <div class="ver">래더 16기 · 3.4 패치 기준</div>
+    <div class="ver">래더 16기 · 3.4 패치 · v5</div>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="도구 선택">
@@ -1152,6 +1204,8 @@
 
   <!-- TAB 1: BREAKPOINTS -->
   <section class="panel active" id="panel-bp">
+    <div class="chips wrap-chips subtabs" id="bp-subtabs" role="tablist" aria-label="프레임 계산 종류"></div>
+    <div id="bp-sub-char">
     <div class="card">
       <div class="card-title">
         <span>직업 선택</span>
@@ -1261,6 +1315,69 @@
       <p class="tip-line">정확한 프레임은 무기·기술·오라 레벨을 넣는 공속 계산기(트레디아 공속 계산기 등)에서 확인하세요.</p>
     </div>
 
+    </div><!-- /bp-sub-char -->
+
+  <div id="bp-sub-merc" style="display:none;">
+
+    <div class="card">
+      <div class="card-title">
+        <span>용병 선택</span>
+        <span class="sub">4막 용병은 없음 · 1·2·3·5막</span>
+      </div>
+      <div class="chips wrap-chips" id="merc-chips"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span id="merc-calc-title">2막 사막 용병 — Jab 찌르기</span>
+        <span class="sub" id="merc-calc-sub">1초 = 25프레임</span>
+      </div>
+
+      <div id="merc-weapon-wrap">
+        <div class="pk-group-label">무기 베이스 (WSM = 무기 공속 수치, 음수가 빠름)</div>
+        <div class="chips wrap-chips" id="merc-weapons" style="margin-bottom:12px;"></div>
+      </div>
+
+      <div id="merc-fanat-row" class="field-row">
+        <select class="input" id="merc-fanat" aria-label="광신 오라"></select>
+      </div>
+
+      <div class="field-row">
+        <div class="num-wrap">
+          <input type="number" inputmode="numeric" min="0" max="300" class="input" id="merc-ias" value="0" placeholder="0">
+          <span class="unit">%</span>
+        </div>
+      </div>
+      <div class="quick-btns" id="merc-quick"></div>
+
+      <div class="hero">
+        <div class="hero-main" id="merc-frame">13<span>프레임</span></div>
+        <div class="hero-right" id="merc-info">초당 <strong>1.92회</strong><br>다음 12f까지 <strong>+8%</strong></div>
+      </div>
+      <div class="bp-grid" id="merc-grid"></div>
+      <p class="tip-line" id="merc-tip"></p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>대표 세팅별 프레임 비교</span>
+        <span class="sub" id="merc-preset-sub">누르면 위 계산기에 적용</span>
+      </div>
+      <div id="merc-presets"></div>
+      <p class="merc-note" id="merc-preset-note"></p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>용병별 공속·패캐 한 줄 팁</span>
+        <span class="sub">무기·투구·갑옷</span>
+      </div>
+      <div id="merc-tips"></div>
+      <p class="merc-src">검증 출처: d2r.org Mercenary Breakpoints(패치 3.4 · build 3.4.95032 · 2026-12-27 확인), Warren1001 D2 IAS Calculator 애니메이션 데이터, Amazon Basin Barbarian(mercenary) 표, rpgstash Act 5 표. 수치는 무기 WSM·광신(스킬 공속)·장비 공속 합계로 계산식(EIAS = 120×IAS÷(120+IAS) + 스킬 공속 − WSM, 상한 75)에 넣어 산출했고, d2r.org 표를 WSM -20·-10·0·+10과 광신 Lv.12·15에서 대조해 일치를 확인했습니다. 실제 게임 내 체감은 다를 수 있습니다.</p>
+    </div>
+
+  </div>
+
   </section>
 
   <!-- TAB 2: BUILDS & SKILLS -->
@@ -1313,6 +1430,25 @@
 
   <!-- TAB 5: MUST-PICKUP MAGIC / RARE GUIDE -->
   <section class="panel" id="panel-pick">
+    <div class="card" id="picker-card">
+      <div class="card-title">
+        <span>버릴까? 말까? 3초 판별기</span>
+        <span class="sub">흰템·재료·고유 즉시 판정</span>
+      </div>
+      <div class="field-row" style="margin-bottom:10px;">
+        <input type="search" class="input" id="picker-search" placeholder="예: 에테 아콘 스태프 4솟 · 모너크 3솟 · 에테 자쓰 4솟 · 다뎀">
+      </div>
+
+      <div class="pk-group-label">조건 바꾸기 (검색어에 없어도 칩으로 바로)</div>
+      <div class="chips wrap-chips" id="picker-eth" style="margin-bottom:6px;"></div>
+      <div class="chips wrap-chips" id="picker-sup" style="margin-bottom:6px;"></div>
+      <div class="chips wrap-chips" id="picker-sock" style="margin-bottom:10px;"></div>
+
+      <div class="pk-group-label">인기 재료 빠른 선택</div>
+      <div class="chips wrap-chips" id="picker-quick" style="margin-bottom:4px;"></div>
+
+      <div id="picker-result"></div>
+    </div>
     <div class="pick-tip-box">
       <strong>초보 1줄 원칙</strong>: 매직 부츠·벨트·일반 투구는 거의 패스해도 OK! 대신 <strong>써클릿·장갑·반지·목걸이·직업 전용템(고서/방패/클러/뚜껑)·참·주얼</strong>은 상점 팔기 전 꼭 감정해 보세요.
     </div>
@@ -1622,7 +1758,8 @@
   <footer>
     수치는 디아2 레저렉션 3.4 패치(래더 16기) 기준이에요.<br>
     룬 시세는 prices.json 정기 갱신 · 정확한 실시간 시세는 플레이노트·트레더리에서 확인하세요.<br>
-    스킨·유튜버 정보는 2026-12-26 공식 원글·공개 채널 기준이에요.
+    스킨·유튜버 정보는 2026-12-26 공식 원글·공개 채널 기준이에요.<br>
+    용병 공속·패캐 프레임은 2026-12-27 d2r.org(패치 3.4)·Amazon Basin·Warren1001 데이터 대조값이에요.
   </footer>
 </div>
 
@@ -3986,6 +4123,1172 @@
       });
     });
   }
+
+  // ===== v5: 프레임 탭 — 용병 공속(IAS)·패캐(FCR) 프레임 =====
+  (function () {
+    function fanatSias(lv) {
+      if (!lv) return 0;
+      return 10 + Math.floor(30 * Math.floor(110 * lv / (lv + 6)) / 100);
+    }
+    function trun(x) { return x < 0 ? Math.ceil(x) : Math.floor(x); }
+    function mercEias(ias, sias, wsm) {
+      var ieias = ias > 0 ? Math.floor(120 * ias / (120 + ias)) : 0;
+      var e = ieias + (sias || 0) - (wsm || 0);
+      if (e < -85) e = -85;
+      if (e > 75) e = 75;
+      return e;
+    }
+    function mercFrames(def, ias, sias, wsm) {
+      var e = mercEias(ias, sias, wsm);
+      var speed = trun(def.anim * (100 + e) / 100);
+      return Math.ceil(def.fpd * 256 / speed) - def.offset;
+    }
+    function mercHitFrame(af, ias, sias, wsm) {
+      var e = mercEias(ias, sias, wsm);
+      var speed = trun(256 * (100 + e) / 100);
+      return Math.ceil(af * 256 / speed);
+    }
+    function mercBreakpoints(def, sias, wsm) {
+      var out = [], prev = null, i, f;
+      for (i = 0; i <= 300; i++) {
+        f = mercFrames(def, i, sias, wsm);
+        if (f !== prev) { out.push([i, f]); prev = f; }
+      }
+      return out;
+    }
+    function bpLookup(bp, ias) {
+      var idx = 0, i;
+      for (i = 0; i < bp.length; i++) { if (ias >= bp[i][0]) idx = i; }
+      return { idx: idx, cur: bp[idx], next: bp[idx + 1] || null };
+    }
+
+    // 광신 오라(원소술사·성기사 파티 오라 포함) 선택지 — SIAS는 위 공식으로 계산
+    var FANAT_CHOICES = [
+      { lv: 0, label: '광신 없음 (스킬 공속 0%)' },
+      { lv: 9, label: '야수 Lv.9 광신 (+29%)' },
+      { lv: 12, label: '신념 Lv.12 광신 (+31%)' },
+      { lv: 13, label: '신념 Lv.13 광신 (+32%)' },
+      { lv: 15, label: '신념 Lv.14~15 광신 (+33%)' }
+    ];
+    var FRENZY_CHOICES = [
+      { sias: 34, label: '광분 스택 Lv.10 (+34%)' },
+      { sias: 42, label: '광분 스택 Lv.20 (+42%)' }
+    ];
+
+    var MERC_DEFS = [
+      {
+        id: 'a1', chip: '1막 로그 (활)', name: '1막 로그 용병', skill: '일반 공격 · 활',
+        fpd: 15, offset: 1, af: [6], anim: 256, hasFanat: true, hasWeapon: true, defWsm: -10,
+        weapons: [
+          { wsm: -10, label: '블레이드·그레이트·매트리어컬 보우 (-10)' },
+          { wsm: 0, label: '다이아몬드·쉐도우·워드 보우 (0)' },
+          { wsm: 5, label: '스파이더 보우 (+5)' },
+          { wsm: 10, label: '크루세이더·하이드라·그랜드 매트론 (+10)' }
+        ],
+        quick: [0, 10, 20, 35, 45, 60, 86],
+        presets: [
+          { name: '통찰·조화·얼음 (무기 공속 0) + 인내(0)', ias: 0, f: 0 },
+          { name: '+ 안뚜(20)', ias: 20, f: 0 },
+          { name: '+ 안뚜 + 15공속 주얼 (35)', ias: 35, f: 0 },
+          { name: '+ 배신(45)', ias: 45, f: 0 },
+          { name: '신념(광신 Lv.15) + 인내(0)', ias: 0, f: 15 },
+          { name: '신념(광신 Lv.15) + 안뚜(20)', ias: 20, f: 15 },
+          { name: '신념(광신 Lv.12) + 배신(45)', ias: 45, f: 12 }
+        ],
+        note: '신념(Faith) 활은 자체 공속이 없고 12~15레벨 광신 오라가 붙어요. 통찰(Insight)은 공속이 아니라 패캐 +35%라 로그 사격 속도엔 도움이 안 되고, 얼음·조화도 무기 공속 0%예요. 로그는 활만 쓰며 쇠뇌(콜로서스 크로스보우 등)는 끼지 못해요. 인사이트·슬로우 미사일도 이 공격 속도를 따라요.',
+        tips: [
+          '무기 WSM: 블레이드·그레이트·매트리어컬(-10) > 다이아몬드·쉐도우·워드(0) > 크루세이더·하이드라·그랜드 매트론(+10).',
+          '광신 없이 최속(8프레임)은 WSM -10 기준 109% 공속 — 현실적으로는 신념의 광신(12~15렙, +31~33%)으로 채워요.',
+          '안뚜(20, 15공속 주얼 시 35) + 배신(45)이 국룰, 신념이면 배신·안뚜로도 충분.'
+        ]
+      },
+      {
+        id: 'a2', chip: '2막 사막 용병', name: '2막 사막 용병', skill: 'Jab 찌르기 (2연타)',
+        fpd: 14, offset: 0, af: [6, 10], anim: 256, hasFanat: true, hasWeapon: true, defWsm: -10,
+        altNormal: { fpd: 16, offset: 1, af: [11], anim: 256 },
+        weapons: [
+          { wsm: -20, label: '맨캐처 (-20 · 창)' },
+          { wsm: -10, label: '쓰레셔 · 자이언트 쓰레셔 (-10)' },
+          { wsm: 0, label: '그레이트 폴액스 · 스티지안 파이크 (0)' },
+          { wsm: 10, label: '크립틱 액스 · 콜로서스 불즈 (+10)' },
+          { wsm: 20, label: '워 파이크 (+20 · 창)' }
+        ],
+        quick: [0, 10, 20, 35, 45, 65, 80],
+        presets: [
+          { name: '치료(0) + 명굴(0)', ias: 0, f: 0 },
+          { name: '안뚜(20) + 인내(0)', ias: 20, f: 0 },
+          { name: '안뚜(15속 주얼 · 35) + 인내(0)', ias: 35, f: 0 },
+          { name: '안뚜(20) + 배신(45)', ias: 65, f: 0 },
+          { name: '안뚜(15속 주얼 · 35) + 배신(45)', ias: 80, f: 0 },
+          { name: '안뚜(15속 · 35) + 인내(0) + 신념(광신 Lv.15)', ias: 35, f: 15 },
+          { name: '무한·통찰(0) + 배신(45) + 신념(광신 Lv.15)', ias: 45, f: 15 }
+        ],
+        note: '무기 룬워드(무한·통찰·순종·긍지)는 자체 공속 0%라 공속은 투구(안뚜 20 / 15공속 주얼 35)와 갑옷(배신 45)에서 나와요. 치료·명굴·인내는 공속 0%. 신념·야수 용병의 광신 오라는 스킬 공속으로 더해져요. Jab은 14프레임 안에 2번 찌르며(6·10프레임 타격) 일반 공격은 16프레임 애니메이션이에요.',
+        tips: [
+          '무기 WSM: 맨캐처(-20) > 쓰레셔·자이언트 쓰레셔(-10) > 그레이트 폴액스(0) > 크립틱 액스·콜로서스 불즈(+10) > 워 파이크(+20).',
+          '안뚜 20(15공속 주얼 35) + 배신 45 = 80%가 가장 흔한 종결 세팅. 인내는 공속 0%지만 딜·방어용.',
+          '신념 용병이 있으면 광신 12~15렙(+31~33%)으로 필요 공속이 크게 줄어요(쓰레셔 80% → 44%로 8프레임).'
+        ]
+      },
+      {
+        id: 'a3', chip: '3막 철늑대', name: '3막 철늑대 용병', skill: '시전 (패캐 FCR 기준)',
+        fpd: 18, offset: 1, af: [7], anim: 256, hasFanat: false, hasWeapon: false, unit: 'FCR',
+        weapons: [],
+        quick: [0, 8, 15, 20, 26, 39, 58, 86, 105, 138],
+        presets: [
+          { name: '기본 (FCR 0%)', ias: 0 },
+          { name: '마수·트랑 장갑(20)', ias: 20 },
+          { name: '영혼 검(35) 또는 영혼 방패(35)', ias: 35 },
+          { name: '영혼 방패(35) + 구교복(30)', ias: 65 },
+          { name: '영혼(35) + 구교복(30) + 20패캐 뚝(20) + 마수(20)', ias: 105 },
+          { name: '영혼 검(35) + 영혼 방패(35) + 구교복(30) + 20패캐 뚝(20) + 마수(20)', ias: 140 }
+        ],
+        note: '3막 철늑대는 공속(IAS)이 아니라 패캐(FCR)가 핵심이에요! 영혼은 패캐 25~35% 변동이라 최대(35) 기준으로 계산했어요. 86%에서 11프레임, 138%에서 최대 10프레임(그 위로는 프레임이 줄지 않음).',
+        tips: [
+          '장비: 한손 검 + 방패, 투구, 갑옷. 패캐가 붙는 것은 영혼 검·방패(25~35%), 구교복(30%), 마수·트랑 장갑(20%), 20패캐 서클릿/유니크 뚝.',
+          '무기 공속(IAS)은 시전 속도에 영향이 없다고 알려져 있어요(맥스롤 기준 패캐·패힛만 반영).',
+          '참고: 35·65·105%는 캐릭터(원소술사 등) 패캐 구간이고, 3막 용병은 8/15/26/39/58/86/138%가 실제 구간이에요.'
+        ]
+      },
+      {
+        id: 'a5', chip: '5막 야만용사', name: '5막 야만용사 용병', skill: '공격·배쉬·스턴 (양손) / 광분 (쌍수)',
+        fpd: 16, offset: 1, af: [], anim: 256, hasFanat: true, hasWeapon: true, defWsm: -30, extraSias: FRENZY_CHOICES,
+        weapons: [
+          { wsm: -30, label: '페이즈 블레이드 ×2 (평균 -30)' },
+          { wsm: -15, label: '페이즈 블레이드 + 미시컬 소드 (평균 -15)' },
+          { wsm: 0, label: '미시컬·컨퀘스트 소드 ×2 (평균 0)' },
+          { wsm: 5, label: '콜로서스 블레이드 (양손 +5)' },
+          { wsm: 10, label: '콜로서스 소드 (양손 +10)' }
+        ],
+        quick: [0, 20, 35, 45, 55, 70, 80],
+        presets: [
+          { name: '슬픔(35) + 인내(0)', ias: 35, f: 0 },
+          { name: '슬픔(35) + 안뚜(20)', ias: 55, f: 0 },
+          { name: '슬픔(35) + 안뚜 + 15속 주얼(35)', ias: 70, f: 0 },
+          { name: '슬픔(35) + 배신(45)', ias: 80, f: 0 },
+          { name: '역병(20) + 배신(45)', ias: 65, f: 0 },
+          { name: '죽음(0 · 에테 콜블) + 배신(45)', ias: 45, f: 0 },
+          { name: '죽음의 숨결(60) + 인내(0) · 양손', ias: 60, f: 0 }
+        ],
+        note: '슬픔(고뇌)=30~40%(평균 35 기준) · 역병=20% · 서약=50% · 죽음의 숨결=60% · 죽음(데스)과 법률위반은 자체 공속 0%예요. 쌍수 프렌지 바바는 두 검 WSM 평균을 쓰고, 광분 스택의 공속 증가는 "스킬 공속"에서 광분 옵션으로 더해 보세요(프렌지 Lv.1 +7% ~ Lv.20 +42%).',
+        tips: [
+          '쌍수 프렌지 바바는 두 검 WSM 평균: 페이즈 블레이드(-30)가 최속, 콜로서스 블레이드(+5)·발로그 블레이드(0)는 양손 배쉬용.',
+          '페이즈 블레이드 12프레임(0%) → 9프레임(42%)이 양손 표 기준 최속 구간. 슬픔(30~40)+배신(45)이면 대개 최속.',
+          '5막 용병(프렌지)은 공개된 공속 표가 1·2막보다 적어요. 쌍수 광분 규칙(2.4 패치 듀얼 적용 여부)에는 해석 차이가 있으니 참고용으로만 보세요.'
+        ]
+      }
+    ];
+
+    function mercById(id) {
+      for (var i = 0; i < MERC_DEFS.length; i++) if (MERC_DEFS[i].id === id) return MERC_DEFS[i];
+      return MERC_DEFS[1];
+    }
+
+    var mercState = { id: 'a2', wsm: -10, ias: 0, f: 0 };
+    var mercDef = function () { return mercById(mercState.id); };
+
+    var bpCharWrap = document.getElementById('bp-sub-char');
+    var bpMercWrap = document.getElementById('bp-sub-merc');
+    var bpSubtabs = document.getElementById('bp-subtabs');
+
+    function setBpSub(which) {
+      if (!bpSubtabs) return;
+      Array.prototype.forEach.call(bpSubtabs.children, function (b) {
+        var on = b.getAttribute('data-bpsub') === which;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      if (bpCharWrap) bpCharWrap.style.display = which === 'char' ? '' : 'none';
+      if (bpMercWrap) bpMercWrap.style.display = which === 'merc' ? '' : 'none';
+    }
+    if (bpSubtabs) {
+      [['char', '캐릭터 프레임 (패캐·패힛)'], ['merc', '용병 공속·패캐 (1·2·3·5막)']].forEach(function (pair) {
+        var b = document.createElement('button');
+        b.className = 'chip' + (pair[0] === 'char' ? ' active' : '');
+        b.type = 'button';
+        b.setAttribute('data-bpsub', pair[0]);
+        b.setAttribute('role', 'tab');
+        b.setAttribute('aria-selected', pair[0] === 'char' ? 'true' : 'false');
+        b.textContent = pair[1];
+        b.addEventListener('click', function () { setBpSub(pair[0]); });
+        bpSubtabs.appendChild(b);
+      });
+    }
+
+    var mChips = document.getElementById('merc-chips');
+    var mWeapons = document.getElementById('merc-weapons');
+    var mWeaponWrap = document.getElementById('merc-weapon-wrap');
+    var mFanatRow = document.getElementById('merc-fanat-row');
+    var mFanat = document.getElementById('merc-fanat');
+    var mIas = document.getElementById('merc-ias');
+    var mQuick = document.getElementById('merc-quick');
+    var mFrame = document.getElementById('merc-frame');
+    var mInfo = document.getElementById('merc-info');
+    var mGrid = document.getElementById('merc-grid');
+    var mTip = document.getElementById('merc-tip');
+    var mTitle = document.getElementById('merc-calc-title');
+    var mSub = document.getElementById('merc-calc-sub');
+    var mPresets = document.getElementById('merc-presets');
+    var mPresetSub = document.getElementById('merc-preset-sub');
+    var mPresetNote = document.getElementById('merc-preset-note');
+    var mTips = document.getElementById('merc-tips');
+
+    function siasChoices(def) {
+      var list = [];
+      if (def.hasFanat) list = list.concat(FANAT_CHOICES);
+      if (def.extraSias) list = list.concat(def.extraSias);
+      return list;
+    }
+    function siasOfDef(def, fval) {
+      var choices = siasChoices(def);
+      for (var i = 0; i < choices.length; i++) {
+        var key = choices[i].lv ? choices[i].lv : ('s' + choices[i].sias);
+        var val = fval || 0;
+        // fval 저장 형식: 광신은 레벨(9/12/13/14), 광분은 음수(-34/-42 인코딩: -(sias))
+        var curKey = val < 0 ? ('s' + (-val)) : val;
+        if (String(key) === String(curKey)) return choices[i].sias ? choices[i].sias : fanatSias(choices[i].lv);
+      }
+      return 0;
+    }
+
+    function nextHtml(lk, curIas, unit) {
+      if (!lk.next) return '<span class="badge ok">최고 구간</span>';
+      return '다음 ' + lk.next[1] + 'f까지 <strong>+' + (lk.next[0] - curIas) + '%</strong>';
+    }
+
+    function renderMerc(syncInput) {
+      var def = mercDef();
+      var sias = siasOfDef(def, mercState.f);
+      var wsm = def.hasWeapon ? mercState.wsm : 0;
+      var ias = Math.max(0, Math.floor(mercState.ias || 0));
+
+      mTitle.textContent = def.name + ' — ' + def.skill;
+      mSub.textContent = def.unit === 'FCR' ? '패캐(FCR) · 1초 = 25프레임' : '공속(IAS) · 1초 = 25프레임';
+
+      // 용병 선택 칩
+      mChips.innerHTML = '';
+      MERC_DEFS.forEach(function (d) {
+        var b = document.createElement('button');
+        b.className = 'chip' + (d.id === def.id ? ' active' : '');
+        b.type = 'button';
+        b.textContent = d.chip;
+        b.addEventListener('click', function () {
+          mercState.id = d.id;
+          mercState.f = 0;
+          mercState.ias = 0;
+          mercState.wsm = d.weapons.length ? (d.defWsm !== undefined ? d.defWsm : d.weapons[0].wsm) : 0;
+          mIas.value = 0;
+          renderMerc(true);
+        });
+        mChips.appendChild(b);
+      });
+
+      // 무기 칩
+      if (def.hasWeapon) {
+        mWeaponWrap.style.display = '';
+        mWeapons.innerHTML = '';
+        def.weapons.forEach(function (w) {
+          var b = document.createElement('button');
+          b.className = 'chip' + (w.wsm === mercState.wsm ? ' active' : '');
+          b.type = 'button';
+          b.textContent = w.label;
+          b.addEventListener('click', function () {
+            mercState.wsm = w.wsm;
+            renderMerc(true);
+          });
+          mWeapons.appendChild(b);
+        });
+      } else {
+        mWeaponWrap.style.display = 'none';
+      }
+
+      // 스킬 공속(광신·광분) 선택
+      var choices = siasChoices(def);
+      if (choices.length) {
+        mFanatRow.style.display = '';
+        var html = '';
+        choices.forEach(function (c) {
+          var val = c.lv ? c.lv : (-c.sias);
+          html += '<option value="' + val + '">' + c.label + '</option>';
+        });
+        mFanat.innerHTML = html;
+        mFanat.value = String(mercState.f || 0);
+      } else {
+        mFanatRow.style.display = 'none';
+      }
+
+      if (syncInput) mIas.value = ias;
+
+      // 빠른 버튼
+      mQuick.innerHTML = '';
+      (def.quick || []).forEach(function (q) {
+        var b = document.createElement('button');
+        b.className = 'qbtn';
+        b.type = 'button';
+        b.textContent = q === 0 ? '초기화' : ('+' + q);
+        b.addEventListener('click', function () {
+          mercState.ias = q === 0 ? 0 : q;
+          mIas.value = mercState.ias;
+          renderMerc(false);
+        });
+        mQuick.appendChild(b);
+      });
+
+      // 계산
+      var bp = mercBreakpoints(def, sias, wsm);
+      var lk = bpLookup(bp, ias);
+      var frames = mercFrames(def, ias, sias, wsm);
+      mFrame.innerHTML = frames + '<span>프레임</span>';
+
+      var perSec = (25 / frames).toFixed(2);
+      var info = '';
+      if (def.id === 'a2') {
+        var hits = [mercHitFrame(6, ias, sias, wsm), mercHitFrame(10, ias, sias, wsm)];
+        var nf = mercFrames(def.altNormal, ias, sias, wsm);
+        info = '찌르기 <strong>' + perSec + '회/초</strong> · 타격 <strong>' + (25 / frames * 2).toFixed(2) + '회/초</strong><br>' +
+          '첫 타 <strong>' + hits[0] + 'f</strong> · 둘째 타 <strong>' + hits[1] + 'f</strong> · 기본 공격 <strong>' + nf + 'f</strong><br>' +
+          nextHtml(lk, ias);
+      } else if (def.id === 'a3') {
+        var castAt = mercHitFrame(7, ias, sias, wsm);
+        info = '시전 <strong>' + perSec + '회/초</strong><br>시전 발동 <strong>' + castAt + 'f</strong><br>' + nextHtml(lk, ias);
+      } else if (def.id === 'a1') {
+        var hit = def.af && def.af.length ? mercHitFrame(def.af[0], ias, sias, wsm) : null;
+        info = '<strong>' + perSec + '회/초</strong>' + (hit ? ' · 타격 <strong>' + hit + 'f</strong>' : '') + '<br>' + nextHtml(lk, ias);
+      } else {
+        info = '<strong>' + perSec + '회/초</strong><br>' + nextHtml(lk, ias);
+      }
+      mInfo.innerHTML = info;
+
+      // 프레임 구간 칸
+      mGrid.innerHTML = '';
+      bp.forEach(function (row, i) {
+        var b = document.createElement('button');
+        b.className = 'bp-cell' + (i === lk.idx ? ' hit' : (i === lk.idx + 1 ? ' next' : ''));
+        b.type = 'button';
+        b.innerHTML = '<span class="pct">' + row[0] + '%</span><span class="frm">' + row[1] + 'f</span>';
+        b.addEventListener('click', function () {
+          mercState.ias = row[0];
+          mIas.value = row[0];
+          renderMerc(false);
+        });
+        mGrid.appendChild(b);
+      });
+
+      mTip.textContent = (def.unit === 'FCR' ? '패캐 칸을 누르면 그 수치로 바로 채워져요.' : '공속 칸을 누르면 그 수치로 바로 채워져요.') +
+        (sias ? ' 지금 스킬 공속(광신·광분) +' + sias + '%가 적용돼 있어요.' : '');
+
+      // 대표 세팅 비교
+      var unitTxt = def.unit === 'FCR' ? '패캐' : '공속';
+      mPresetSub.textContent = (def.hasWeapon ? (def.weapons.length ? '선택한 무기(' + wsmTxt(wsm) + ') 기준 · ' : '') : '') + '누르면 위 계산기에 적용';
+      mPresets.innerHTML = '';
+      def.presets.forEach(function (p, idx) {
+        var pSias = def.hasFanat ? (p.f ? fanatSias(p.f) : 0) : 0;
+        var pBp = mercBreakpoints(def, pSias, wsm);
+        var pLk = bpLookup(pBp, p.ias);
+        var pFrames = mercFrames(def, p.ias, pSias, wsm);
+        var isActive = (p.ias === mercState.ias) && ((p.f || 0) === (mercState.f || 0));
+        var b = document.createElement('button');
+        b.className = 'merc-preset' + (isActive ? ' active' : '');
+        b.type = 'button';
+        var total = unitTxt + ' ' + p.ias + '%' + (p.f ? ' + 광신 ' + p.f + '렙(+' + pSias + '%)' : '');
+        b.innerHTML = '<span class="mp-name">' + p.name + '</span>' +
+          '<span class="mp-total">' + total + '</span>' +
+          '<span class="mp-frame"><strong>' + pFrames + 'f</strong> · ' + (25 / pFrames).toFixed(2) + '회/초</span>' +
+          '<span class="mp-next">' + (pLk.next ? '다음 ' + pLk.next[1] + 'f까지 <strong>+' + (pLk.next[0] - p.ias) + '%</strong>' : '<span class="badge ok">최고 구간</span>') + '</span>';
+        b.addEventListener('click', function () {
+          mercState.ias = p.ias;
+          mercState.f = p.f || 0;
+          mIas.value = p.ias;
+          renderMerc(false);
+        });
+        mPresets.appendChild(b);
+      });
+      mPresetNote.textContent = def.note || '';
+
+      // 팁
+      mTips.innerHTML = '';
+      (def.tips || []).forEach(function (t) {
+        var p = document.createElement('p');
+        p.className = 'tip-line';
+        p.style.margin = '8px 2px 0';
+        p.textContent = t;
+        mTips.appendChild(p);
+      });
+    }
+
+    function wsmTxt(w) { return w > 0 ? '+' + w : String(w); }
+
+    mIas.addEventListener('input', function () {
+      var v = parseInt(mIas.value || '0', 10);
+      if (isNaN(v) || v < 0) v = 0;
+      if (v > 300) v = 300;
+      mercState.ias = v;
+      renderMerc(false);
+    });
+    mFanat.addEventListener('change', function () {
+      mercState.f = parseInt(mFanat.value || '0', 10) || 0;
+      renderMerc(false);
+    });
+
+    renderMerc(true);
+  })();
+
+  // ===== v5: 줍줍 탭 — 버릴까? 말까? 3초 판별기 (오프라인 룰 기반) =====
+  (function () {
+    // r 키: e=에테, n=노에테 + 소켓수(0=노솟). 값: [등급(G/Y/R), 용도, 이유, 시세 티어]
+    var PICKER_ITEMS = [
+      // ---------- 스태프 ----------
+      { k: ['아콘스태프', '아콘 스태프', 'archonstaff', '아콘'], n: '아콘 스태프', en: 'Archon Staff', cat: '스태프', max: 6,
+        sg: '에테 6솟=집착(최상급) · 에테 4솟=통찰(자가용/소액) · 노에테 6솟=집착 · 0솟=라주크 6솟(집착)·큐빙 4솟 도전',
+        lz: '아이템 레벨 41+ 라주크 = 6솟 고정. 4솟을 원하면 큐빙(탈+앰+최상급 루비, 4솟 확률 1/6).',
+        r: {
+          e6: ['G', '집착 (조드+이스트+렘+룸+이오+네프)', '집착은 파괴 불가라 에테가 최고예요. 에테 6솟 아콘 스태프 = 집착 종결 베이스.', '고급'],
+          e4: ['Y', '통찰 (물리 메아리·소서)', '물리 메아리용 에테 통찰 재료로 수요 있음! 6솟(집착)보단 싸지만 버릴 건 아니고 자가용/소액 판매 추천.', '소액'],
+          e5: ['Y', '소집 (스왑)', '5솟 소집(앰+랄+말+이스트+오움) 스왑 베이스로 자가용 가능.', '소액'],
+          e2: ['Y', '잎새 (초반 육성)', '2솟 잎새(불 소서 육성) 용도 — 소액.', '소액'],
+          e0: ['Y', '라주크 6솟 (집착 재료)', '라주크 시 확정 6솟(집착 재료), 큐빙 4솟 도전도 가능.', '중급'],
+          n6: ['G', '집착 (조드+이스트+렘+룸+이오+네프)', '노에테 6솟도 집착 베이스로 거래돼요(에테보다 시세는 낮음).', '고급'],
+          n5: ['Y', '소집 (스왑)', '5솟 소집 스왑 베이스 — 노에테라 소집 쓰기 OK.', '소액'],
+          n4: ['R', '버리거나 상점행', '노에테 일반 아콘 스태프 4솟 — 기억 자가용 정도, 거래 가치는 낮아요.', ''],
+          n2: ['Y', '잎새 (초반 육성)', '2솟 잎새용 — 거래 가치는 거의 없어요.', '소액'],
+          n0: ['Y', '라주크 6솟 (집착)', '라주크로 6솟을 뚫으면 노에테 집착 베이스가 돼요.', '중급']
+        },
+        junk: ['R', '버림', '3솟·1솟은 쓸 룬워드가 없어요 — 자리만 차지하니 버리거나 상점행 OK.'] },
+      { k: ['엘더스태프', '엘더 스태프', '엘더', 'elderstaff'], n: '엘더 스태프', en: 'Elder Staff', cat: '스태프', max: 4,
+        sg: '에테/노에테 4솟=기억·통찰 · 0솟=라주크 4솟. 그 외 소켓은 버림',
+        lz: '라주크 = 4솟 고정(최대 4솟). 스태프에 붙은 +스킬(파이어볼 등)은 룬워드로 만들어도 그대로 남아요.',
+        r: {
+          e4: ['Y', '기억(룸+이오+솔+에드)·통찰', '에테 4솟 엘더 스태프 — 기억(스왑)·통찰(소서) 자가용/소액. 스태프에 +스킬이 붙으면 값이 올라요.', '소액'],
+          n4: ['Y', '기억·통찰 (육성)', '4솟 기억·통찰 베이스. +3 소서 스킬(에쉴·냉기 갑옷 등)이 붙으면 더 좋아요.', '소액'],
+          e0: ['Y', '라주크 4솟', '라주크 시 4솟 — 기억·통찰 재료.', '소액'],
+          n0: ['Y', '라주크 4솟', '라주크 시 4솟 — 기억·통찰 재료.', '소액']
+        },
+        junk: ['R', '버림', '4솟 외에는 쓸 룬워드가 없어요 — 버리거나 상점행 OK.'] },
+      { k: ['쉴레일리', 'shillelagh'], n: '쉴레일리', en: 'Shillelagh', cat: '스태프', max: 4,
+        sg: '에테/노에테 4솟=기억·통찰 · 0솟=라주크 4솟',
+        lz: '라주크 = 4솟 고정.',
+        r: {
+          e4: ['Y', '기억·통찰', '에테 4솟 쉴레일리 — 기억·통찰 자가용/소액.', '소액'],
+          n4: ['Y', '기억·통찰 (육성)', '4솟 기억·통찰 베이스.', '소액'],
+          e0: ['Y', '라주크 4솟', '라주크 시 4솟 — 기억·통찰.', '소액'],
+          n0: ['Y', '라주크 4솟', '라주크 시 4솟 — 기억·통찰.', '소액']
+        },
+        junk: ['R', '버림', '4솟 외에는 쓸 룬워드가 없어요 — 버리거나 상점행 OK.'] },
+      { k: ['워스태프', '워 스태프', 'warstaff'], n: '워 스태프', en: 'War Staff', cat: '스태프', max: 6,
+        sg: '에테/노에테 6솟=집착(느린 베이스) · 4솟=기억·통찰 · 0솟=라주크 6솟',
+        lz: '라주크 = 6솟 고정(아이템 레벨 41+). 4솟은 큐빙 도전.',
+        r: {
+          e6: ['Y', '집착', '에테 6솟 워 스태프 — 집착 베이스지만 WSM +20으로 인기 낮은 편.', '소액'],
+          n6: ['Y', '집착', '6솟 워 스태프 — 집착 베이스(노에테).', '소액'],
+          e4: ['Y', '기억·통찰', '4솟 기억·통찰 자가용.', '소액'],
+          n4: ['Y', '기억·통찰', '4솟 기억·통찰 자가용.', '소액'],
+          e0: ['Y', '라주크 6솟', '라주크 6솟 = 집착 베이스.', '소액'],
+          n0: ['Y', '라주크 6솟', '라주크 6솟 = 집착 베이스.', '소액']
+        },
+        junk: ['R', '버림', '이 소켓 수에는 수요가 없어요 — 버리거나 상점행 OK.'] },
+
+      // ---------- 미늘창·창 (2막 용병 무기) ----------
+      { k: ['쓰레셔', 'thresher'], n: '쓰레셔', en: 'Thresher', cat: '미늘창', max: 5, wsm: -10,
+        sg: '에테 4솟=통찰·무한(최인기) · 에테 5솟=순종 · 0솟=라주크 5솟',
+        lz: '라주크 = 5솟 고정(최대 5솟). 4솟을 원하면 큐빙(탈+앰+최상급 루비 — 1~5솟 중 4솟 확률 1/6).',
+        r: {
+          e4: ['G', '통찰(랄+티르+탈+솔) · 무한(베르+말+베르+이스트)', '에테 4솟 쓰레셔 = 2막 용병 통찰·무한 국룰 베이스(WSM -10).', '고급'],
+          e5: ['G', '순종(헬+코+주울+에드+팔)', '에테 5솟 순종 베이스 — 용병 가성비 종결.', '고급'],
+          e0: ['Y', '라주크 5솟', '라주크 시 5솟 고정 — 순종/5솟 룬워드용. 4솟(통찰·무한)은 큐빙 도박.', '중급'],
+          n4: ['Y', '통찰 (노에테)', '노에테 4솟은 값이 낮지만 자가용 통찰로는 OK.', '소액'],
+          n5: ['Y', '순종 (노에테)', '노에테 5솟 순종 베이스 — 자가용/소액.', '소액']
+        },
+        junk: ['R', '버림', '1~3솟은 4·5솟 룬워드에 못 써요 — 버리거나 상점행 OK.'] },
+      { k: ['자이언트쓰레셔', '자이언트 쓰레셔', '자쓰', 'giantthresher'], n: '자이언트 쓰레셔', en: 'Giant Thresher', cat: '미늘창', max: 6, wsm: -10,
+        sg: '에테 4솟=통찰·무한 · 에테 5솟=순종 · 에테 6솟=죽음의 숨결 · 0솟=라주크 6솟',
+        lz: '라주크 = 6솟 고정(최대 6솟) — 4·5솟을 원하면 큐빙 도박(1/6씩).',
+        r: {
+          e4: ['G', '통찰 · 무한', '에테 4솟 자쓰 = 2막 용병 통찰·무한 최상급 베이스(WSM -10).', '고급'],
+          e5: ['G', '순종', '에테 5솟 순종 베이스.', '고급'],
+          e6: ['Y', '죽음의 숨결 (캐릭터용)', '에테 6솟은 캐릭터 죽음의 숨결 용도 — 수요는 적지만 거래 가능.', '중급'],
+          e0: ['Y', '라주크 6솟', '라주크는 6솟을 뚫어요 — 4·5솟을 원하면 큐빙 도박.', '중급'],
+          n4: ['Y', '통찰 (노에테)', '노에테 4솟 통찰 베이스 — 자가용/소액.', '소액'],
+          n5: ['Y', '순종 (노에테)', '노에테 5솟 순종 베이스 — 자가용/소액.', '소액']
+        },
+        junk: ['R', '버림', '1~3솟은 용병 룬워드(4·5솟)에 못 써요 — 버리거나 상점행 OK.'] },
+      { k: ['그레이트폴액스', '그레이트 폴액스', '그폴', 'greatpoleaxe'], n: '그레이트 폴액스', en: 'Great Poleaxe', cat: '미늘창', max: 6, wsm: 0,
+        sg: '에테 4솟=통찰·무한 · 에테 5솟=순종 · 0솟=라주크 6솟(4·5솟은 큐빙)',
+        lz: '라주크 = 6솟 고정. 4·5솟은 큐빙(1/6씩)으로 도전.',
+        r: {
+          e4: ['G', '통찰 · 무한', '에테 4솟 그폴 = 2막 용병 통찰·무한 베이스(WSM 0).', '고급'],
+          e5: ['G', '순종', '에테 5솟 그폴 = 순종 베이스.', '고급'],
+          e6: ['Y', '죽음의 숨결', '에테 6솟 — 캐릭터 죽음의 숨결 용도.', '중급'],
+          e0: ['Y', '라주크 6솟', '라주크 6솟 고정 — 4·5솟은 큐빙 도박.', '중급'],
+          n4: ['Y', '통찰 (노에테)', '노에테 4솟 통찰 베이스.', '소액'],
+          n5: ['Y', '순종 (노에테)', '노에테 5솟 순종 베이스.', '소액']
+        },
+        junk: ['R', '버림', '1~3솟은 용병 룬워드(4·5솟)에 못 써요 — 버리거나 상점행 OK.'] },
+      { k: ['크립틱액스', '크립틱 액스', '크립틱', 'crypticaxe'], n: '크립틱 액스', en: 'Cryptic Axe', cat: '미늘창', max: 5, wsm: 10,
+        sg: '에테 4솟=통찰·무한 · 에테 5솟=순종 · 0솟=라주크 5솟',
+        lz: '라주크 = 5솟 고정. 4솟은 큐빙(1/6).',
+        r: {
+          e4: ['G', '통찰 · 무한', '에테 4솟 크립틱 액스 = 2막 용병 통찰·무한 베이스(WSM +10, 피해 높음).', '고급'],
+          e5: ['G', '순종', '에테 5솟 크립틱 액스 = 순종 베이스.', '고급'],
+          e0: ['Y', '라주크 5솟', '라주크 5솟 고정 — 순종용. 4솟은 큐빙 도박.', '중급'],
+          n4: ['Y', '통찰 (노에테)', '노에테 4솟 통찰 베이스 — 소액.', '소액'],
+          n5: ['Y', '순종 (노에테)', '노에테 5솟 순종 베이스 — 소액.', '소액']
+        },
+        junk: ['R', '버림', '1~3솟은 4·5솟 룬워드에 못 써요 — 버리거나 상점행 OK.'] },
+      { k: ['콜로서스불즈', '콜로서스 불즈', '콜불', 'colossusvoulge'], n: '콜로서스 불즈', en: 'Colossus Voulge', cat: '미늘창', max: 4, wsm: 10,
+        sg: '에테 4솟=통찰·무한 · 0솟=라주크 4솟. 최대 4솟!',
+        lz: '라주크 = 4솟 고정(최대 4솟). 큐빙은 1~4솟.',
+        r: {
+          e4: ['G', '통찰 · 무한', '에테 4솟 콜불 = 2막 용병 통찰·무한 베이스(WSM +10).', '고급'],
+          e0: ['Y', '라주크 4솟', '라주크 4솟 고정 — 통찰·무한 재료.', '중급'],
+          n4: ['Y', '통찰 (노에테)', '노에테 4솟 통찰 베이스 — 소액.', '소액']
+        },
+        junk: ['R', '버림', '1~3솟은 통찰·무한(4솟)에 못 써요 — 버리거나 상점행 OK.'] },
+      { k: ['맨캐처', 'mancatcher'], n: '맨캐처', en: 'Mancatcher', cat: '창', max: 5, wsm: -20,
+        sg: '에테 4솟=무한·통찰(최속 WSM -20) · 에테 5솟=순종 · 0솟=라주크 5솟',
+        lz: '라주크 = 5솟 고정. 4솟은 큐빙(1/6).',
+        r: {
+          e4: ['G', '무한 · 통찰', '에테 4솟 맨캐처 — WSM -20 최속 창 베이스. 공속·강타 세팅에 인기.', '고급'],
+          e5: ['G', '순종', '에테 5솟 맨캐처 = 순종 베이스(최속).', '고급'],
+          e0: ['Y', '라주크 5솟', '라주크 5솟 고정 — 4솟은 큐빙 도박.', '중급'],
+          n4: ['Y', '통찰 (노에테)', '노에테 4솟 통찰 베이스 — 소액.', '소액'],
+          n5: ['Y', '순종 (노에테)', '노에테 5솟 순종 베이스 — 소액.', '소액']
+        },
+        junk: ['R', '버림', '1~3솟은 4·5솟 룬워드에 못 써요 — 버리거나 상점행 OK.'] },
+      { k: ['워파이크', '워 파이크', 'warpike'], n: '워 파이크', en: 'War Pike', cat: '창', max: 6, wsm: 20,
+        sg: '에테 4솟=통찰·무한(느린 베이스) · 에테 5솟=순종 · 0솟=라주크 6솟',
+        lz: '라주크 = 6솟 고정. 4·5솟은 큐빙 도박.',
+        r: {
+          e4: ['Y', '통찰 · 무한 (느린 베이스)', '에테 4솟 워 파이크 — WSM +20이라 인기 낮지만 4솟 무한·통찰 재료로 수요 있음.', '중급'],
+          e5: ['Y', '순종', '에테 5솟 워 파이크 — 순종 베이스(느림).', '소액'],
+          e6: ['Y', '죽음의 숨결', '에테 6솟 — 캐릭터 죽음의 숨결 용도.', '소액'],
+          e0: ['Y', '라주크 6솟', '라주크 6솟 고정 — 4·5솟은 큐빙 도박.', '소액'],
+          n4: ['R', '버리거나 상점행', '노에테 + 느린 워 파이크는 수요가 거의 없어요.', ''],
+          n5: ['R', '버리거나 상점행', '노에테 + 느린 워 파이크는 수요가 거의 없어요.', '']
+        },
+        junk: ['R', '버림', '1~3솟은 용병 룬워드에 못 써요 — 버리거나 상점행 OK.'] },
+      { k: ['스티지안파이크', '스티지안 파이크', '스티지안', 'stygianpike'], n: '스티지안 파이크', en: 'Stygian Pike', cat: '창', max: 4, wsm: 0,
+        sg: '에테 4솟=통찰·무한(수요 적음) · 0솟=라주크 4솟',
+        lz: '라주크 = 4솟 고정.',
+        r: {
+          e4: ['Y', '통찰·무한', '에테 4솟 스티지안 파이크 — 4솟 무한·통찰 재료(WSM 0). 수요는 보통.', '소액'],
+          e0: ['Y', '라주크 4솟', '라주크 4솟 — 통찰·무한 재료.', '소액'],
+          n4: ['R', '버리거나 상점행', '노에테 4솟은 통찰 자가용 외 수요 낮음.', '']
+        },
+        junk: ['R', '버림', '1~3솟은 쓸 룬워드가 없어요 — 버리거나 상점행 OK.'] },
+      { k: ['오우거액스', '오우거 액스', 'ogreaxe'], n: '오우거 액스', en: 'Ogre Axe', cat: '미늘창', max: 3, wsm: 0,
+        sg: '최대 3솟 — 4솟 룬워드(통찰·무한) 불가',
+        lz: '최대 3솟이라 라주크를 써도 4솟이 안 됩니다.',
+        junk: ['R', '버림', '최대 3솟이라 4솟 용병 룬워드(통찰·무한)를 못 만들어요 — 버리거나 상점행 OK.'] },
+
+      // ---------- 검 ----------
+      { k: ['페이즈블레이드', '페이즈 블레이드', '페블', 'phaseblade'], n: '페이즈 블레이드', en: 'Phase Blade', cat: '검', max: 6, wsm: -30,
+        sg: '노에테 5솟=슬픔(최고) · 3솟=역병·초승달 · 4솟=영혼 · 6솟=마지막 소원·불굴의 의지 · 0솟=라주크 6솟',
+        lz: '아이템 레벨 41+ 라주크 = 6솟 고정. 5솟(슬픔)은 큐빙(1/6)으로만! 페이즈 블레이드는 내구도가 없어 에테가 나오지 않아요.',
+        r: {
+          n5: ['G', '슬픔 (에드+티르+로+말+랄)', '5솟 페이즈 블레이드 = 슬픔(고뇌) 최고 인기 베이스. WSM -30이라 공속도 최상.', '고급'],
+          n3: ['Y', '역병(참+샤엘+우움) · 초승달(샤엘+우움+티르)', '3솟: 역병·초승달 베이스 — 수요 있음.', '중급'],
+          n4: ['Y', '영혼 (탈+주울+오르트+앰)', '4솟: 영혼 칼(초반·스왑용) — 거래 가치는 낮아요.', '소액'],
+          n6: ['Y', '마지막 소원 · 불굴의 의지', '6솟: 마지막 소원(자+말+자+수르+자+베르)·불굴의 의지 베이스.', '중급'],
+          n0: ['Y', '라주크 6솟 / 큐빙 5솟', '라주크는 6솟 고정 — 슬픔(5솟)을 원하면 큐빙(1~4솟)으로는 안 되니 5솟 드랍을 노리세요.', '중급']
+        },
+        junk: ['R', '버림', '1·2솟은 쓸 룬워드가 없어요 — 버리거나 상점행 OK.'] },
+      { k: ['크리스탈소드', '크리스탈 소드', 'crystalsword'], n: '크리스탈 소드', en: 'Crystal Sword', cat: '검', max: 6, wsm: 0,
+        sg: '노에테 4솟=영혼(육성) · 5솟=슬픔 · 3솟=초승달·역병 · 0솟=라주크 6솟 / 큐빙 4솟',
+        lz: '라주크 = 6솟 고정. 4솟(영혼)을 원하면 큐빙(1/6).',
+        r: {
+          n4: ['Y', '영혼 (스피릿)', '4솟 영혼 칼 — 초반 육성·스왑용으로 수요 있음.', '소액'],
+          n5: ['Y', '슬픔', '5솟 슬픔 베이스 — 내구도가 낮아 인기 낮지만 거래 가능.', '소액'],
+          n3: ['Y', '초승달 · 역병', '3솟 초승달·역병 베이스.', '소액'],
+          n6: ['Y', '마지막 소원 · 불굴의 의지', '6솟 베이스.', '소액'],
+          n0: ['Y', '라주크 6솟 / 큐빙 4솟', '라주크 6솟 고정 — 4솟 영혼을 원하면 큐빙 도박.', '소액']
+        },
+        junk: ['R', '버림', '에테나 1·2솟은 수요가 없어요 — 버리거나 상점행 OK.'] },
+      { k: ['콜로서스블레이드', '콜로서스 블레이드', '콜블', 'colossusblade'], n: '콜로서스 블레이드', en: 'Colossus Blade', cat: '양손 검', max: 6, wsm: 5,
+        sg: '에테 5솟=죽음(데스) · 에테 4솟=서약 · 에테 6솟=죽음의 숨결 · 0솟=라주크 6솟',
+        lz: '라주크 = 6솟 고정. 4·5솟은 큐빙 도박.',
+        r: {
+          e5: ['Y', '죽음 (헬+엘+벡스+오르트+굴)', '에테 5솟 콜블 = 죽음(데스) 베이스 — 5막 양손 용병·바바용.', '중급'],
+          e4: ['Y', '서약 (풀+말+샤엘+룸)', '에테 4솟 콜블 = 서약 베이스.', '중급'],
+          e6: ['Y', '죽음의 숨결 (6솟)', '에테 6솟 = 죽음의 숨결 베이스.', '중급'],
+          e0: ['Y', '라주크 6솟', '라주크 6솟 고정 — 4·5솟은 큐빙 도박.', '소액'],
+          n5: ['Y', '슬픔 (2H 검)', '노에테 5솟 — 슬픔을 양손 검에 만들 수 있지만 인기 낮음.', '소액'],
+          n0: ['Y', '라주크 6솟', '라주크 6솟 고정 — 자가용 재료.', '소액']
+        },
+        junk: ['R', '버림', '쓸 룬워드가 없는 소켓 수예요 — 버리거나 상점행 OK.'] },
+      { k: ['버서커액스', '버서커 액스', '버서커', 'berserkeraxe'], n: '버서커 액스', en: 'Berserker Axe', cat: '도끼', max: 6, wsm: 0,
+        sg: '노에테 5솟=슬픔(최고) · 3솟=초승달 · 4솟=서약 · 6솟=죽음의 숨결 · 0솟=라주크 6솟',
+        lz: '라주크 = 6솟 고정. 5솟(슬픔)·4솟(서약)은 큐빙 도박(1/6).',
+        r: {
+          n5: ['G', '슬픔 (에드+티르+로+말+랄)', '5솟 버서커 액스 = 슬픔 베이스(자쓰바바·용병).', '고급'],
+          e4: ['G', '서약 (풀+말+샤엘+룸)', '에테 4솟 버서커 액스 = 서약 베이스로 수요 있음.', '고급'],
+          n3: ['Y', '초승달 (샤엘+우움+티르)', '3솟 초승달 베이스(번개 계열 무기).', '중급'],
+          n4: ['Y', '서약', '노에테 4솟 서약 베이스 — 거래는 가능하나 에테보다 낮아요.', '소액'],
+          n6: ['Y', '죽음의 숨결', '6솟 죽음의 숨결 베이스.', '중급'],
+          e5: ['Y', '슬픔', '에테 5솟은 슬픔도 가능하지만 슬픔은 보통 노에테 선호(내구도).', '소액'],
+          e6: ['Y', '죽음의 숨결', '에테 6솟 = 죽음의 숨결 베이스.', '중급'],
+          e0: ['Y', '라주크 6솟', '라주크 6솟 고정 — 4·5솟은 큐빙 도박.', '소액'],
+          n0: ['Y', '라주크 6솟', '라주크 6솟 고정 — 4·5솟은 큐빙 도박.', '소액']
+        },
+        junk: ['R', '버림', '1·2솟은 쓸 룬워드가 없어요 — 버리거나 상점행 OK.'] },
+      { k: ['미시컬소드', '미시컬 소드', '미시컬', 'mythicalsword'], n: '미시컬 소드', en: 'Mythical Sword', cat: '검', max: 3, wsm: 0,
+        sg: '노에테 3솟=초승달·역병 · 0솟=라주크 3솟. 최대 3솟이라 슬픔(5솟) 불가!',
+        lz: '라주크 = 3솟 고정(최대 3솟).',
+        r: {
+          n3: ['Y', '초승달 · 역병', '3솟 초승달·역병 베이스 — 최대 3솟이라 슬픔(5솟)은 못 만들어요.', '중급'],
+          n0: ['Y', '라주크 3솟', '라주크 3솟 — 초승달·역병 재료.', '소액']
+        },
+        junk: ['R', '버림', '1·2솟은 쓸 룬워드가 없어요 — 버리거나 상점행 OK.'] },
+      { k: ['컨퀘스트소드', '컨퀘스트 소드', '컨퀘스트', 'conquestsword'], n: '컨퀘스트 소드', en: 'Conquest Sword', cat: '검', max: 4, wsm: 0,
+        sg: '3솟=초승달·역병 · 4솟=영혼 · 0솟=라주크 4솟. 최대 4솟',
+        lz: '라주크 = 4솟 고정.',
+        r: {
+          n3: ['Y', '초승달 · 역병', '3솟 초승달·역병 베이스.', '소액'],
+          n4: ['Y', '영혼 (스피릿)', '4솟 영혼 칼 베이스.', '소액'],
+          n0: ['Y', '라주크 4솟', '라주크 4솟 — 영혼 재료.', '소액']
+        },
+        junk: ['R', '버림', '1·2솟은 쓸 룬워드가 없어요 — 버리거나 상점행 OK.'] },
+      { k: ['크립틱소드', '크립틱 소드', 'crypticsword'], n: '크립틱 소드', en: 'Cryptic Sword', cat: '검', max: 4, wsm: -10,
+        sg: '3솟=초승달·역병 · 4솟=영혼 · 0솟=라주크 4솟',
+        lz: '라주크 = 4솟 고정.',
+        r: {
+          n3: ['Y', '초승달 · 역병', '3솟 초승달·역병 베이스.', '소액'],
+          n4: ['Y', '영혼 (스피릿)', '4솟 영혼 칼 베이스(WSM -10).', '소액'],
+          n0: ['Y', '라주크 4솟', '라주크 4솟 — 영혼 재료.', '소액']
+        },
+        junk: ['R', '버림', '1·2솟은 쓸 룬워드가 없어요 — 버리거나 상점행 OK.'] },
+      { k: ['레전드소드', '레전드 소드', 'legendsword'], n: '레전드 소드', en: 'Legend Sword', cat: '양손 검', max: 3, wsm: -15,
+        sg: '3솟=초승달·역병 · 0솟=라주크 3솟 · 악마술사 유니크 공포송곳니 베이스',
+        lz: '라주크 = 3솟 고정(최대 3솟).',
+        r: {
+          n3: ['Y', '초승달 · 역병', '3솟 초승달·역병 베이스(WSM -15).', '소액'],
+          n0: ['Y', '라주크 3솟', '라주크 3솟 — 초승달·역병 재료.', '소액']
+        },
+        junk: ['R', '버림', '1·2솟은 쓸 룬워드가 없어요 — 버리거나 상점행 OK.'] },
+      { k: ['발로그블레이드', '발로그 블레이드', '발로그', 'balrogblade'], n: '발로그 블레이드', en: 'Balrog Blade', cat: '양손 검', max: 4, wsm: 0,
+        sg: '에테 4솟=서약 · 0솟=라주크 4솟',
+        lz: '라주크 = 4솟 고정.',
+        r: {
+          e4: ['Y', '서약', '에테 4솟 발로그 블레이드 = 서약 베이스.', '중급'],
+          e0: ['Y', '라주크 4솟', '라주크 4솟 — 서약 재료.', '소액'],
+          n4: ['Y', '서약 (노에테)', '노에테 4솟 서약 베이스 — 소액.', '소액']
+        },
+        junk: ['R', '버림', '1~3솟은 서약(4솟)에 못 써요 — 버리거나 상점행 OK.'] },
+      { k: ['하이랜드블레이드', '하이랜드 블레이드', 'highlandblade'], n: '하이랜드 블레이드', en: 'Highland Blade', cat: '양손 검', max: 4, wsm: -5,
+        sg: '에테 4솟=서약 · 0솟=라주크 4솟',
+        lz: '라주크 = 4솟 고정.',
+        r: {
+          e4: ['Y', '서약', '에테 4솟 하이랜드 블레이드 = 서약 베이스.', '소액'],
+          e0: ['Y', '라주크 4솟', '라주크 4솟 — 서약 재료.', '소액']
+        },
+        junk: ['R', '버림', '1~3솟은 서약(4솟)에 못 써요 — 버리거나 상점행 OK.'] },
+      { k: ['썬더마울', '썬더 마울', '썬더', 'thundermaul'], n: '썬더 마울', en: 'Thunder Maul', cat: '둔기', max: 6, wsm: 20,
+        sg: '에테 4솟=서약 · 에테 6솟=죽음의 숨결 · 0솟=라주크 6솟',
+        lz: '라주크 = 6솟 고정. 4솟은 큐빙 도박.',
+        r: {
+          e6: ['Y', '죽음의 숨결', '에테 6솟 썬더 마울 = 죽음의 숨결 베이스(느리지만 최고 피해).', '중급'],
+          e4: ['Y', '서약', '에테 4솟 썬더 마울 = 서약 베이스.', '소액'],
+          e0: ['Y', '라주크 6솟', '라주크 6솟 — 죽음의 숨결 재료.', '소액'],
+          n6: ['Y', '죽음의 숨결 (노에테)', '노에테 6솟 — 소액.', '소액']
+        },
+        junk: ['R', '버림', '쓸 룬워드가 없는 소켓 수예요 — 버리거나 상점행 OK.'] },
+
+      // ---------- 활 · 쇠뇌 ----------
+      { k: ['그랜드매이트런보우', '그랜드매트론보우', '그랜드 매이트런 보우', '그매보', 'grandmatronbow'], n: '그랜드 매이트런 보우', en: 'Grand Matron Bow', cat: '아마존 활', max: 5, wsm: 10,
+        sg: '노에테 4솟=신념·얼음(아마존 전용) · 5솟=안개·영원 · 3솟=선율 · 0솟=라주크 5솟',
+        lz: '라주크 = 5솟 고정(최대 5솟). 4솟(신념)은 큐빙(1/6)으로만. 활은 에테로 나오지 않아요. +3 활과 쇠뇌 스킬이 붙으면 최상급!',
+        r: {
+          n4: ['G', '신념(오움+자+렘+엘드) · 얼음(자+로+앰+샤엘)', '4솟 아마존 전용 활 = 신념·얼음 베이스. +3 활과 쇠뇌 스킬이 붙으면 값이 확 올라요.', '고급'],
+          n5: ['Y', '안개 · 영원', '5솟 안개(참+샤엘+굴+주울+아이드)·영원 베이스.', '중급'],
+          n3: ['Y', '선율 (샤엘+코+네프)', '3솟 선율 베이스.', '소액'],
+          n0: ['Y', '라주크 5솟', '라주크 5솟 고정 — 4솟 신념은 큐빙 도박.', '중급']
+        },
+        junk: ['R', '버림', '1·2솟은 쓸 룬워드가 없어요 — 버리거나 상점행 OK.'] },
+      { k: ['쉐도우보우', '쉐도우 보우', '쉐도우', 'shadowbow'], n: '쉐도우 보우', en: 'Shadow Bow', cat: '활', max: 5, wsm: 0,
+        sg: '노에테 4솟=신념·얼음 · 5솟=안개·영원 · 0솟=라주크 5솟',
+        lz: '라주크 = 5솟 고정. 4솟은 큐빙(1/6). 활은 에테 불가.',
+        r: {
+          n4: ['G', '신념 · 얼음', '4솟 쉐도우 보우 = 신념·얼음 베이스(WSM 0 — 모든 용병/캐릭 사용 가능).', '고급'],
+          n5: ['Y', '안개 · 영원', '5솟 안개·영원 베이스.', '중급'],
+          n0: ['Y', '라주크 5솟', '라주크 5솟 고정 — 4솟은 큐빙 도박.', '중급']
+        },
+        junk: ['R', '버림', '1~3솟은 쓸 룬워드가 없어요 — 버리거나 상점행 OK.'] },
+      { k: ['그레이트보우', '그레이트 보우', 'greatbow'], n: '그레이트 보우', en: 'Great Bow', cat: '활', max: 4, wsm: -10,
+        sg: '노에테 4솟=신념·얼음 · 0솟=라주크 4솟 (최대 4솟)',
+        lz: '라주크 = 4솟 고정(최대 4솟). 활은 에테 불가.',
+        r: {
+          n4: ['G', '신념 · 얼음', '4솟 그레이트 보우 = 신념·얼음 베이스(WSM -10).', '고급'],
+          n0: ['Y', '라주크 4솟', '라주크 4솟 고정 — 신념·얼음 재료.', '중급']
+        },
+        junk: ['R', '버림', '1~3솟은 쓸 룬워드가 없어요 — 버리거나 상점행 OK.'] },
+      { k: ['블레이드보우', '블레이드 보우', 'bladebow'], n: '블레이드 보우', en: 'Blade Bow', cat: '활', max: 4, wsm: -10,
+        sg: '노에테 4솟=신념·얼음 · 0솟=라주크 4솟',
+        lz: '라주크 = 4솟 고정.',
+        r: {
+          n4: ['G', '신념 · 얼음', '4솟 블레이드 보우 = 신념·얼음 베이스(WSM -10).', '고급'],
+          n0: ['Y', '라주크 4솟', '라주크 4솟 — 신념·얼음 재료.', '중급']
+        },
+        junk: ['R', '버림', '1~3솟은 쓸 룬워드가 없어요 — 버리거나 상점행 OK.'] },
+      { k: ['다이아몬드보우', '다이아몬드 보우', '다이아몬드', 'diamondbow'], n: '다이아몬드 보우', en: 'Diamond Bow', cat: '활', max: 5, wsm: 0,
+        sg: '노에테 4솟=신념·얼음 · 5솟=안개·영원 · 0솟=라주크 5솟',
+        lz: '라주크 = 5솟 고정. 4솟은 큐빙(1/6).',
+        r: {
+          n4: ['G', '신념 · 얼음', '4솟 다이아몬드 보우 = 신념·얼음 베이스(WSM 0).', '고급'],
+          n5: ['Y', '안개 · 영원', '5솟 안개·영원 베이스.', '중급'],
+          n0: ['Y', '라주크 5솟', '라주크 5솟 고정 — 4솟은 큐빙 도박.', '중급']
+        },
+        junk: ['R', '버림', '1~3솟은 쓸 룬워드가 없어요 — 버리거나 상점행 OK.'] },
+      { k: ['크루세이더보우', '크루세이더 보우', '크루세이더', 'crusaderbow'], n: '크루세이더 보우', en: 'Crusader Bow', cat: '활', max: 6, wsm: 10,
+        sg: '노에테 4솟=신념·얼음 · 0솟=라주크 6솟(4솟은 큐빙)',
+        lz: '라주크 = 6솟 고정 — 4솟 신념을 원하면 큐빙 도박.',
+        r: {
+          n4: ['G', '신념 · 얼음', '4솟 크루세이더 보우 = 신념·얼음 베이스(WSM +10, 피해 높음).', '고급'],
+          n0: ['Y', '라주크 6솟', '라주크 6솟 고정 — 4솟은 큐빙 도박.', '중급']
+        },
+        junk: ['R', '버림', '1~3솟은 쓸 룬워드가 없어요 — 버리거나 상점행 OK.'] },
+      { k: ['하이드라보우', '하이드라 보우', '하이드라', 'hydrabow'], n: '하이드라 보우', en: 'Hydra Bow', cat: '활', max: 6, wsm: 10,
+        sg: '노에테 4솟=신념·얼음 · 0솟=라주크 6솟(4솟은 큐빙)',
+        lz: '라주크 = 6솟 고정 — 4솟은 큐빙 도박.',
+        r: {
+          n4: ['G', '신념 · 얼음', '4솟 하이드라 보우 = 신념·얼음 베이스(WSM +10).', '고급'],
+          n0: ['Y', '라주크 6솟', '라주크 6솟 고정 — 4솟은 큐빙 도박.', '중급']
+        },
+        junk: ['R', '버림', '1~3솟은 쓸 룬워드가 없어요 — 버리거나 상점행 OK.'] },
+      { k: ['워드보우', '워드 보우', 'wardbow'], n: '워드 보우', en: 'Ward Bow', cat: '활', max: 5, wsm: 0,
+        sg: '노에테 4솟=신념·얼음 · 5솟=안개·영원 · 0솟=라주크 5솟',
+        lz: '라주크 = 5솟 고정. 4솟은 큐빙(1/6).',
+        r: {
+          n4: ['G', '신념 · 얼음', '4솟 워드 보우 = 신념·얼음 베이스(WSM 0).', '고급'],
+          n5: ['Y', '안개 · 영원', '5솟 안개·영원 베이스.', '중급'],
+          n0: ['Y', '라주크 5솟', '라주크 5솟 고정 — 4솟은 큐빙 도박.', '중급']
+        },
+        junk: ['R', '버림', '1~3솟은 쓸 룬워드가 없어요 — 버리거나 상점행 OK.'] },
+      { k: ['매트리어컬보우', '매트리어컬 보우', '매트리어컬', 'matriarchalbow'], n: '매트리어컬 보우', en: 'Matriarchal Bow', cat: '아마존 활', max: 5, wsm: -10,
+        sg: '노에테 4솟=신념·얼음 · 0솟=라주크 5솟. +3 활과 쇠뇌 스킬 확인!',
+        lz: '라주크 = 5솟 고정. 4솟은 큐빙(1/6).',
+        r: {
+          n4: ['G', '신념 · 얼음', '4솟 매트리어컬 보우 = 신념·얼음 베이스(WSM -10, 아마존 전용).', '고급'],
+          n0: ['Y', '라주크 5솟', '라주크 5솟 고정 — 4솟은 큐빙 도박.', '중급']
+        },
+        junk: ['R', '버림', '1~3솟은 쓸 룬워드가 없어요 — 버리거나 상점행 OK.'] },
+      { k: ['콜로서스크로스보우', '콜로서스 크로스보우', '콜크로스', 'colossuscrossbow'], n: '콜로서스 크로스보우', en: 'Colossus Crossbow', cat: '쇠뇌', max: 6, wsm: 10,
+        sg: '노에테 4솟=신념(쇠뇌 가능·수요 적음) · 0솟=라주크 6솟. 1막 로그 용병은 활만 써요!',
+        lz: '라주크 = 6솟 고정. 쇠뇌는 1막 로그 용병이 끼지 못해요(활 전용).',
+        r: {
+          n4: ['Y', '신념 (쇠뇌)', '4솟 쇠뇌는 신념을 만들 수 있지만 수요가 적어요. 아마존 쇠뇌 빌드용.', '소액'],
+          n0: ['Y', '라주크 6솟', '라주크 6솟 — 4솟은 큐빙 도박.', '소액']
+        },
+        junk: ['R', '버림', '쓸 룬워드가 없는 소켓 수예요 — 버리거나 상점행 OK.'] },
+
+      // ---------- 방패 ----------
+      { k: ['모너크', 'monarch'], n: '모너크', en: 'Monarch', cat: '방패', max: 4,
+        sg: '노에테 4솟=영혼·불사조(최고) · 0솟=라주크 4솟 · 2~3솟=버림',
+        lz: '아이템 레벨 41+ 라주크 = 4솟 고정(모너크는 41+ 에서만 최대 4솟). 힘 156 필요.',
+        r: {
+          n4: ['G', '영혼(탈+주울+오르트+앰) · 불사조(벡스+벡스+로+자)', '4솟 모너크 = 영혼·불사조 대표 베이스. 거래 수요 꾸준.', '고급'],
+          n0: ['Y', '라주크 4솟', '라주크 시 확정 4솟(아이템 레벨 41+).', '중급'],
+          e4: ['Y', '에테 4솟 — 영혼·불사조 가능', '에테 모너크도 룬워드가 되지만 내구도가 소모돼 선호가 낮아요(소액).', '소액'],
+          n2: ['R', '버리거나 상점행', '모너크 2~3솟은 쓸 룬워드가 없어요 — 자리만 차지하니 버리거나 상점행 OK.', ''],
+          n3: ['R', '버리거나 상점행', '모너크 3솟은 쓸 룬워드가 없어요 — 버리거나 상점행 OK.', '']
+        },
+        junk: ['R', '버림', '1솟은 쓸 룬워드가 없어요 — 버리거나 상점행 OK.'] },
+      { k: ['세이크리드타아지', '세이크리드 타아지', '세타', 'sacredtarge'], n: '세이크리드 타아지', en: 'Sacred Targe', cat: '성기사 방패', max: 4,
+        sg: '노에테 4솟=영혼·불사조 · 에테 4솟=추방(망명) · 0솟=라주크 4솟. 모든 저항 +35~45 높을수록 고가!',
+        lz: '라주크 = 4솟 고정(성기사 방패 최대 4솟). 모든 저항 수치가 높을수록 값이 크게 올라요.',
+        r: {
+          n4: ['G', '영혼 · 불사조', '4솟 세이크리드 타아지 = 영혼·불사조 베이스. 모든 저항 40+가 고가.', '고급'],
+          e4: ['G', '추방(오움+벡스+벡스+돌)', '에테 4솟 세이크리드 타아지 = 추방(망명) 베이스. 저항 40+가 최상급!', '고급'],
+          n0: ['Y', '라주크 4솟', '라주크 4솟 — 모든 저항이 붙었는지 확인.', '중급'],
+          e0: ['Y', '라주크 4솟', '라주크 4솟 — 추방 재료(저항 확인).', '중급']
+        },
+        junk: ['R', '버림', '1~3솟은 쓸 룬워드가 없어요 — 버리거나 상점행 OK.'] },
+      { k: ['쿠라스트쉴드', '쿠라스트 쉴드', '쿠라쉴', 'kurastshield'], n: '쿠라스트 쉴드', en: 'Kurast Shield', cat: '성기사 방패', max: 4,
+        sg: '노에테 4솟=영혼·불사조 · 에테 4솟=추방 · 0솟=라주크 4솟',
+        lz: '라주크 = 4솟 고정.',
+        r: {
+          n4: ['G', '영혼 · 불사조', '4솟 쿠라스트 쉴드 = 영혼·불사조 베이스(모든 저항 확인).', '고급'],
+          e4: ['G', '추방', '에테 4솟 쿠라스트 쉴드 = 추방 베이스.', '고급'],
+          n0: ['Y', '라주크 4솟', '라주크 4솟 — 영혼·불사조 재료.', '중급'],
+          e0: ['Y', '라주크 4솟', '라주크 4솟 — 추방 재료.', '중급']
+        },
+        junk: ['R', '버림', '1~3솟은 쓸 룬워드가 없어요 — 버리거나 상점행 OK.'] },
+      { k: ['볼텍스쉴드', '볼텍스 쉴드', '볼텍스', 'vortexshield'], n: '볼텍스 쉴드', en: 'Vortex Shield', cat: '성기사 방패', max: 4,
+        sg: '에테 4솟=추방(최고) · 노에테 4솟=영혼·불사조(막기 확률 낮음) · 0솟=라주크 4솟',
+        lz: '라주크 = 4솟 고정.',
+        r: {
+          e4: ['G', '추방 (망명)', '에테 4솟 볼텍스 쉴드 = 추방 대표 베이스(방어 최고, 모든 저항 확인).', '고급'],
+          n4: ['Y', '영혼 · 불사조', '노에테 4솟 — 기본 막기 확률이 낮아(19%) 세타·쿠라스트보다 인기 낮음.', '중급'],
+          n0: ['Y', '라주크 4솟', '라주크 4솟 — 저항 확인 후 재료.', '소액'],
+          e0: ['Y', '라주크 4솟', '라주크 4솟 — 추방 재료.', '중급']
+        },
+        junk: ['R', '버림', '1~3솟은 쓸 룬워드가 없어요 — 버리거나 상점행 OK.'] },
+      { k: ['아에기스', '에이지스', 'aegis'], n: '아에기스', en: 'Aegis', cat: '방패', max: 4,
+        sg: '노에테 4솟=영혼(힘 219) · 0솟=라주크 4솟',
+        lz: '라주크 = 4솟 고정.',
+        r: {
+          n4: ['Y', '영혼 (스피릿)', '4솟 아에기스 = 영혼 베이스. 힘 219로 높아 인기 낮음 — 자가용/소액.', '소액'],
+          n0: ['Y', '라주크 4솟', '라주크 4솟 — 영혼 재료.', '소액']
+        },
+        junk: ['R', '버림', '1~3솟은 쓸 룬워드가 없어요 — 버리거나 상점행 OK.'] },
+      { k: ['워드쉴드', '워드 쉴드', 'ward'], n: '워드 쉴드', en: 'Ward', cat: '방패', max: 4,
+        sg: '노에테 4솟=영혼(힘 185) · 0솟=라주크 4솟',
+        lz: '라주크 = 4솟 고정.',
+        r: {
+          n4: ['Y', '영혼 (스피릿)', '4솟 워드 = 영혼 베이스(힘 185). 인기 낮음 — 자가용/소액.', '소액'],
+          n0: ['Y', '라주크 4솟', '라주크 4솟 — 영혼 재료.', '소액']
+        },
+        junk: ['R', '버림', '1~3솟은 쓸 룬워드가 없어요 — 버리거나 상점행 OK.'] },
+
+      // ---------- 갑옷 ----------
+      { k: ['메이지플레이트', '메이지 플레이트', '메이지', 'mageplate'], n: '메이지 플레이트', en: 'Mage Plate', cat: '갑옷', max: 3,
+        sg: '노에테 3솟=수수께끼·배신·투지·권위(최고) · 에테 3솟=용병 배신·투지 · 0솟=라주크 3솟',
+        lz: '라주크 = 3솟 고정(최대 3솟). 힘 55로 낮아 수수께끼 대표 베이스.',
+        r: {
+          n3: ['G', '수수께끼(자+아이드+베르) · 배신 · 투지 · 권위', '3솟 메이지 플레이트 = 수수께끼 대표 베이스. 배신·투지·권위도 OK.', '고급'],
+          e3: ['Y', '용병 배신 · 투지', '에테 3솟 메이지 플레이트 — 용병 배신·투지 베이스로 수요 있어요.', '중급'],
+          n0: ['Y', '라주크 3솟', '라주크 3솟 고정 — 수수께끼 재료.', '중급'],
+          e0: ['Y', '라주크 3솟', '라주크 3솟 고정 — 용병 배신 재료.', '소액']
+        },
+        junk: ['R', '버림', '1·2솟은 쓸 룬워드가 없어요 — 버리거나 상점행 OK.'] },
+      { k: ['아콘플레이트', '아콘 플레이트', '아콘플', '아콘', 'archonplate'], n: '아콘 플레이트', en: 'Archon Plate', cat: '갑옷', max: 4,
+        sg: '노에테 4솟=인내·명굴 · 3솟=수수께끼·배신 · 에테 4솟=용병 인내·명굴 · 0솟=라주크 4솟',
+        lz: '라주크 = 4솟 고정(최대 4솟). 3솟(수수께끼)을 원하면 큐빙으로 1~3솟 도전.',
+        r: {
+          n4: ['G', '인내(엘+솔+돌+로) · 명예의 굴레', '4솟 아콘 플레이트 = 인내·명굴 대표 베이스.', '고급'],
+          n3: ['G', '수수께끼(자+아이드+베르) · 배신', '3솟 아콘 플레이트 = 수수께끼·배신 베이스.', '고급'],
+          e4: ['G', '용병 인내 · 명굴', '에테 4솟 아콘 플레이트 = 용병 인내/명굴 최상급 베이스.', '고급'],
+          e3: ['Y', '용병 배신', '에테 3솟 아콘 플레이트 — 용병 배신 베이스.', '중급'],
+          n0: ['Y', '라주크 4솟', '라주크 4솟 고정 — 인내 재료. 3솟 수수를 원하면 큐빙 도박.', '중급'],
+          e0: ['Y', '라주크 4솟', '라주크 4솟 고정 — 용병 인내 재료.', '중급']
+        },
+        junk: ['R', '버림', '1·2솟은 쓸 룬워드가 없어요 — 버리거나 상점행 OK.'] },
+      { k: ['더스크슈라우드', '더스크 슈라우드', '더슈', 'duskshroud'], n: '더스크 슈라우드', en: 'Dusk Shroud', cat: '갑옷', max: 4,
+        sg: '노에테 4솟=인내·명굴 · 3솟=수수께끼·배신 · 에테 4솟=용병 인내·명굴 · 0솟=라주크 4솟',
+        lz: '라주크 = 4솟 고정(최대 4솟). 3솟은 큐빙 도박.',
+        r: {
+          n4: ['G', '인내 · 명굴', '4솟 더스크 슈라우드 = 인내·명굴 베이스.', '고급'],
+          n3: ['G', '수수께끼 · 배신', '3솟 더스크 슈라우드 = 수수께끼·배신 베이스.', '고급'],
+          e4: ['G', '용병 인내 · 명굴', '에테 4솟 더스크 슈라우드 = 용병 인내·명굴 베이스.', '고급'],
+          e3: ['Y', '용병 배신', '에테 3솟 더스크 슈라우드 — 용병 배신 베이스.', '중급'],
+          n0: ['Y', '라주크 4솟', '라주크 4솟 — 인내 재료.', '중급'],
+          e0: ['Y', '라주크 4솟', '라주크 4솟 — 용병 인내 재료.', '소액']
+        },
+        junk: ['R', '버림', '1·2솟은 쓸 룬워드가 없어요 — 버리거나 상점행 OK.'] },
+      { k: ['와이어플리스', '와이어 플리스', '와플', 'wirefleece'], n: '와이어 플리스', en: 'Wire Fleece', cat: '갑옷', max: 4,
+        sg: '노에테 4솟=인내·명굴 · 3솟=수수께끼·배신 · 에테 4솟=용병 인내 · 0솟=라주크 4솟',
+        lz: '라주크 = 4솟 고정(최대 4솟). 3솟은 큐빙 도박.',
+        r: {
+          n4: ['G', '인내 · 명굴', '4솟 와이어 플리스 = 인내·명굴 베이스.', '고급'],
+          n3: ['G', '수수께끼 · 배신', '3솟 와이어 플리스 = 수수께끼·배신 베이스.', '고급'],
+          e4: ['G', '용병 인내 · 명굴', '에테 4솟 와이어 플리스 = 용병 인내 베이스.', '고급'],
+          e3: ['Y', '용병 배신', '에테 3솟 — 용병 배신 베이스.', '중급'],
+          n0: ['Y', '라주크 4솟', '라주크 4솟 — 인내 재료.', '중급'],
+          e0: ['Y', '라주크 4솟', '라주크 4솟 — 용병 인내 재료.', '소액']
+        },
+        junk: ['R', '버림', '1·2솟은 쓸 룬워드가 없어요 — 버리거나 상점행 OK.'] },
+      { k: ['세이크리드아머', '세이크리드 아머', '세아', 'sacredarmor'], n: '세이크리드 아머', en: 'Sacred Armor', cat: '갑옷', max: 4,
+        sg: '에테 4솟=용병 인내·명굴(방어 최고) · 노에테 4솟=인내 · 3솟=수수께끼(힘 232) · 0솟=라주크 4솟',
+        lz: '라주크 = 4솟 고정. 힘 232라 캐릭터 수수께끼용은 부담, 주로 용병·인내용.',
+        r: {
+          e4: ['G', '용병 인내 · 명굴', '에테 4솟 세이크리드 아머 = 용병 인내·명굴 최고 방어 베이스.', '고급'],
+          n4: ['G', '인내 · 명굴', '4솟 세이크리드 아머 = 인내 베이스(방어 최고).', '고급'],
+          n3: ['Y', '수수께끼', '3솟 세이크리드 아머 — 수수께끼 베이스지만 힘 232로 인기 낮음.', '중급'],
+          n0: ['Y', '라주크 4솟', '라주크 4솟 — 인내 재료.', '중급'],
+          e0: ['Y', '라주크 4솟', '라주크 4솟 — 용병 인내 재료.', '소액']
+        },
+        junk: ['R', '버림', '1·2솟은 쓸 룬워드가 없어요 — 버리거나 상점행 OK.'] },
+
+      // ---------- 투구 ----------
+      { k: ['본비지즈', '본 비지즈', '본비', 'bonevisage'], n: '본 비지즈', en: 'Bone Visage', cat: '투구', max: 3,
+        sg: '노에테 3솟=용병 3솟 투구(치료·방벽·접지·담금질·화로 / 마녀단) · 에테 3솟=용병용 · 0솟=라주크 3솟',
+        lz: '라주크 = 3솟 고정(아이템 레벨 41+).',
+        r: {
+          n3: ['G', '치료(샤엘+이오+탈) · 방벽 · 접지 · 담금질 · 화로 · 마녀단', '3솟 본 비지즈 = 용병 3솟 투구 룬워드 베이스(방어 최상급).', '고급'],
+          e3: ['Y', '용병 3솟 투구 룬워드 (에테)', '에테 3솟 본 비지즈 — 용병 룬워드 베이스로 좋아요.', '중급'],
+          n0: ['Y', '라주크 3솟', '라주크 3솟 고정 — 용병 3솟 투구 재료.', '중급'],
+          e0: ['Y', '라주크 3솟', '라주크 3솟 고정 — 용병 투구 재료.', '소액']
+        },
+        junk: ['R', '버림', '1·2솟은 쓸 룬워드가 없어요 — 버리거나 상점행 OK.'] },
+      { k: ['데몬헤드', '데헤', 'demonhead'], n: '데몬헤드', en: 'Demonhead', cat: '투구', max: 3,
+        sg: '노에테 3솟=용병 3솟 투구(치료·방벽·접지·담금질·화로) · 에테 3솟=용병용 · 0솟=라주크 3솟',
+        lz: '라주크 = 3솟 고정(아이템 레벨 41+).',
+        r: {
+          n3: ['G', '치료 · 방벽 · 접지 · 담금질 · 화로', '3솟 데몬헤드 = 용병 3솟 투구 룬워드 베이스.', '고급'],
+          e3: ['Y', '용병 3솟 투구 룬워드 (에테)', '에테 3솟 데몬헤드 — 용병 룬워드 베이스.', '중급'],
+          n0: ['Y', '라주크 3솟', '라주크 3솟 고정 — 용병 투구 재료.', '중급'],
+          e0: ['Y', '라주크 3솟', '라주크 3솟 고정 — 용병 투구 재료.', '소액']
+        },
+        junk: ['R', '버림', '1·2솟은 쓸 룬워드가 없어요 — 버리거나 상점행 OK.'] },
+      { k: ['디아뎀', '다이어뎀', 'diadem'], n: '디아뎀', en: 'Diadem', cat: '써클릿', max: 3,
+        sg: '노에테 3솟=3솟 룬워드(마녀단·치료 등) / 매직 3솟·30달려·100피 확인 · 0솟=라주크 3솟',
+        lz: '라주크 = 3솟 고정(아이템 레벨 41+). 매직 디아뎀은 라주크로 1~2솟만 뚫려요(매직 3솟은 드랍 전용).',
+        r: {
+          n3: ['G', '마녀단(이스트+랄+이오) · 치료 · 3솟 룬워드', '흰 3솟 디아뎀 = 3솟 룬워드 베이스. 매직이면 3솟 + 30달려/100피 옵션을 꼭 확인하세요!', '고급'],
+          n0: ['Y', '라주크 3솟', '라주크 3솟 고정 — 3솟 룬워드 재료.', '중급']
+        },
+        junk: ['R', '버림', '1·2솟은 쓸 룬워드가 없어요 — 버리거나 상점행 OK.'] },
+      { k: ['티아라', 'tiara'], n: '티아라', en: 'Tiara', cat: '써클릿', max: 3,
+        sg: '노에테 3솟=3솟 룬워드(마녀단·치료 등) / 매직 3솟·30달려·100피 확인 · 0솟=라주크 3솟',
+        lz: '라주크 = 3솟 고정(아이템 레벨 41+).',
+        r: {
+          n3: ['G', '마녀단 · 치료 · 3솟 룬워드', '3솟 티아라 = 3솟 룬워드 베이스. 매직 3솟은 30달려/100피 확인!', '고급'],
+          n0: ['Y', '라주크 3솟', '라주크 3솟 고정 — 3솟 룬워드 재료.', '중급']
+        },
+        junk: ['R', '버림', '1·2솟은 쓸 룬워드가 없어요 — 버리거나 상점행 OK.'] },
+      { k: ['코로나', 'corona'], n: '코로나', en: 'Corona', cat: '투구', max: 3,
+        sg: '노에테 3솟=용병 3솟 투구 룬워드 · 에테 3솟=용병용 · 0솟=라주크 3솟',
+        lz: '라주크 = 3솟 고정(아이템 레벨 41+). 힘 174.',
+        r: {
+          n3: ['Y', '치료 · 방벽 · 마녀단 등 3솟 룬워드', '3솟 코로나 = 3솟 룬워드 베이스(힘 174로 인기 낮은 편).', '중급'],
+          e3: ['Y', '용병 3솟 투구 룬워드 (에테)', '에테 3솟 코로나 — 용병 투구 재료.', '소액'],
+          n0: ['Y', '라주크 3솟', '라주크 3솟 — 3솟 룬워드 재료.', '소액']
+        },
+        junk: ['R', '버림', '1·2솟은 쓸 룬워드가 없어요 — 버리거나 상점행 OK.'] },
+
+      // ---------- 악마술사 전용(3.0+) ----------
+      { k: ['마법서', '고서', '그리모어', 'grimoire', '비술고서', '신성모독마법서', '비술고문서', '고문서'], n: '마법서(고서)', en: 'Grimoire', cat: '악마술사 보조', max: 2,
+        sg: '노에테 2솟=경계(돌+굴) · 악마술사 스킬 3줄이면 초대박 · 0솟=라주크 2솟',
+        lz: '마법서는 최대 2솟 — 라주크를 쓰면 2솟 고정. 마법서는 에테로 나오지 않아요.',
+        r: {
+          n2: ['G', '경계 (돌+굴)', '2솟 마법서 = 경계 베이스. 악마술사 스킬 +3줄(심연·종말·메아리·처단·끓는 피 등)과 화염/마법 추가 피해가 붙으면 초대박!', '고급'],
+          n0: ['Y', '라주크 2솟', '라주크 2솟 고정 — 경계 재료. 스킬 옵션을 꼭 확인하세요.', '중급']
+        },
+        junk: ['R', '버림', '1솟 마법서는 쓸 룬워드가 없어요 — 버리거나 상점행 OK.'] },
+      { k: ['단검', 'dagger', '스틸레토', '본나이프', '팽드나이프', '레전드스파이크', '미스릴포인트'], n: '단검 (악마술사 베이스)', en: 'Dagger', cat: '악마술사 무기', max: 3,
+        sg: '노에테 3솟=공허(주울+조드+이스트)·의식(앰+샤엘+오움) · +3 악마술사 스킬이면 초대박 · 0솟=라주크 3솟',
+        lz: '단검은 최대 3솟 — 라주크 3솟 고정. 상점(아카라·드로그난·오르무스·자멜라·말라)에서도 스킬 붙은 단검을 구할 수 있어요.',
+        r: {
+          n3: ['G', '공허 (주울+조드+이스트) · 의식 (앰+샤엘+오움)', '3솟 단검 = 공허·의식 베이스. +3 악마술사 스킬(심연·종말·메아리 등)이 붙으면 초대박!', '고급'],
+          e3: ['Y', '공허 (파괴 불가)', '에테 3솟 단검 — 공허는 파괴 불가라 에테도 가능하지만 수요는 노에테 위주.', '중급'],
+          n0: ['Y', '라주크 3솟', '라주크 3솟 고정 — 공허·의식 재료.', '중급']
+        },
+        junk: ['R', '버림', '1·2솟 단검은 쓸 룬워드가 없어요 — 버리거나 상점행 OK.'] },
+      { k: ['망령걸음', 'wraithstep'], n: '망령걸음', en: 'Wraithstep', cat: '유니크 부츠', fixed: ['Y', '악마술사 유니크 부츠 (미러드 부츠)', '달려 +30% · 패힛 +20% · 민첩·마력 +10~15에 더해 +1 혼돈/기괴/악마 기술 중 하나가 무작위로 붙어요. 쓰는 트리에 맞으면 킵/판매, 아니면 소액이라 옵션(기술 트리)을 꼭 확인!', '중급'],
+        sg: '드랍 옵션(기술 트리) 확인 — 혼돈/기괴/악마 중 +1' },
+      { k: ['지옥파수꾼', '지옥파수꾼의의지', 'hellwardenswill', 'hellwarden'], n: '지옥파수꾼의 의지', en: "Hellwarden's Will", cat: '유니크 투구', fixed: ['Y', '악마술사 유니크 데스 마스크', '악마술사 전용 유니크 투구 — 옵션(기술·저항 등)에 따라 가격 차이가 커요. 그냥 팔지 말고 옵션을 스크린샷 찍어 시세 사이트에서 확인하는 걸 추천!', '조건부'],
+        sg: '악마술사 전용 유니크 — 옵션 확인 후 시세 검색' },
+      { k: ['새총', 'sling'], n: '새총', en: 'Sling', cat: '유니크 반지', fixed: ['Y', '악마술사 유니크 반지', '패캐 +10% · 적의 매직 저항 -3~5% · 마을 차원문 +1 · 대상 감속 15% · 매찬 +10~20%. 매직 저항 감소가 붙는 극소수 반지라 매직·혼돈 계열 악마술사에게 유용해요 — 옵션 좋으면 킵/소액 판매.', '중급'],
+        sg: '패캐 10 · 적 매직 저항 -3~5% · 매찬' },
+
+      // ---------- 참·주얼 ----------
+      { k: ['거대부적', '그부', 'grandcharm'], n: '거대 부적', en: 'Grand Charm', cat: '부적', fixed: ['Y', '옵션 싸움 (스킬참·생명력·저항)', '킵: 스킬참(+1 기술 트리 — 생명력 40~45가 최고가), 생명력 20+, 모든 저항 15, 매찬 7%, 3맥스/20어레/20피, 패힛 12%+스킬. 버림: 옵션 없는 것·단순 방어·골드·지구력.', '중급'],
+        sg: '스킬 + 생명력 40~45 > 스킬 > 생명력 20+ · 올레 15 · 매찬 7' },
+      { k: ['작은부적', '소부', 'smallcharm'], n: '작은 부적', en: 'Small Charm', cat: '부적', fixed: ['Y', '옵션 싸움 (생명력·저항·매찬)', '킵: 생명력 20, 모든 저항 5, 매찬 7%, 3맥스/20어레/20피, 5패힛+변수, 20피+저항. 버림: 1~2줄 잡옵·낮은 수치.', '중급'],
+        sg: '20피 · 올레 5 · 매찬 7 · 3맥스/20어레/20피' },
+      { k: ['주얼', 'jewel'], n: '주얼', en: 'Jewel', cat: '주얼', fixed: ['Y', '옵션 싸움 (공속·라깎·매찬)', '킵: 15공속/15올레, 40증뎀/15공속, -5/5 다이(번개·화염·냉기·독), 15공속+증뎀/힘, 패캐+매찬 등 조합. 버림: 방어·달려·골드만 붙은 잡옵.', '중급'],
+        sg: '15공속/15올레 · 40증뎀/15공속 · -5/5 다이' },
+      { k: ['파괴부적', '파괴참', 'sunder'], n: '파괴 부적', en: 'Sunder Charm', cat: '파괴 부적', fixed: ['G', '면역 해제 (모든 종류 가치 있음)', '파괴 부적은 종류를 가리지 않고 거래돼요. 저항 페널티가 낮은(-70~-75) 굴림일수록 비싸고, -90에 가까우면 소액. 일반도 자가용/소액 판매 가능 — 무조건 킵!', '중급'],
+        sg: '저항 페널티 낮을수록 고가 (-70~-75 최상급)' },
+
+      // ---------- 대표 유니크·세트 ----------
+      { k: ['다뎀', '그리폰', '그리폰의눈', 'griffonseye'], n: '다뎀 (그리폰의 눈)', en: "Griffon's Eye", cat: '유니크 투구', fixed: ['G', '번개 원소술사·자벨마 종결 투구', '번개 기술 피해 +10~15%, 적 번개 저항 -15~20%. 수치가 높을수록 고가(특히 -20/15). 무조건 킵!', '고급'],
+        sg: '번개 피해 15/적 번개 저항 -20 최고' },
+      { k: ['탈목', '탈라샤의법령', '탈라샤', 'talrasha'], n: '탈목 (탈 라샤의 법령)', en: "Tal Rasha's Adjudication", cat: '세트 목걸이', fixed: ['G', '탈 라샤 세트 아뮬렛', '모든 기술 +2, 번개 저항, 마나 회복 — 탈 라샤 세트 완성/거래 수요가 꾸준해요. 킵!', '중급'],
+        sg: '모든 기술 +2 · 탈라샤 세트 아뮬렛' },
+      { k: ['스웹', '거미줄그물', 'arachnidmesh'], n: '스웹 (거미줄 그물)', en: 'Arachnid Mesh', cat: '유니크 허리띠', fixed: ['G', '패캐 20% · 모든 기술 +1 허리띠', '패캐 20% + 모든 기술 +1은 캐스터 종결급 허리띠 — 방어·옵션과 무관하게 킵!', '고급'],
+        sg: '패캐 20 · 모든 기술 +1' },
+      { k: ['샤코', '할리퀸', 'shako', '할리퀸의크레스트'], n: '샤코 (할리퀸의 크레스트)', en: 'Harlequin Crest', cat: '유니크 투구', fixed: ['Y', '모든 기술 +2 · 매찬·피·마나', '모든 기술 +2에 매찬·생명력·마나가 붙는 국룰 투구. 매찬이 높거나 에테면 값이 올라요 — 킵/판매.', '중급'],
+        sg: '모든 기술 +2 · 매찬 · 에테면 고가' },
+      { k: ['안뚜', '안다리엘의얼굴', 'andarielsvisage'], n: '안뚜 (안다리엘의 얼굴)', en: "Andariel's Visage", cat: '유니크 투구', fixed: ['Y', '용병 국룰 유니크 투구 (공속 20%)', '공속 20%, 힘 +25~30, 독 저항, 타격 시 빛줄기. 에테·15공속 주얼 박힌 것은 고가 — 옵션 확인 후 킵/판매.', '중급'],
+        sg: '공속 20 · 힘 30 · 에테·주얼 확인' }
+    ];
+
+    var PICKER_QUICK = [
+      '에테 아콘 스태프', '에테 자쓰', '모너크', '메이지 플레이트',
+      '버서커 액스', '본 비지즈', '콜불', '워 파이크'
+    ];
+    var ETH_CHIPS = [{ v: 'eth', label: '에테(무형)' }, { v: 'norm', label: '노에테' }];
+    var SUP_CHIPS = [{ v: 'sup', label: '고급(방상·증뎀)' }, { v: 'norm', label: '일반' }];
+    var SOCK_CHIPS = [{ v: 0, label: '노솟' }, { v: 2, label: '2솟' }, { v: 3, label: '3솟' }, { v: 4, label: '4솟' }, { v: 5, label: '5솟' }, { v: 6, label: '6솟' }];
+
+    var pickerState = { eth: null, sup: null, sock: null };
+    var pickerQuery = '';
+
+    var pkSearch = document.getElementById('picker-search');
+    var pkRes = document.getElementById('picker-result');
+    var pkEth = document.getElementById('picker-eth');
+    var pkSup = document.getElementById('picker-sup');
+    var pkSock = document.getElementById('picker-sock');
+    var pkQuick = document.getElementById('picker-quick');
+
+    function pnorm(s) { return String(s || '').toLowerCase().replace(/\s+/g, ''); }
+
+    function parsePickQuery(raw) {
+      var q = String(raw || '').toLowerCase();
+      var st = { eth: null, sup: null, sock: null };
+      if (/에테|에테리얼|무형|\beth\b/.test(q)) st.eth = 'eth';
+      else if (/노에테|논에테|noneth|non-eth/.test(q)) st.eth = 'norm';
+      if (/고급|슈페리어|방상|증뎀|\bsup\b/.test(q)) st.sup = 'sup';
+      else if (/일반/.test(q)) st.sup = 'norm';
+      var m = q.match(/(\d+)\s*(?:솟|소켓|socket)/);
+      if (m) st.sock = parseInt(m[1], 10);
+      else if (/노솟|노소켓|0솟/.test(q)) st.sock = 0;
+      else { var m2 = q.match(/(?:^|\s)([0-6])(?:\s|$)/); if (m2) st.sock = parseInt(m2[1], 10); }
+      return st;
+    }
+
+    var PK_SIG = { G: '🟢 킵 / 판매', Y: '🟡 조건부', R: '🔴 상점 / 버림' };
+    var PK_CLS = { G: 'pk-g', Y: 'pk-y', R: 'pk-r' };
+
+    function judgePick(e, ethMode, sock) {
+      if (e.fixed) return e.fixed;
+      if (sock > e.max) return ['R', '불가', e.n + '의 최대 소켓은 ' + e.max + '솟이라 ' + sock + '솟은 나올 수 없어요.', ''];
+      var key = (ethMode === 'eth' ? 'e' : 'n') + sock;
+      if (e.r && e.r[key]) return e.r[key];
+      if (sock === 0) {
+        return ['Y', '라주크 ' + e.max + '솟', '라주크 소켓 보상으로 최대 ' + e.max + '솟(아이템 레벨 41+)을 뚫을 수 있어요 — 어떤 룬워드를 노리는지에 따라 값이 갈려요.', '조건부'];
+      }
+      if (e.ethOnly && ethMode !== 'eth') return ['R', '버림', e.normJunk || (e.n + '은(는) 에테(무형)일 때만 거래돼요. 노에테는 버리거나 상점행 OK.'), ''];
+      if (e.junk) return e.junk;
+      return ['R', '버림', '이 소켓 수(' + sock + '솟)에는 쓸 룬워드 수요가 없어요 — 버리거나 상점행 OK.', ''];
+    }
+
+    function pkMetaChips(e) {
+      var arr = [];
+      if (pickerState.eth === 'eth') arr.push('에테(무형)');
+      else if (pickerState.eth === 'norm') arr.push('노에테');
+      if (pickerState.sup === 'sup') arr.push('고급(방상·증뎀)');
+      else if (pickerState.sup === 'norm') arr.push('일반');
+      if (pickerState.sock !== null) arr.push(pickerState.sock === 0 ? '노솟' : pickerState.sock + '솟');
+      if (e.fixed) arr.push(e.cat);
+      else arr.push('최대 ' + e.max + '솟 · ' + e.cat);
+      return arr.map(function (t) { return '<span class="pk-chip">' + escHtml(t) + '</span>'; }).join('');
+    }
+
+    function pickerCard(e) {
+      var st = pickerState;
+      var ethMode = st.eth === 'eth' ? 'eth' : 'norm';
+      var sock = st.sock;
+      var v, noteHtml = '';
+      if (e.fixed) {
+        v = e.fixed;
+      } else if (sock === null) {
+        v = ['Y', e.sg || ('좋은 소켓을 확인해 주세요'), '소켓 수를 알려주시면 정확히 판정해요. 검색어에 "4솟"처럼 붙이거나 아래 칩(노솟/2~6솟)을 눌러 주세요.', '조건부'];
+      } else {
+        v = judgePick(e, ethMode, sock);
+        if (st.eth === null) {
+          var other = judgePick(e, ethMode === 'eth' ? 'norm' : 'eth', sock);
+          if (other[0] !== v[0]) {
+            noteHtml = '<p class="pk-row"><span class="pk-k">※ 에테(무형)라면</span> · ' + PK_SIG[other[0]] + ' — ' + escHtml(other[1] + ': ' + other[2]) + '</p>';
+          }
+        }
+      }
+      var larzuk = e.lz ? '<p class="pk-row"><span class="pk-k">라주크·큐빙 팁</span> · ' + escHtml(e.lz) + '</p>' : '';
+      return '<div class="pk-card">' +
+        '<div class="pk-head">' +
+          '<h3 class="pk-title">' + escHtml(e.n) + (e.en ? '<span class="pk-en">' + escHtml(e.en) + '</span>' : '') + '</h3>' +
+          '<span class="pk-signal ' + PK_CLS[v[0]] + '">' + PK_SIG[v[0]] + '</span>' +
+        '</div>' +
+        '<div class="pk-meta">' + pkMetaChips(e) + '</div>' +
+        '<p class="pk-row"><span class="pk-k">용도</span> · ' + escHtml(v[1]) + '</p>' +
+        '<p class="pk-row"><span class="pk-k">이유</span> · ' + escHtml(v[2]) + '</p>' +
+        noteHtml + larzuk +
+        '<p class="pk-row"><span class="pk-k">시세 티어</span> · ' + escHtml(v[3] || '—') + '</p>' +
+      '</div>';
+    }
+
+    function pickerFallback(raw) {
+      var core = String(raw || '').replace(/에테리얼|노에테|논에테|에테|무형|고급|슈페리어|방상|증뎀|일반|노솟|노소켓|\d+\s*(?:솟|소켓|socket)/g, '').replace(/\s+/g, ' ').trim();
+      var qn = core.replace(/\s+/g, '').toLowerCase();
+      var found = [];
+      if (qn.length >= 2) {
+        if (typeof PICK_ITEMS !== 'undefined' && PICK_ITEMS && PICK_ITEMS.length) {
+          PICK_ITEMS.forEach(function (it) {
+            var hay = pnorm(it.name + it.base + it.must + it.why);
+            if (hay.indexOf(qn) >= 0) found.push({ src: '줍줍', name: it.name, tier: it.tier });
+          });
+        }
+        if (typeof SKILL_BASES !== 'undefined' && SKILL_BASES && SKILL_BASES.length) {
+          SKILL_BASES.forEach(function (it) {
+            var hay = pnorm(it.name + it.bases + it.skills + it.use + it.tip);
+            if (hay.indexOf(qn) >= 0) found.push({ src: '재료 › 흰템 스킬베이스', name: it.name, tier: it.tier });
+          });
+        }
+      }
+      var html = '<div class="pk-fallback"><strong>판별기 목록에 없는 아이템이에요.</strong><br>목록에 없거나 옵션이 복잡한 레어·매직템은 스크린샷을 찍어 시세 사이트(플레이노트·트레더리)나 커뮤니티에서 확인하세요.';
+      if (found.length) {
+        html += '<br><br><b>기존 목록에서 비슷한 항목:</b>';
+        found.slice(0, 5).forEach(function (f) {
+          html += '<span class="pk-fb-item"><b>' + escHtml(f.name) + '</b> · ' + f.src + (f.tier ? ' · ' + escHtml(f.tier) : '') + '</span>';
+        });
+        html += '<br>아래 <b>줍줍</b> 검색창이나 <b>재료 › 흰템 스킬베이스</b> 탭에서도 찾아볼 수 있어요.';
+      } else {
+        html += '<br>이름을 조금 바꿔 다시 검색해 보거나(예: 자쓰, 콜불, 그폴, 세타), 아래 <b>줍줍</b> 검색창을 이용해 주세요.';
+      }
+      html += '</div>';
+      return html;
+    }
+
+    function renderPicker() {
+      var raw = pickerQuery || '';
+      var q = pnorm(raw);
+      // 칩 활성 표시
+      function chipRow(box, list, cur) {
+        if (!box) return;
+        box.innerHTML = '';
+        list.forEach(function (c) {
+          var b = document.createElement('button');
+          b.className = 'chip' + (String(cur) === String(c.v) ? ' active' : '');
+          b.type = 'button';
+          b.textContent = c.label;
+          b.addEventListener('click', function () {
+            var key = box === pkEth ? 'eth' : (box === pkSup ? 'sup' : 'sock');
+            var same = String(pickerState[key]) === String(c.v);
+            pickerState[key] = same ? null : c.v;
+            renderPicker();
+          });
+          box.appendChild(b);
+        });
+      }
+      chipRow(pkEth, ETH_CHIPS, pickerState.eth);
+      chipRow(pkSup, SUP_CHIPS, pickerState.sup);
+      chipRow(pkSock, SOCK_CHIPS, pickerState.sock);
+      if (pkQuick) {
+        pkQuick.innerHTML = '';
+        PICKER_QUICK.forEach(function (txt) {
+          var b = document.createElement('button');
+          b.className = 'chip' + (pickerQuery === txt ? ' active' : '');
+          b.type = 'button';
+          b.textContent = txt;
+          b.addEventListener('click', function () {
+            pickerQuery = txt;
+            pkSearch.value = txt;
+            var st = parsePickQuery(txt);
+            pickerState.eth = st.eth; pickerState.sup = st.sup; pickerState.sock = st.sock;
+            renderPicker();
+          });
+          pkQuick.appendChild(b);
+        });
+      }
+      if (!q) {
+        pkRes.innerHTML = '<p class="pk-empty">아이템 이름을 입력하거나 위 <b>인기 재료</b> 버튼을 눌러 보세요. 예: <b>에테 아콘 스태프 4솟</b> · <b>모너크 3솟</b> · <b>에테 자쓰 4솟</b> · <b>다뎀</b></p>';
+        return;
+      }
+      var scored = [];
+      PICKER_ITEMS.forEach(function (e) {
+        var best = 0;
+        (e.k || []).forEach(function (key) { var k = pnorm(key); if (k && q.indexOf(k) >= 0) best = Math.max(best, k.length); });
+        if (best) scored.push({ e: e, s: best });
+      });
+      if (scored.length) {
+        var maxS = 0;
+        scored.forEach(function (x) { if (x.s > maxS) maxS = x.s; });
+        var list = scored.filter(function (x) { return x.s === maxS; }).slice(0, 4).map(function (x) { return x.e; });
+        pkRes.innerHTML = '<div class="pk-list">' + list.map(pickerCard).join('') + '</div>';
+        return;
+      }
+      pkRes.innerHTML = pickerFallback(raw);
+    }
+
+    if (pkSearch) {
+      pkSearch.addEventListener('input', function () {
+        pickerQuery = pkSearch.value || '';
+        var st = parsePickQuery(pickerQuery);
+        pickerState.eth = st.eth; pickerState.sup = st.sup; pickerState.sock = st.sock;
+        renderPicker();
+      });
+    }
+    renderPicker();
+  })();
 
 })();
 </script>
