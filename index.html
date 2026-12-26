@@ -967,6 +967,9 @@
     padding: 8px 10px;
     border-radius: 10px;
     white-space: pre;
+    -webkit-user-select: text;
+    user-select: text;
+    cursor: text;
   }
   .copy-btn {
     appearance: none;
@@ -1378,7 +1381,7 @@
         <span>인기 디아2 스킨 4종</span>
         <span class="sub">공식 원글·영상 링크만 연결</span>
       </div>
-      <p class="tip-line">스킨 파일은 여기서 재배포하지 않아요. 각 카드의 <strong>인벤 원글·유튜브 영상</strong>에서 제작자분이 배포하는 최신 파일을 받아 주세요. <strong>명령줄 복사</strong> 버튼은 맨 앞 <strong>공백 1칸</strong>까지 그대로 복사됩니다.</p>
+      <p class="tip-line">스킨 파일은 여기서 재배포하지 않아요. 각 카드의 <strong>인벤 원글·유튜브 영상</strong>에서 제작자분이 배포하는 최신 파일을 받아 주세요. <strong>명령줄 복사</strong> 버튼은 맨 앞 <strong>공백 1칸</strong>까지 그대로 복사됩니다. 버튼이 안 되는 화면에서는 명령줄을 <strong>길게 눌러</strong> 직접 복사해 주세요.</p>
       <div class="skin-list">
 
         <div class="skin-card">
@@ -3931,10 +3934,34 @@
     }
   }
   function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopy(text); });
+    var triedClipboard = false;
+    if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+      triedClipboard = true;
+      try {
+        return Promise.resolve(navigator.clipboard.writeText(text))
+          .then(function () { return true; })
+          .catch(function () { return legacyCopy(text); });
+      } catch (e) {
+        // 아래 legacyCopy 로 이어짐
+      }
     }
     return Promise.resolve(legacyCopy(text));
+  }
+  function selectCmd(btn) {
+    try {
+      const wrap = btn && btn.parentNode;
+      const code = wrap && wrap.querySelector ? wrap.querySelector('code') : null;
+      if (!code) return false;
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const sel = window.getSelection ? window.getSelection() : null;
+      if (!sel) return false;
+      sel.removeAllRanges();
+      sel.addRange(range);
+      return true;
+    } catch (e) {
+      return false;
+    }
   }
   if (document.addEventListener) {
     document.addEventListener('click', function (ev) {
@@ -3943,9 +3970,9 @@
       if (!btn) return;
       const text = btn.getAttribute('data-copy') || '';
       copyText(text).then(function (ok) {
+        const prev = btn.textContent;
         if (ok) {
           btn.classList.add('done');
-          const prev = btn.textContent;
           btn.textContent = '복사됨 ✓';
           showToast('명령줄 인수 복사 완료 — 맨 앞 공백 1칸 포함');
           setTimeout(function () {
@@ -3953,7 +3980,8 @@
             btn.textContent = prev;
           }, 1600);
         } else {
-          showToast('복사가 안 돼요 — 길게 눌러 직접 복사해 주세요');
+          const picked = selectCmd(btn);
+          showToast(picked ? '명령줄을 선택했어요 — 길게 눌러 복사를 탭해 주세요' : '명령줄을 길게 눌러 직접 복사해 주세요');
         }
       });
     });
