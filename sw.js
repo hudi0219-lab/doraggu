@@ -1,10 +1,11 @@
-/* 도라꾸 디아2 툴킷 서비스워커 — 네트워크 우선(HTML·prices.json) + 오프라인 캐시 (v6) */
-const CACHE = 'dorakku-d2r-v6';
+/* 도라꾸 디아2 툴킷 서비스워커 — 네트워크 우선(HTML·prices.json·traderie_prices.json) + 오프라인 캐시 (v7) */
+const CACHE = 'dorakku-d2r-v7';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './prices.json',
+  './traderie_prices.json',
   './favicon.svg',
   './icon-192.png',
   './icon-512.png'
@@ -63,8 +64,8 @@ self.addEventListener('fetch', (event) => {
   try { url = new URL(req.url); } catch (e) { return; }
   if (url.origin !== self.location.origin) return; // 외부(giscus·광고 등) 요청은 손대지 않음
 
-  // prices.json 은 항상 네트워크 우선 → 서버 파일이 갱신되면 새로고침만으로 최신 시세
-  if (url.pathname.endsWith('/prices.json')) {
+  // prices.json · traderie_prices.json 은 항상 네트워크 우선 → 서버 파일이 갱신되면 새로고침만으로 최신 시세
+  if (url.pathname.endsWith('/prices.json') || url.pathname.endsWith('/traderie_prices.json')) {
     event.respondWith(networkFirst(req));
     return;
   }
