@@ -1191,6 +1191,9 @@
     .tabs { grid-template-columns: repeat(10, 1fr); }
     .tabs .tab { padding: 0 2px; font-size: 12.5px; }
   }
+  @media (max-width: 479px) {
+    .comm-req-card .card-title .sub { display: none; }
+  }
   .comm-form-slot { margin: 12px 0 2px; }
   .comm-form-btn {
     width: 100%;
@@ -1919,7 +1922,7 @@
 
   <!-- TAB 10: COMMUNITY & REQUESTS (v6) -->
   <section class="panel" id="panel-comm">
-    <div class="card">
+    <div class="card comm-req-card">
       <div class="card-title">
         <span>로그인 없이 3초 기능 요청 · 의견 남기기</span>
         <span class="sub">한 줄이면 충분해요</span>
