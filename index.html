@@ -6,8 +6,8 @@
 <title>도라꾸 디아2 툴킷</title>
 
 <!-- ===== SEO ===== -->
-<meta name="description" content="도라꾸 디아2 툴킷 — 디아2 레저렉션 레더 16기 · 3.4 패치 기준 패캐·패힛 프레임, 빌드, 룬워드 80종, 재료(흰템 스킬베이스·잼드 방지), 줍줍(매직·레어·가성비), 길찾기, 속박몹, 룬 시세, 인기 스킨 4종·명령줄 복사, 추천 유튜버 9채널, 용병(1·2·3·5막) 공속·패캐 프레임, 버릴까? 말까? 3초 판별기까지 한 화면에. 설치 없이 무료, 홈 화면·바탕화면 앱처럼 설치 가능.">
-<meta name="keywords" content="디아2, 디아블로2 레저렉션, 패캐, 패힛, 프레임 계산기, 룬워드, 잼드, 줍줍, 길찾기, 속박몹, 룬 시세, 스킨, 스킨 적용법, 유튜버, 용병 공속, 용병 프레임, 판별기, 악마술사, 도라꾸">
+<meta name="description" content="도라꾸 디아2 툴킷 — 디아2 레저렉션 레더 16기 · 3.4 패치 기준 패캐·패힛 프레임, 빌드, 룬워드 80종, 재료(흰템 스킬베이스·잼드 방지), 줍줍(매직·레어·가성비), 길찾기, 속박몹, 룬 시세, 인기 스킨 4종·명령줄 복사, 추천 유튜버 9채널, 용병(1·2·3·5막) 공속·패캐 프레임, 버릴까? 말까? 3초 판별기, 기능 요청·의견 소통 게시판(소통·요청)까지 한 화면에. 설치 없이 무료, 홈 화면·바탕화면 앱처럼 설치 가능.">
+<meta name="keywords" content="디아2, 디아블로2 레저렉션, 패캐, 패힛, 프레임 계산기, 룬워드, 잼드, 줍줍, 길찾기, 속박몹, 룬 시세, 스킨, 스킨 적용법, 유튜버, 용병 공속, 용병 프레임, 판별기, 소통, 기능 요청, 게시판, 악마술사, 도라꾸">
 <meta name="author" content="도라꾸">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#101114">
@@ -22,15 +22,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="도라꾸 디아2 툴킷">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="도라꾸 디아2 툴킷 — 디아2 필수 정보 9탭 한 화면">
-<meta property="og:description" content="패캐·패힛 프레임, 빌드 16종, 룬워드 80종, 재료(흰템 스킬베이스), 줍줍, 길찾기, 속박몹, 룬 시세, 인기 스킨 4종·명령줄 인수 복사, 추천 유튜버 9채널, 용병 공속·패캐 프레임, 버릴까? 말까? 3초 판별기까지. 무료 웹 툴킷, 바탕화면·홈 화면 앱 설치 가능.">
+<meta property="og:title" content="도라꾸 디아2 툴킷 — 디아2 필수 정보 10탭 한 화면">
+<meta property="og:description" content="패캐·패힛 프레임, 빌드 16종, 룬워드 80종, 재료(흰템 스킬베이스), 줍줍, 길찾기, 속박몹, 룬 시세, 인기 스킨 4종·명령줄 인수 복사, 추천 유튜버 9채널, 용병 공속·패캐 프레임, 버릴까? 말까? 3초 판별기, 기능 요청·의견 소통 게시판까지. 무료 웹 툴킷, 바탕화면·홈 화면 앱 설치 가능.">
 <meta property="og:url" content="https://hudi0219-lab.github.io/doraggu/">
 <meta property="og:image" content="https://hudi0219-lab.github.io/doraggu/icon-512.png">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="도라꾸 디아2 툴킷">
-<meta name="twitter:description" content="디아2 필수 정보 9탭 한 화면 — 무료 웹 툴킷">
+<meta name="twitter:description" content="디아2 필수 정보 10탭 한 화면 — 무료 웹 툴킷">
 <meta name="twitter:image" content="https://hudi0219-lab.github.io/doraggu/icon-512.png">
 
 <!-- ===== PWA ===== -->
@@ -1181,13 +1181,173 @@
   .pk-fallback strong { color: var(--text); }
   .pk-fb-item { display: block; font-size: 12.5px; color: var(--quiet); padding: 3px 0; border-top: 1px dashed var(--fill); }
   .pk-fb-item b { color: var(--text); font-weight: 700; }
+
+  /* ===== v6: 소통·요청 탭 ===== */
+  @media (min-width: 720px) {
+    .tabs { grid-template-columns: repeat(5, 1fr); }
+    .tabs .tab { padding: 0 4px; font-size: 13px; }
+  }
+  @media (min-width: 960px) {
+    .tabs { grid-template-columns: repeat(10, 1fr); }
+    .tabs .tab { padding: 0 2px; font-size: 12.5px; }
+  }
+  .comm-form-slot { margin: 12px 0 2px; }
+  .comm-form-btn {
+    width: 100%;
+    min-height: 52px;
+    font-size: 15px;
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .comm-compose {
+    background: var(--fill);
+    border-radius: 16px;
+    padding: 14px 14px 12px;
+    margin-top: 12px;
+  }
+  .comm-step {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--quiet);
+    letter-spacing: -0.01em;
+    margin: 0 2px 7px;
+  }
+  .comm-compose .chips { margin-bottom: 13px; }
+  .comm-textarea {
+    width: 100%;
+    min-height: 88px;
+    padding: 11px 14px;
+    line-height: 1.5;
+    font-weight: 500;
+    resize: vertical;
+    display: block;
+  }
+  .comm-nick { margin-top: 8px; font-weight: 500; }
+  .comm-preview {
+    margin-top: 12px;
+    background: var(--card);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .comm-preview-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--quiet);
+    margin-bottom: 4px;
+  }
+  .comm-preview pre {
+    margin: 0;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    word-break: break-word;
+    -webkit-user-select: text;
+    user-select: text;
+    cursor: text;
+  }
+  .comm-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .comm-copy-btn {
+    appearance: none;
+    border: 0;
+    background: var(--key);
+    color: var(--on-key);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    min-height: 48px;
+    padding: 0 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    flex: 1 1 auto;
+    transition: transform 120ms ease-out, background-color 140ms ease-out;
+  }
+  .comm-copy-btn:active { transform: scale(.97); }
+  .comm-copy-btn.done { background: var(--ok); color: #FFFFFF; }
+  .comm-dest {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .comm-dest .comm-step { flex: 0 0 100%; margin-bottom: 0; }
+  .comm-note {
+    font-size: 12px;
+    color: var(--quiet);
+    line-height: 1.55;
+    margin: 12px 2px 0;
+  }
+  .comm-setup {
+    background: var(--warn-bg);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin: 12px 0;
+  }
+  .comm-setup-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.45;
+    margin-bottom: 6px;
+  }
+  .comm-setup-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    padding: 5px 0;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .comm-setup-k {
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    background: var(--warn);
+    color: var(--card);
+    font-size: 12px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+  }
+  .comm-setup-t { font-weight: 700; color: var(--text); }
+  .comm-setup-item.done .comm-setup-t { color: var(--quiet); }
+  .comm-setup-item.done .comm-setup-k { background: var(--ok); }
+  .comm-setup-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .comm-setup-link:active { transform: scale(.97); }
+  .comm-giscus { min-height: 120px; }
+  .comm-giscus-note {
+    font-size: 13px;
+    color: var(--quiet);
+    line-height: 1.55;
+    margin: 4px 2px 10px;
+  }
+  .comm-giscus-note a { color: var(--text); font-weight: 700; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <h1>도라꾸 디아2 툴킷</h1>
-    <div class="ver">래더 16기 · 3.4 패치 · v5</div>
+    <div class="ver">래더 16기 · 3.4 패치 · v6</div>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="도구 선택">
@@ -1200,6 +1360,7 @@
     <button class="tab" role="tab" id="tab-btn-bd" aria-selected="false" data-tab="bd">속박몹</button>
     <button class="tab" role="tab" id="tab-btn-price" aria-selected="false" data-tab="price">룬 시세</button>
     <button class="tab" role="tab" id="tab-btn-skin" aria-selected="false" data-tab="skin">스킨·유튜버</button>
+    <button class="tab" role="tab" id="tab-btn-comm" aria-selected="false" data-tab="comm">소통·요청</button>
   </nav>
 
   <!-- TAB 1: BREAKPOINTS -->
@@ -1756,13 +1917,68 @@
     </div>
   </section>
 
+  <!-- TAB 10: COMMUNITY & REQUESTS (v6) -->
+  <section class="panel" id="panel-comm">
+    <div class="card">
+      <div class="card-title">
+        <span>로그인 없이 3초 기능 요청 · 의견 남기기</span>
+        <span class="sub">한 줄이면 충분해요</span>
+      </div>
+      <p class="tip-line">툴킷에 바라는 기능, 틀린 정보·시세 제보, 아무 말이나 편하게 남겨 주세요. <strong>구분 고르고</strong> → <strong>내용 한 줄 적고</strong> → <strong>문구 복사</strong> → 댓글 창에 붙여 넣으면 끝이에요.</p>
+      <div class="comm-form-slot" id="comm-form-slot" hidden></div>
+      <div class="comm-compose">
+        <div class="comm-step">1 · 어떤 이야기인가요?</div>
+        <div class="chips wrap-chips" id="comm-kinds" role="tablist" aria-label="요청 구분"></div>
+        <div class="comm-step">2 · 내용을 적어 주세요</div>
+        <textarea class="input comm-textarea" id="comm-text" rows="3" maxlength="300" placeholder="예: 파볼 소서 패캐 표가 안 보여요 / 룬워드 한글 이름순 정렬 넣어 주세요"></textarea>
+        <input class="input comm-nick" id="comm-nick" type="text" maxlength="20" autocomplete="off" placeholder="닉네임 (선택 · 비워도 돼요)" aria-label="닉네임 (선택)">
+        <div class="comm-preview" id="comm-preview" aria-live="polite"></div>
+        <div class="comm-actions">
+          <button class="comm-copy-btn" type="button" id="comm-copy">한 줄 요청 문구 복사</button>
+        </div>
+      </div>
+      <div class="comm-dest">
+        <div class="comm-step">3 · 복사한 문구를 붙여 넣을 곳</div>
+        <a class="link-btn" href="https://youtube.com/shorts/Lc2bn9d1ueQ" target="_blank" rel="noopener noreferrer">v5 쇼츠 댓글 열기</a>
+        <a class="link-btn" href="https://youtu.be/_6QocZzXf8U" target="_blank" rel="noopener noreferrer">v3 롱폼 댓글 열기</a>
+        <a class="link-btn" href="https://github.com/hudi0219-lab/doraggu/issues/new" target="_blank" rel="noopener noreferrer">GitHub Issues 새 글</a>
+      </div>
+      <p class="comm-note">유튜브 댓글은 유튜브 로그인만 있으면 되고 GitHub 계정은 필요 없어요. 로그인 없는 구글 폼이 연결되면 이 카드 맨 위에 <strong>구글 폼 버튼</strong>이 대신 생깁니다.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>구독자 소통 게시판</span>
+        <span class="sub">GitHub Discussions · giscus</span>
+      </div>
+      <p class="tip-line">질문·정보 공유처럼 긴 이야기는 게시판에 남겨 주세요. 글을 쓰려면 GitHub 로그인이 필요해요. 게시글은 <a href="https://github.com/hudi0219-lab/doraggu/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions</a>에서도 바로 볼 수 있어요.</p>
+      <div class="comm-setup" id="comm-setup">
+        <div class="comm-setup-title">게시판 준비 상태 — 아래 둘 다 되면 댓글 창이 바로 떠요</div>
+        <div class="comm-setup-item" id="comm-setup-disc">
+          <span class="comm-setup-k">1</span>
+          <span class="comm-setup-t">GitHub Discussions 켜기</span>
+          <a class="comm-setup-link" href="https://github.com/hudi0219-lab/doraggu/settings" target="_blank" rel="noopener noreferrer">Settings에서 켜기 →</a>
+        </div>
+        <div class="comm-setup-item" id="comm-setup-app">
+          <span class="comm-setup-k">2</span>
+          <span class="comm-setup-t">giscus 앱 설치 (1클릭)</span>
+          <a class="comm-setup-link" href="https://github.com/apps/giscus" target="_blank" rel="noopener noreferrer">앱 설치 →</a>
+        </div>
+      </div>
+      <div class="comm-giscus" id="comm-giscus">
+        <p class="comm-giscus-note" id="comm-giscus-note">게시판을 불러오는 중…</p>
+      </div>
+    </div>
+  </section>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <footer>
     수치는 디아2 레저렉션 3.4 패치(래더 16기) 기준이에요.<br>
     룬 시세는 prices.json 정기 갱신 · 정확한 실시간 시세는 플레이노트·트레더리에서 확인하세요.<br>
     스킨·유튜버 정보는 2026-12-26 공식 원글·공개 채널 기준이에요.<br>
-    용병 공속·패캐 프레임은 2026-12-27 d2r.org(패치 3.4)·Amazon Basin·Warren1001 데이터 대조값이에요.
+    용병 공속·패캐 프레임은 2026-12-27 d2r.org(패치 3.4)·Amazon Basin·Warren1001 데이터 대조값이에요.<br>
+    기능 요청·오류 제보·시세 정정은 <strong>소통·요청</strong> 탭에서 받아요.
   </footer>
 </div>
 
@@ -2170,12 +2386,18 @@
     wp: document.getElementById('panel-wp'),
     bd: document.getElementById('panel-bd'),
     price: document.getElementById('panel-price'),
-    skin: document.getElementById('panel-skin')
+    skin: document.getElementById('panel-skin'),
+    comm: document.getElementById('panel-comm')
   };
   function switchTab(id) {
     tabBtns.forEach(b => b.setAttribute('aria-selected', b.dataset.tab === id ? 'true' : 'false'));
     Object.keys(panels).forEach(k => panels[k].classList.toggle('active', k === id));
     try { sessionStorage.setItem('d2r_active_tab', id); } catch (e) {}
+    try {
+      const act = document.querySelector('.tab[aria-selected="true"]');
+      if (act && act.scrollIntoView) act.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    } catch (e) {}
+    if (id === 'comm') initCommBoard(); // v6: giscus 게시판은 소통·요청 탭을 처음 열 때 불러옴
   }
   tabBtns.forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
   try {
@@ -5303,6 +5525,159 @@
     renderPicker();
   })();
 
+  // ===== v6: 소통·요청 탭 — 로그인 없는 간편 요청 작성기 + giscus 게시판 =====
+  // ▶ 구글 폼(로그인 없이 제출)이 발행되면 아래 따옴표 안에 URL 한 줄만 넣으면 카드 맨 위에 구글 폼 버튼이 자동으로 생깁니다.
+  var COMMUNITY_FORM_URL = '';
+  // ▶ GitHub Discussions를 켜고 giscus 앱을 설치한 뒤 General 카테고리 ID를 받아 아래 한 줄만 채우면 됩니다.
+  var GISCUS_CATEGORY_ID = '';
+  var GISCUS_CFG = {
+    repo: 'hudi0219-lab/doraggu',
+    repoId: 'R_kgDOWg04EQ',
+    category: 'General',
+    mapping: 'specific',
+    term: '도라꾸 디아2 툴킷 소통',
+    theme: 'preferred_color_scheme',
+    lang: 'ko'
+  };
+  var COMM_KINDS = ['기능 요청', '오류 제보', '시세·데이터 정정', '자유 의견'];
+  var commState = { kind: COMM_KINDS[0], giscusLoaded: false, setupChecked: false };
+  var commReady = false;
+
+  function commEsc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function commBuildText() {
+    var te = document.getElementById('comm-text');
+    var ne = document.getElementById('comm-nick');
+    var body = te ? String(te.value || '').replace(/\s+/g, ' ').trim() : '';
+    var nick = ne ? String(ne.value || '').replace(/\s+/g, ' ').trim().slice(0, 20) : '';
+    var t = '[도라꾸 디아2 툴킷 · ' + commState.kind + ']\n내용: ' + (body || '(여기에 내용을 적으면 자동으로 완성돼요)');
+    if (nick) t += '\n닉네임: ' + nick;
+    return t;
+  }
+  function commRenderPreview() {
+    var pe = document.getElementById('comm-preview');
+    if (!pe) return;
+    pe.innerHTML = '<div class="comm-preview-label">이렇게 복사돼요</div><pre>' + commEsc(commBuildText()) + '</pre>';
+  }
+  function commRenderKinds() {
+    var box = document.getElementById('comm-kinds');
+    if (!box) return;
+    box.innerHTML = '';
+    COMM_KINDS.forEach(function (k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (k === commState.kind ? ' active' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', k === commState.kind ? 'true' : 'false');
+      b.textContent = k;
+      b.addEventListener('click', function () {
+        commState.kind = k;
+        commRenderKinds();
+        commRenderPreview();
+      });
+      box.appendChild(b);
+    });
+  }
+  function commRenderForm() {
+    var slot = document.getElementById('comm-form-slot');
+    if (!slot) return;
+    if (!COMMUNITY_FORM_URL) { slot.hidden = true; slot.innerHTML = ''; return; }
+    slot.hidden = false;
+    slot.innerHTML = '<a class="link-btn comm-form-btn" href="' + commEsc(COMMUNITY_FORM_URL) + '" target="_blank" rel="noopener noreferrer">구글 폼으로 요청 남기기 · 로그인 없이 제출</a>';
+  }
+  function commLoadGiscus() {
+    if (commState.giscusLoaded) return;
+    var host = document.getElementById('comm-giscus');
+    if (!host) return;
+    commState.giscusLoaded = true;
+    var note = document.getElementById('comm-giscus-note');
+    var s = document.createElement('script');
+    s.src = 'https://giscus.app/client.js';
+    s.async = true;
+    s.setAttribute('data-repo', GISCUS_CFG.repo);
+    s.setAttribute('data-repo-id', GISCUS_CFG.repoId);
+    s.setAttribute('data-category', GISCUS_CFG.category);
+    if (GISCUS_CATEGORY_ID) s.setAttribute('data-category-id', GISCUS_CATEGORY_ID);
+    s.setAttribute('data-mapping', GISCUS_CFG.mapping);
+    s.setAttribute('data-term', GISCUS_CFG.term);
+    s.setAttribute('data-strict', '0');
+    s.setAttribute('data-reactions-enabled', '1');
+    s.setAttribute('data-emit-metadata', '0');
+    s.setAttribute('data-input-position', 'top');
+    s.setAttribute('data-theme', GISCUS_CFG.theme);
+    s.setAttribute('data-lang', GISCUS_CFG.lang);
+    s.setAttribute('data-loading', 'lazy');
+    s.crossOrigin = 'anonymous';
+    s.onload = function () {
+      if (note) note.style.display = 'none';
+    };
+    s.onerror = function () {
+      commState.giscusLoaded = false;
+      if (note) {
+        note.style.display = '';
+        note.innerHTML = '게시판 위젯을 불러오지 못했어요(오프라인 화면이거나 네트워크가 막힌 경우). <a href="https://github.com/hudi0219-lab/doraggu/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions에서 직접 열기</a>';
+      }
+    };
+    host.appendChild(s);
+  }
+  function commCheckDiscussions() {
+    var item = document.getElementById('comm-setup-disc');
+    if (!item || typeof fetch !== 'function') return;
+    try {
+      fetch('https://api.github.com/repos/hudi0219-lab/doraggu', { headers: { 'Accept': 'application/vnd.github+json' } })
+        .then(function (r) { return r && r.ok ? r.json() : null; })
+        .then(function (j) {
+          if (j && j.has_discussions) {
+            item.classList.add('done');
+            item.innerHTML = '<span class="comm-setup-k">1</span><span class="comm-setup-t">GitHub Discussions 켜짐 ✓</span>';
+          }
+        })
+        .catch(function () {});
+    } catch (e) {}
+  }
+  function initCommBoard() {
+    if (!commReady) return;
+    commLoadGiscus();
+    if (!commState.setupChecked) {
+      commState.setupChecked = true;
+      commCheckDiscussions();
+    }
+  }
+  (function commBind() {
+    commRenderKinds();
+    commRenderPreview();
+    commRenderForm();
+    var te = document.getElementById('comm-text');
+    var ne = document.getElementById('comm-nick');
+    if (te) te.addEventListener('input', commRenderPreview);
+    if (ne) ne.addEventListener('input', commRenderPreview);
+    var cb = document.getElementById('comm-copy');
+    if (cb) cb.addEventListener('click', function () {
+      var te2 = document.getElementById('comm-text');
+      var body = te2 ? String(te2.value || '').trim() : '';
+      if (!body) {
+        showToast('내용을 먼저 한 줄 적어 주세요');
+        if (te2 && te2.focus) te2.focus();
+        return;
+      }
+      copyText(commBuildText()).then(function (ok) {
+        if (ok) {
+          cb.classList.add('done');
+          cb.textContent = '복사됨 ✓';
+          showToast('요청 문구를 복사했어요 — 유튜브 댓글에 붙여 넣어 주세요');
+          setTimeout(function () { cb.classList.remove('done'); cb.textContent = '한 줄 요청 문구 복사'; }, 1600);
+        } else {
+          showToast('문구를 길게 눌러 직접 복사해 주세요');
+        }
+      });
+    });
+    commReady = true;
+  })();
+  try {
+    if (panels.comm && panels.comm.classList.contains('active')) initCommBoard();
+  } catch (e) {}
+
 })();
 </script>
 <script>
@@ -5312,7 +5687,9 @@
     var https = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
     if (!https) return;
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('./sw.js').catch(function (err) {
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(function (reg) {
+        if (reg && reg.update) reg.update();
+      }).catch(function (err) {
         console.warn('서비스워커 등록 실패:', err);
       });
     });
