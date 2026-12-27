@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-27T17:52:53+09:00",
-  "updatedLabel": "2026-12-27 17:52 KST",
+  "updatedAt": "2026-12-27T21:10:57+09:00",
+  "updatedLabel": "2026-12-27 21:10 KST",
   "season": "래더 16기 · PC · Softcore · Ladder · Reign of the Warlock",
   "filters": {
     "platform": "PC",
@@ -14,7 +14,7 @@
     "recentWindowDays": 7,
     "minRecentSamples": 8,
     "rateSource": "prices.json",
-    "pricesUpdatedAt": "2026-12-27T09:06:00+09:00",
+    "pricesUpdatedAt": "2026-12-27T21:06:00+09:00",
     "fallbackRunes": [
       "El",
       "Eld",
@@ -67,13 +67,13 @@
       "flabel": "",
       "link": "https://traderie.com/diablo2resurrected/product/harlequin-crest?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
       "recentLink": "https://traderie.com/diablo2resurrected/product/harlequin-crest/recent?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
-      "observedAt": "2026-12-27T17:52:53+09:00",
+      "observedAt": "2026-12-27T21:10:57+09:00",
       "confirmed": true,
       "basis": "recent_trade",
       "basisLabel": "최근 실거래",
       "samples": {
-        "recent": 29,
-        "ask": 38
+        "recent": 31,
+        "ask": 39
       },
       "rep": {
         "label": "1 Mal",
@@ -81,16 +81,16 @@
           {
             "r": "Mal",
             "q": 1,
-            "p": 110
+            "p": 100
           }
         ],
-        "p": 110
+        "p": 100
       },
       "low": {
-        "label": "1 Um",
+        "label": "1 Pul",
         "parts": [
           {
-            "r": "Um",
+            "r": "Pul",
             "q": 1,
             "p": 100
           }
@@ -98,26 +98,21 @@
         "p": 100
       },
       "high": {
-        "label": "1 Pul + 1 Um",
+        "label": "1 Ist",
         "parts": [
           {
-            "r": "Pul",
+            "r": "Ist",
             "q": 1,
-            "p": 100
-          },
-          {
-            "r": "Um",
-            "q": 1,
-            "p": 100
+            "p": 170
           }
         ],
-        "p": 200
+        "p": 170
       },
       "pMin": 0.02,
-      "pMax": 330,
-      "pMedian": 110,
-      "tradeCount": 29,
-      "lastTradeAt": "2026-12-27T07:58:27.255Z"
+      "pMax": 300,
+      "pMedian": 100,
+      "tradeCount": 31,
+      "lastTradeAt": "2026-12-27T11:17:54.077Z"
     },
     {
       "key": "arach",
@@ -129,13 +124,13 @@
       "flabel": "",
       "link": "https://traderie.com/diablo2resurrected/product/arachnid-mesh?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
       "recentLink": "https://traderie.com/diablo2resurrected/product/arachnid-mesh/recent?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
-      "observedAt": "2026-12-27T17:52:53+09:00",
+      "observedAt": "2026-12-27T21:10:57+09:00",
       "confirmed": true,
       "basis": "recent_trade",
       "basisLabel": "최근 실거래",
       "samples": {
-        "recent": 46,
-        "ask": 41
+        "recent": 45,
+        "ask": 36
       },
       "rep": {
         "label": "1 Ist",
@@ -143,10 +138,10 @@
           {
             "r": "Ist",
             "q": 1,
-            "p": 220
+            "p": 170
           }
         ],
-        "p": 220
+        "p": 170
       },
       "low": {
         "label": "1 Ist",
@@ -154,10 +149,10 @@
           {
             "r": "Ist",
             "q": 1,
-            "p": 220
+            "p": 170
           }
         ],
-        "p": 220
+        "p": 170
       },
       "high": {
         "label": "1 Ist + 1 Mal",
@@ -165,21 +160,21 @@
           {
             "r": "Ist",
             "q": 1,
-            "p": 220
+            "p": 170
           },
           {
             "r": "Mal",
             "q": 1,
-            "p": 110
+            "p": 100
           }
         ],
-        "p": 330
+        "p": 270
       },
-      "pMin": 110,
-      "pMax": 1450,
-      "pMedian": 220,
-      "tradeCount": 46,
-      "lastTradeAt": "2026-12-27T08:47:39.668Z"
+      "pMin": 100,
+      "pMax": 1000,
+      "pMedian": 170,
+      "tradeCount": 45,
+      "lastTradeAt": "2026-12-27T11:57:22.979Z"
     },
     {
       "key": "griffon",
@@ -191,13 +186,13 @@
       "flabel": "",
       "link": "https://traderie.com/diablo2resurrected/product/griffons-eye?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
       "recentLink": "https://traderie.com/diablo2resurrected/product/griffons-eye/recent?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
-      "observedAt": "2026-12-27T17:52:53+09:00",
+      "observedAt": "2026-12-27T21:10:57+09:00",
       "confirmed": true,
       "basis": "recent_trade",
       "basisLabel": "최근 실거래",
       "samples": {
-        "recent": 47,
-        "ask": 37
+        "recent": 48,
+        "ask": 50
       },
       "rep": {
         "label": "1 Ohm",
@@ -205,10 +200,10 @@
           {
             "r": "Ohm",
             "q": 1,
-            "p": 650
+            "p": 600
           }
         ],
-        "p": 650
+        "p": 600
       },
       "low": {
         "label": "1 Vex",
@@ -216,37 +211,27 @@
           {
             "r": "Vex",
             "q": 1,
-            "p": 360
+            "p": 290
           }
         ],
-        "p": 360
+        "p": 290
       },
       "high": {
-        "label": "1 Lo + 1 Ohm + 1 Vex",
+        "label": "1 Lo",
         "parts": [
           {
             "r": "Lo",
             "q": 1,
             "p": 1000
-          },
-          {
-            "r": "Ohm",
-            "q": 1,
-            "p": 650
-          },
-          {
-            "r": "Vex",
-            "q": 1,
-            "p": 360
           }
         ],
-        "p": 2010
+        "p": 1000
       },
       "pMin": 100,
-      "pMax": 15740,
-      "pMedian": 650,
-      "tradeCount": 47,
-      "lastTradeAt": "2026-12-27T08:51:26.001Z"
+      "pMax": 555000,
+      "pMedian": 600,
+      "tradeCount": 48,
+      "lastTradeAt": "2026-12-27T12:06:48.950Z"
     },
     {
       "key": "vipermagi",
@@ -258,30 +243,35 @@
       "flabel": "",
       "link": "https://traderie.com/diablo2resurrected/product/skin-of-the-vipermagi?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
       "recentLink": "https://traderie.com/diablo2resurrected/product/skin-of-the-vipermagi/recent?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
-      "observedAt": "2026-12-27T17:52:53+09:00",
+      "observedAt": "2026-12-27T21:10:57+09:00",
       "confirmed": true,
       "basis": "recent_trade",
       "basisLabel": "최근 실거래",
       "samples": {
-        "recent": 28,
-        "ask": 40
+        "recent": 30,
+        "ask": 37
       },
       "rep": {
-        "label": "1 Ist",
+        "label": "1 Mal + 1 Um",
         "parts": [
           {
-            "r": "Ist",
+            "r": "Mal",
             "q": 1,
-            "p": 220
-          }
-        ],
-        "p": 220
-      },
-      "low": {
-        "label": "1 Um",
-        "parts": [
+            "p": 100
+          },
           {
             "r": "Um",
+            "q": 1,
+            "p": 100
+          }
+        ],
+        "p": 200
+      },
+      "low": {
+        "label": "1 Pul",
+        "parts": [
+          {
+            "r": "Pul",
             "q": 1,
             "p": 100
           }
@@ -289,21 +279,26 @@
         "p": 100
       },
       "high": {
-        "label": "1 Vex",
+        "label": "1 Vex + 2 Ist",
         "parts": [
+          {
+            "r": "Ist",
+            "q": 2,
+            "p": 170
+          },
           {
             "r": "Vex",
             "q": 1,
-            "p": 360
+            "p": 290
           }
         ],
-        "p": 360
+        "p": 630
       },
-      "pMin": 0.01,
-      "pMax": 1230,
-      "pMedian": 220,
-      "tradeCount": 28,
-      "lastTradeAt": "2026-12-27T07:48:52.133Z"
+      "pMin": 100,
+      "pMax": 3390,
+      "pMedian": 200,
+      "tradeCount": 30,
+      "lastTradeAt": "2026-12-27T11:55:04.474Z"
     },
     {
       "key": "soj",
@@ -315,24 +310,24 @@
       "flabel": "",
       "link": "https://traderie.com/diablo2resurrected/product/the-stone-of-jordan?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
       "recentLink": "https://traderie.com/diablo2resurrected/product/the-stone-of-jordan/recent?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
-      "observedAt": "2026-12-27T17:52:53+09:00",
+      "observedAt": "2026-12-27T21:10:57+09:00",
       "confirmed": true,
       "basis": "recent_trade",
       "basisLabel": "최근 실거래",
       "samples": {
         "recent": 37,
-        "ask": 26
+        "ask": 37
       },
       "rep": {
-        "label": "3 Ist",
+        "label": "1 Ohm",
         "parts": [
           {
-            "r": "Ist",
-            "q": 3,
-            "p": 220
+            "r": "Ohm",
+            "q": 1,
+            "p": 600
           }
         ],
-        "p": 660
+        "p": 600
       },
       "low": {
         "label": "1 Ohm",
@@ -340,32 +335,32 @@
           {
             "r": "Ohm",
             "q": 1,
-            "p": 650
+            "p": 600
           }
         ],
-        "p": 650
+        "p": 600
       },
       "high": {
-        "label": "1 Ohm + 4 Ist",
+        "label": "1 Ohm + 2 Vex",
         "parts": [
-          {
-            "r": "Ist",
-            "q": 4,
-            "p": 220
-          },
           {
             "r": "Ohm",
             "q": 1,
-            "p": 650
+            "p": 600
+          },
+          {
+            "r": "Vex",
+            "q": 2,
+            "p": 290
           }
         ],
-        "p": 1530
+        "p": 1180
       },
       "pMin": 100,
-      "pMax": 2250,
-      "pMedian": 660,
+      "pMax": 1890,
+      "pMedian": 600,
       "tradeCount": 37,
-      "lastTradeAt": "2026-12-27T08:52:52.574Z"
+      "lastTradeAt": "2026-12-27T11:26:08.941Z"
     },
     {
       "key": "mara",
@@ -377,13 +372,13 @@
       "flabel": "",
       "link": "https://traderie.com/diablo2resurrected/product/maras-kaleidoscope?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
       "recentLink": "https://traderie.com/diablo2resurrected/product/maras-kaleidoscope/recent?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
-      "observedAt": "2026-12-27T17:52:53+09:00",
+      "observedAt": "2026-12-27T21:10:57+09:00",
       "confirmed": true,
       "basis": "recent_trade",
       "basisLabel": "최근 실거래",
       "samples": {
-        "recent": 47,
-        "ask": 39
+        "recent": 48,
+        "ask": 47
       },
       "rep": {
         "label": "1 Vex",
@@ -391,10 +386,10 @@
           {
             "r": "Vex",
             "q": 1,
-            "p": 360
+            "p": 290
           }
         ],
-        "p": 360
+        "p": 290
       },
       "low": {
         "label": "1 Ist",
@@ -402,27 +397,32 @@
           {
             "r": "Ist",
             "q": 1,
-            "p": 220
+            "p": 170
           }
         ],
-        "p": 220
+        "p": 170
       },
       "high": {
-        "label": "1 Ohm",
+        "label": "1 Vex + 2 Ist",
         "parts": [
           {
-            "r": "Ohm",
+            "r": "Ist",
+            "q": 2,
+            "p": 170
+          },
+          {
+            "r": "Vex",
             "q": 1,
-            "p": 650
+            "p": 290
           }
         ],
-        "p": 650
+        "p": 630
       },
-      "pMin": 110,
-      "pMax": 11520,
-      "pMedian": 360,
-      "tradeCount": 47,
-      "lastTradeAt": "2026-12-27T08:49:31.577Z"
+      "pMin": 100,
+      "pMax": 5090,
+      "pMedian": 290,
+      "tradeCount": 48,
+      "lastTradeAt": "2026-12-27T11:51:07.531Z"
     },
     {
       "key": "wt",
@@ -434,13 +434,13 @@
       "flabel": "",
       "link": "https://traderie.com/diablo2resurrected/product/war-traveler?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
       "recentLink": "https://traderie.com/diablo2resurrected/product/war-traveler/recent?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
-      "observedAt": "2026-12-27T17:52:53+09:00",
+      "observedAt": "2026-12-27T21:10:57+09:00",
       "confirmed": true,
       "basis": "recent_trade",
       "basisLabel": "최근 실거래",
       "samples": {
-        "recent": 43,
-        "ask": 40
+        "recent": 46,
+        "ask": 36
       },
       "rep": {
         "label": "1 Ist",
@@ -448,10 +448,10 @@
           {
             "r": "Ist",
             "q": 1,
-            "p": 220
+            "p": 170
           }
         ],
-        "p": 220
+        "p": 170
       },
       "low": {
         "label": "1 Gul",
@@ -459,27 +459,27 @@
           {
             "r": "Gul",
             "q": 1,
-            "p": 200
+            "p": 160
           }
         ],
-        "p": 200
+        "p": 160
       },
       "high": {
-        "label": "1 Ohm",
+        "label": "1 Vex",
         "parts": [
           {
-            "r": "Ohm",
+            "r": "Vex",
             "q": 1,
-            "p": 650
+            "p": 290
           }
         ],
-        "p": 650
+        "p": 290
       },
       "pMin": 0.01,
-      "pMax": 7870,
-      "pMedian": 220,
-      "tradeCount": 43,
-      "lastTradeAt": "2026-12-27T08:20:09.284Z"
+      "pMax": 6700,
+      "pMedian": 170,
+      "tradeCount": 46,
+      "lastTradeAt": "2026-12-27T11:50:32.917Z"
     },
     {
       "key": "enigma",
@@ -491,13 +491,13 @@
       "flabel": "",
       "link": "https://traderie.com/diablo2resurrected/product/enigma?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
       "recentLink": "https://traderie.com/diablo2resurrected/product/enigma/recent?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
-      "observedAt": "2026-12-27T17:52:53+09:00",
+      "observedAt": "2026-12-27T21:10:57+09:00",
       "confirmed": true,
       "basis": "recent_trade",
       "basisLabel": "최근 실거래",
       "samples": {
-        "recent": 40,
-        "ask": 36
+        "recent": 39,
+        "ask": 40
       },
       "rep": {
         "label": "1 Jah + 2 Ber",
@@ -505,15 +505,15 @@
           {
             "r": "Ber",
             "q": 2,
-            "p": 3390
+            "p": 3000
           },
           {
             "r": "Jah",
             "q": 1,
-            "p": 4480
+            "p": 3700
           }
         ],
-        "p": 11260
+        "p": 9700
       },
       "low": {
         "label": "1 Jah + 1 Ber",
@@ -521,37 +521,42 @@
           {
             "r": "Jah",
             "q": 1,
-            "p": 4480
+            "p": 3700
           },
           {
             "r": "Ber",
             "q": 1,
-            "p": 3390
+            "p": 3000
           }
         ],
-        "p": 7870
+        "p": 6700
       },
       "high": {
-        "label": "3 Jah + 3 Ber",
+        "label": "2 Jah + 3 Ber + 1 Zod",
         "parts": [
-          {
-            "r": "Jah",
-            "q": 3,
-            "p": 4480
-          },
           {
             "r": "Ber",
             "q": 3,
-            "p": 3390
+            "p": 3000
+          },
+          {
+            "r": "Jah",
+            "q": 2,
+            "p": 3700
+          },
+          {
+            "r": "Zod",
+            "q": 1,
+            "p": 2900
           }
         ],
-        "p": 23610
+        "p": 19300
       },
-      "pMin": 5610,
-      "pMax": 107520,
-      "pMedian": 11260,
-      "tradeCount": 40,
-      "lastTradeAt": "2026-12-27T05:28:46.689Z"
+      "pMin": 4960,
+      "pMax": 88800,
+      "pMedian": 9700,
+      "tradeCount": 39,
+      "lastTradeAt": "2026-12-27T11:08:06.678Z"
     },
     {
       "key": "infinity",
@@ -563,67 +568,62 @@
       "flabel": "",
       "link": "https://traderie.com/diablo2resurrected/product/infinity?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
       "recentLink": "https://traderie.com/diablo2resurrected/product/infinity/recent?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
-      "observedAt": "2026-12-27T17:52:53+09:00",
+      "observedAt": "2026-12-27T21:10:57+09:00",
       "confirmed": true,
       "basis": "recent_trade",
       "basisLabel": "최근 실거래",
       "samples": {
-        "recent": 34,
-        "ask": 33
+        "recent": 35,
+        "ask": 30
       },
       "rep": {
-        "label": "2 Ber + 1 Ohm",
-        "parts": [
-          {
-            "r": "Ber",
-            "q": 2,
-            "p": 3390
-          },
-          {
-            "r": "Ohm",
-            "q": 1,
-            "p": 650
-          }
-        ],
-        "p": 7430
-      },
-      "low": {
         "label": "2 Ber",
         "parts": [
           {
             "r": "Ber",
             "q": 2,
-            "p": 3390
+            "p": 3000
           }
         ],
-        "p": 6780
+        "p": 6000
       },
-      "high": {
-        "label": "1 Jah + 2 Ber + 1 Lo",
+      "low": {
+        "label": "1 Ber + 1 Sur",
         "parts": [
           {
             "r": "Ber",
-            "q": 2,
-            "p": 3390
+            "q": 1,
+            "p": 3000
           },
           {
-            "r": "Jah",
+            "r": "Sur",
             "q": 1,
-            "p": 4480
-          },
-          {
-            "r": "Lo",
-            "q": 1,
-            "p": 1000
+            "p": 1790
           }
         ],
-        "p": 12260
+        "p": 4790
       },
-      "pMin": 4480,
-      "pMax": 42740,
-      "pMedian": 7430,
-      "tradeCount": 34,
-      "lastTradeAt": "2026-12-27T08:32:15.869Z"
+      "high": {
+        "label": "2 Jah + 1 Ber",
+        "parts": [
+          {
+            "r": "Jah",
+            "q": 2,
+            "p": 3700
+          },
+          {
+            "r": "Ber",
+            "q": 1,
+            "p": 3000
+          }
+        ],
+        "p": 10400
+      },
+      "pMin": 3600,
+      "pMax": 36500,
+      "pMedian": 6000,
+      "tradeCount": 35,
+      "lastTradeAt": "2026-12-27T11:44:59.228Z"
     },
     {
       "key": "cta",
@@ -635,62 +635,62 @@
       "flabel": "",
       "link": "https://traderie.com/diablo2resurrected/product/call-to-arms?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
       "recentLink": "https://traderie.com/diablo2resurrected/product/call-to-arms/recent?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
-      "observedAt": "2026-12-27T17:52:53+09:00",
+      "observedAt": "2026-12-27T21:10:57+09:00",
       "confirmed": true,
       "basis": "recent_trade",
       "basisLabel": "최근 실거래",
       "samples": {
-        "recent": 42,
-        "ask": 44
+        "recent": 43,
+        "ask": 43
       },
       "rep": {
-        "label": "1 Ohm + 2 Vex",
+        "label": "1 Ber",
         "parts": [
           {
-            "r": "Vex",
-            "q": 2,
-            "p": 360
-          },
+            "r": "Ber",
+            "q": 1,
+            "p": 3000
+          }
+        ],
+        "p": 3000
+      },
+      "low": {
+        "label": "1 Ohm + 1 Vex",
+        "parts": [
           {
             "r": "Ohm",
             "q": 1,
-            "p": 650
-          }
-        ],
-        "p": 1370
-      },
-      "low": {
-        "label": "1 Ist + 4 Mal",
-        "parts": [
-          {
-            "r": "Mal",
-            "q": 4,
-            "p": 110
+            "p": 600
           },
           {
-            "r": "Ist",
+            "r": "Vex",
             "q": 1,
-            "p": 220
+            "p": 290
           }
         ],
-        "p": 660
+        "p": 890
       },
       "high": {
-        "label": "1 Jah",
+        "label": "1 Jah + 1 Ber",
         "parts": [
           {
             "r": "Jah",
             "q": 1,
-            "p": 4480
+            "p": 3700
+          },
+          {
+            "r": "Ber",
+            "q": 1,
+            "p": 3000
           }
         ],
-        "p": 4480
+        "p": 6700
       },
-      "pMin": 220,
-      "pMax": 13440,
-      "pMedian": 1370,
-      "tradeCount": 42,
-      "lastTradeAt": "2026-12-27T08:45:46.241Z"
+      "pMin": 270,
+      "pMax": 22200,
+      "pMedian": 3000,
+      "tradeCount": 43,
+      "lastTradeAt": "2026-12-27T11:46:33.240Z"
     },
     {
       "key": "grief",
@@ -702,13 +702,13 @@
       "flabel": "",
       "link": "https://traderie.com/diablo2resurrected/product/grief?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
       "recentLink": "https://traderie.com/diablo2resurrected/product/grief/recent?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
-      "observedAt": "2026-12-27T17:52:53+09:00",
+      "observedAt": "2026-12-27T21:10:57+09:00",
       "confirmed": true,
       "basis": "recent_trade",
       "basisLabel": "최근 실거래",
       "samples": {
         "recent": 44,
-        "ask": 39
+        "ask": 36
       },
       "rep": {
         "label": "1 Ber",
@@ -716,10 +716,10 @@
           {
             "r": "Ber",
             "q": 1,
-            "p": 3390
+            "p": 3000
           }
         ],
-        "p": 3390
+        "p": 3000
       },
       "low": {
         "label": "1 Lo",
@@ -733,31 +733,21 @@
         "p": 1000
       },
       "high": {
-        "label": "1 Jah + 1 Ber + 1 Vex",
+        "label": "2 Jah",
         "parts": [
           {
             "r": "Jah",
-            "q": 1,
-            "p": 4480
-          },
-          {
-            "r": "Ber",
-            "q": 1,
-            "p": 3390
-          },
-          {
-            "r": "Vex",
-            "q": 1,
-            "p": 360
+            "q": 2,
+            "p": 3700
           }
         ],
-        "p": 8230
+        "p": 7400
       },
-      "pMin": 650,
-      "pMax": 40680,
-      "pMedian": 3390,
+      "pMin": 600,
+      "pMax": 185000,
+      "pMedian": 3000,
       "tradeCount": 44,
-      "lastTradeAt": "2026-12-27T08:26:41.757Z"
+      "lastTradeAt": "2026-12-27T10:17:21.921Z"
     },
     {
       "key": "fortitude",
@@ -769,29 +759,29 @@
       "flabel": "",
       "link": "https://traderie.com/diablo2resurrected/product/fortitude?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
       "recentLink": "https://traderie.com/diablo2resurrected/product/fortitude/recent?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
-      "observedAt": "2026-12-27T17:52:53+09:00",
+      "observedAt": "2026-12-27T21:10:57+09:00",
       "confirmed": true,
       "basis": "recent_trade",
       "basisLabel": "최근 실거래",
       "samples": {
-        "recent": 37,
-        "ask": 29
+        "recent": 39,
+        "ask": 32
       },
       "rep": {
-        "label": "3 Ohm + 2 Vex",
+        "label": "1 Sur + 1 Lo",
         "parts": [
           {
-            "r": "Ohm",
-            "q": 3,
-            "p": 650
+            "r": "Sur",
+            "q": 1,
+            "p": 1790
           },
           {
-            "r": "Vex",
-            "q": 2,
-            "p": 360
+            "r": "Lo",
+            "q": 1,
+            "p": 1000
           }
         ],
-        "p": 2670
+        "p": 2790
       },
       "low": {
         "label": "1 Lo + 1 Ohm",
@@ -804,10 +794,10 @@
           {
             "r": "Ohm",
             "q": 1,
-            "p": 650
+            "p": 600
           }
         ],
-        "p": 1650
+        "p": 1600
       },
       "high": {
         "label": "1 Jah + 1 Ber",
@@ -815,21 +805,21 @@
           {
             "r": "Jah",
             "q": 1,
-            "p": 4480
+            "p": 3700
           },
           {
             "r": "Ber",
             "q": 1,
-            "p": 3390
+            "p": 3000
           }
         ],
-        "p": 7870
+        "p": 6700
       },
-      "pMin": 650,
-      "pMax": 20920,
-      "pMedian": 2670,
-      "tradeCount": 37,
-      "lastTradeAt": "2026-12-26T21:39:31.696Z"
+      "pMin": 600,
+      "pMax": 17590,
+      "pMedian": 2790,
+      "tradeCount": 39,
+      "lastTradeAt": "2026-12-27T11:06:46.171Z"
     },
     {
       "key": "monarch4",
@@ -841,19 +831,19 @@
       "flabel": "4소켓",
       "link": "https://traderie.com/diablo2resurrected/product/monarch?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock&prop_402Min=4&prop_402Max=4",
       "recentLink": "https://traderie.com/diablo2resurrected/product/monarch/recent?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock&prop_402Min=4&prop_402Max=4",
-      "observedAt": "2026-12-27T17:52:53+09:00",
+      "observedAt": "2026-12-27T21:10:57+09:00",
       "confirmed": true,
       "basis": "recent_trade",
       "basisLabel": "최근 실거래",
       "samples": {
-        "recent": 29,
-        "ask": 41
+        "recent": 37,
+        "ask": 39
       },
       "rep": {
-        "label": "1 Ko",
+        "label": "1 Um",
         "parts": [
           {
-            "r": "Ko",
+            "r": "Um",
             "q": 1,
             "p": 100
           }
@@ -861,10 +851,10 @@
         "p": 100
       },
       "low": {
-        "label": "1 Um",
+        "label": "1 Pul",
         "parts": [
           {
-            "r": "Um",
+            "r": "Pul",
             "q": 1,
             "p": 100
           }
@@ -877,16 +867,16 @@
           {
             "r": "Ist",
             "q": 1,
-            "p": 220
+            "p": 170
           }
         ],
-        "p": 220
+        "p": 170
       },
       "pMin": 0.02,
-      "pMax": 101700,
+      "pMax": 90000,
       "pMedian": 100,
-      "tradeCount": 29,
-      "lastTradeAt": "2026-12-27T07:57:34.385Z"
+      "tradeCount": 37,
+      "lastTradeAt": "2026-12-27T10:44:17.573Z"
     },
     {
       "key": "ethgt4",
@@ -898,7 +888,7 @@
       "flabel": "에테 4소켓",
       "link": "https://traderie.com/diablo2resurrected/product/giant-thresher?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock&prop_402Min=4&prop_402Max=4&prop_Ethereal=true",
       "recentLink": "https://traderie.com/diablo2resurrected/product/giant-thresher/recent?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock&prop_402Min=4&prop_402Max=4&prop_Ethereal=true",
-      "observedAt": "2026-12-27T17:52:53+09:00",
+      "observedAt": "2026-12-27T21:10:57+09:00",
       "confirmed": true,
       "basis": "recent_trade",
       "basisLabel": "최근 실거래",
@@ -934,7 +924,7 @@
           {
             "r": "Ohm",
             "q": 2,
-            "p": 650
+            "p": 600
           },
           {
             "r": "Lo",
@@ -942,13 +932,13 @@
             "p": 1000
           }
         ],
-        "p": 2300
+        "p": 2200
       },
-      "pMin": 650,
-      "pMax": 7600,
+      "pMin": 600,
+      "pMax": 6290,
       "pMedian": 1000,
       "tradeCount": 49,
-      "lastTradeAt": "2026-12-27T08:45:55.609Z"
+      "lastTradeAt": "2026-12-27T09:22:23.885Z"
     },
     {
       "key": "ap3",
@@ -960,12 +950,12 @@
       "flabel": "3소켓",
       "link": "https://traderie.com/diablo2resurrected/product/archon-plate?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock&prop_402Min=3&prop_402Max=3",
       "recentLink": "https://traderie.com/diablo2resurrected/product/archon-plate/recent?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock&prop_402Min=3&prop_402Max=3",
-      "observedAt": "2026-12-27T17:52:53+09:00",
+      "observedAt": "2026-12-27T21:10:57+09:00",
       "confirmed": true,
       "basis": "recent_trade",
       "basisLabel": "최근 실거래",
       "samples": {
-        "recent": 45,
+        "recent": 47,
         "ask": 37
       },
       "rep": {
@@ -974,10 +964,10 @@
           {
             "r": "Ist",
             "q": 1,
-            "p": 220
+            "p": 170
           }
         ],
-        "p": 220
+        "p": 170
       },
       "low": {
         "label": "1 Mal",
@@ -985,32 +975,27 @@
           {
             "r": "Mal",
             "q": 1,
-            "p": 110
+            "p": 100
           }
         ],
-        "p": 110
+        "p": 100
       },
       "high": {
-        "label": "1 Vex + 2 Ist",
+        "label": "2 Ist",
         "parts": [
           {
             "r": "Ist",
             "q": 2,
-            "p": 220
-          },
-          {
-            "r": "Vex",
-            "q": 1,
-            "p": 360
+            "p": 170
           }
         ],
-        "p": 800
+        "p": 340
       },
       "pMin": 0.01,
-      "pMax": 7870,
-      "pMedian": 220,
-      "tradeCount": 45,
-      "lastTradeAt": "2026-12-27T08:32:56.826Z"
+      "pMax": 6700,
+      "pMedian": 170,
+      "tradeCount": 47,
+      "lastTradeAt": "2026-12-27T11:58:34.076Z"
     },
     {
       "key": "torch",
@@ -1022,52 +1007,62 @@
       "flabel": "",
       "link": "https://traderie.com/diablo2resurrected/product/hellfire-torch?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
       "recentLink": "https://traderie.com/diablo2resurrected/product/hellfire-torch/recent?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
-      "observedAt": "2026-12-27T17:52:53+09:00",
+      "observedAt": "2026-12-27T21:10:57+09:00",
       "confirmed": true,
       "basis": "recent_trade",
       "basisLabel": "최근 실거래",
       "samples": {
-        "recent": 39,
-        "ask": 46
+        "recent": 47,
+        "ask": 37
       },
       "rep": {
-        "label": "4 Ist",
-        "parts": [
-          {
-            "r": "Ist",
-            "q": 4,
-            "p": 220
-          }
-        ],
-        "p": 880
-      },
-      "low": {
-        "label": "1 Ohm",
+        "label": "1 Ohm + 1 Vex",
         "parts": [
           {
             "r": "Ohm",
             "q": 1,
-            "p": 650
+            "p": 600
+          },
+          {
+            "r": "Vex",
+            "q": 1,
+            "p": 290
           }
         ],
-        "p": 650
+        "p": 890
       },
-      "high": {
-        "label": "1 Sur",
+      "low": {
+        "label": "1 Vex + 1 Ist",
         "parts": [
           {
-            "r": "Sur",
+            "r": "Vex",
             "q": 1,
-            "p": 2000
+            "p": 290
+          },
+          {
+            "r": "Ist",
+            "q": 1,
+            "p": 170
           }
         ],
-        "p": 2000
+        "p": 460
       },
-      "pMin": 100,
-      "pMax": 5390,
-      "pMedian": 880,
-      "tradeCount": 39,
-      "lastTradeAt": "2026-12-27T08:52:45.834Z"
+      "high": {
+        "label": "1 Zod",
+        "parts": [
+          {
+            "r": "Zod",
+            "q": 1,
+            "p": 2900
+          }
+        ],
+        "p": 2900
+      },
+      "pMin": 0.0,
+      "pMax": 48100,
+      "pMedian": 890,
+      "tradeCount": 47,
+      "lastTradeAt": "2026-12-27T12:07:30.521Z"
     },
     {
       "key": "anni",
@@ -1079,13 +1074,13 @@
       "flabel": "",
       "link": "https://traderie.com/diablo2resurrected/product/annihilus?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
       "recentLink": "https://traderie.com/diablo2resurrected/product/annihilus/recent?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
-      "observedAt": "2026-12-27T17:52:53+09:00",
+      "observedAt": "2026-12-27T21:10:57+09:00",
       "confirmed": true,
       "basis": "recent_trade",
       "basisLabel": "최근 실거래",
       "samples": {
-        "recent": 39,
-        "ask": 45
+        "recent": 43,
+        "ask": 47
       },
       "rep": {
         "label": "1 Ist",
@@ -1093,67 +1088,10 @@
           {
             "r": "Ist",
             "q": 1,
-            "p": 220
+            "p": 170
           }
         ],
-        "p": 220
-      },
-      "low": {
-        "label": "1 Mal",
-        "parts": [
-          {
-            "r": "Mal",
-            "q": 1,
-            "p": 110
-          }
-        ],
-        "p": 110
-      },
-      "high": {
-        "label": "1 Vex",
-        "parts": [
-          {
-            "r": "Vex",
-            "q": 1,
-            "p": 360
-          }
-        ],
-        "p": 360
-      },
-      "pMin": 100,
-      "pMax": 16950,
-      "pMedian": 220,
-      "tradeCount": 39,
-      "lastTradeAt": "2026-12-27T08:52:05.202Z"
-    },
-    {
-      "key": "gheed",
-      "ko": "기드의 행운 (기드참)",
-      "en": "Gheed's Fortune",
-      "cat": "참·파괴참",
-      "itemId": "3792129580",
-      "slug": "gheeds-fortune",
-      "flabel": "",
-      "link": "https://traderie.com/diablo2resurrected/product/gheeds-fortune?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
-      "recentLink": "https://traderie.com/diablo2resurrected/product/gheeds-fortune/recent?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
-      "observedAt": "2026-12-27T17:52:53+09:00",
-      "confirmed": true,
-      "basis": "recent_trade",
-      "basisLabel": "최근 실거래",
-      "samples": {
-        "recent": 34,
-        "ask": 42
-      },
-      "rep": {
-        "label": "1 Mal",
-        "parts": [
-          {
-            "r": "Mal",
-            "q": 1,
-            "p": 110
-          }
-        ],
-        "p": 110
+        "p": 170
       },
       "low": {
         "label": "1 Um",
@@ -1167,21 +1105,83 @@
         "p": 100
       },
       "high": {
+        "label": "1 Ist + 1 Gul",
+        "parts": [
+          {
+            "r": "Ist",
+            "q": 1,
+            "p": 170
+          },
+          {
+            "r": "Gul",
+            "q": 1,
+            "p": 160
+          }
+        ],
+        "p": 330
+      },
+      "pMin": 100,
+      "pMax": 14100,
+      "pMedian": 170,
+      "tradeCount": 43,
+      "lastTradeAt": "2026-12-27T12:09:42.678Z"
+    },
+    {
+      "key": "gheed",
+      "ko": "기드의 행운 (기드참)",
+      "en": "Gheed's Fortune",
+      "cat": "참·파괴참",
+      "itemId": "3792129580",
+      "slug": "gheeds-fortune",
+      "flabel": "",
+      "link": "https://traderie.com/diablo2resurrected/product/gheeds-fortune?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
+      "recentLink": "https://traderie.com/diablo2resurrected/product/gheeds-fortune/recent?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
+      "observedAt": "2026-12-27T21:10:57+09:00",
+      "confirmed": true,
+      "basis": "recent_trade",
+      "basisLabel": "최근 실거래",
+      "samples": {
+        "recent": 39,
+        "ask": 42
+      },
+      "rep": {
         "label": "1 Ist",
         "parts": [
           {
             "r": "Ist",
             "q": 1,
-            "p": 220
+            "p": 170
           }
         ],
-        "p": 220
+        "p": 170
+      },
+      "low": {
+        "label": "1 Um",
+        "parts": [
+          {
+            "r": "Um",
+            "q": 1,
+            "p": 100
+          }
+        ],
+        "p": 100
+      },
+      "high": {
+        "label": "1 Ohm",
+        "parts": [
+          {
+            "r": "Ohm",
+            "q": 1,
+            "p": 600
+          }
+        ],
+        "p": 600
       },
       "pMin": 0.02,
-      "pMax": 4480,
-      "pMedian": 110,
-      "tradeCount": 34,
-      "lastTradeAt": "2026-12-27T08:33:21.805Z"
+      "pMax": 5790,
+      "pMedian": 170,
+      "tradeCount": 39,
+      "lastTradeAt": "2026-12-27T12:03:15.763Z"
     },
     {
       "key": "sunder_light",
@@ -1193,7 +1193,7 @@
       "flabel": "",
       "link": "https://traderie.com/diablo2resurrected/product/the-crack-of-the-heavens?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
       "recentLink": "https://traderie.com/diablo2resurrected/product/the-crack-of-the-heavens/recent?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
-      "observedAt": "2026-12-27T17:52:53+09:00",
+      "observedAt": "2026-12-27T21:10:57+09:00",
       "confirmed": true,
       "basis": "recent_trade",
       "basisLabel": "최근 실거래",
@@ -1207,10 +1207,10 @@
           {
             "r": "Vex",
             "q": 1,
-            "p": 360
+            "p": 290
           }
         ],
-        "p": 360
+        "p": 290
       },
       "low": {
         "label": "1 Ist",
@@ -1218,10 +1218,10 @@
           {
             "r": "Ist",
             "q": 1,
-            "p": 220
+            "p": 170
           }
         ],
-        "p": 220
+        "p": 170
       },
       "high": {
         "label": "1 Ohm",
@@ -1229,16 +1229,16 @@
           {
             "r": "Ohm",
             "q": 1,
-            "p": 650
+            "p": 600
           }
         ],
-        "p": 650
+        "p": 600
       },
-      "pMin": 110,
-      "pMax": 2390,
-      "pMedian": 360,
+      "pMin": 100,
+      "pMax": 2300,
+      "pMedian": 290,
       "tradeCount": 47,
-      "lastTradeAt": "2026-12-27T06:01:20.199Z"
+      "lastTradeAt": "2026-12-27T08:58:43.125Z"
     },
     {
       "key": "sunder_fire",
@@ -1250,13 +1250,13 @@
       "flabel": "",
       "link": "https://traderie.com/diablo2resurrected/product/the-flame-rift?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
       "recentLink": "https://traderie.com/diablo2resurrected/product/the-flame-rift/recent?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
-      "observedAt": "2026-12-27T17:52:53+09:00",
+      "observedAt": "2026-12-27T21:10:57+09:00",
       "confirmed": true,
       "basis": "recent_trade",
       "basisLabel": "최근 실거래",
       "samples": {
         "recent": 25,
-        "ask": 36
+        "ask": 38
       },
       "rep": {
         "label": "1 Ist",
@@ -1264,10 +1264,10 @@
           {
             "r": "Ist",
             "q": 1,
-            "p": 220
+            "p": 170
           }
         ],
-        "p": 220
+        "p": 170
       },
       "low": {
         "label": "1 Mal",
@@ -1275,10 +1275,10 @@
           {
             "r": "Mal",
             "q": 1,
-            "p": 110
+            "p": 100
           }
         ],
-        "p": 110
+        "p": 100
       },
       "high": {
         "label": "1 Ist",
@@ -1286,16 +1286,16 @@
           {
             "r": "Ist",
             "q": 1,
-            "p": 220
+            "p": 170
           }
         ],
-        "p": 220
+        "p": 170
       },
-      "pMin": 110,
-      "pMax": 330,
-      "pMedian": 220,
+      "pMin": 100,
+      "pMax": 290,
+      "pMedian": 170,
       "tradeCount": 25,
-      "lastTradeAt": "2026-12-27T06:42:51.421Z"
+      "lastTradeAt": "2026-12-27T09:48:51.117Z"
     },
     {
       "key": "hellwarden",
@@ -1307,13 +1307,13 @@
       "flabel": "",
       "link": "https://traderie.com/diablo2resurrected/product/hellwardens-will?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
       "recentLink": "https://traderie.com/diablo2resurrected/product/hellwardens-will/recent?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
-      "observedAt": "2026-12-27T17:52:53+09:00",
+      "observedAt": "2026-12-27T21:10:57+09:00",
       "confirmed": true,
       "basis": "recent_trade",
       "basisLabel": "최근 실거래",
       "samples": {
-        "recent": 41,
-        "ask": 36
+        "recent": 40,
+        "ask": 39
       },
       "rep": {
         "label": "1 Ist",
@@ -1321,21 +1321,21 @@
           {
             "r": "Ist",
             "q": 1,
-            "p": 220
+            "p": 170
           }
         ],
-        "p": 220
+        "p": 170
       },
       "low": {
-        "label": "1 Mal",
+        "label": "1 Um",
         "parts": [
           {
-            "r": "Mal",
+            "r": "Um",
             "q": 1,
-            "p": 110
+            "p": 100
           }
         ],
-        "p": 110
+        "p": 100
       },
       "high": {
         "label": "1 Ohm",
@@ -1343,16 +1343,16 @@
           {
             "r": "Ohm",
             "q": 1,
-            "p": 650
+            "p": 600
           }
         ],
-        "p": 650
+        "p": 600
       },
       "pMin": 0.01,
-      "pMax": 89600,
-      "pMedian": 220,
-      "tradeCount": 41,
-      "lastTradeAt": "2026-12-27T08:37:03.747Z"
+      "pMax": 74000,
+      "pMedian": 170,
+      "tradeCount": 40,
+      "lastTradeAt": "2026-12-27T11:52:24.342Z"
     },
     {
       "key": "arsdul",
@@ -1364,12 +1364,203 @@
       "flabel": "",
       "link": "https://traderie.com/diablo2resurrected/product/ars-dulmephistos?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
       "recentLink": "https://traderie.com/diablo2resurrected/product/ars-dulmephistos/recent?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
-      "observedAt": "2026-12-27T17:52:53+09:00",
+      "observedAt": "2026-12-27T21:10:57+09:00",
       "confirmed": true,
       "basis": "recent_trade",
       "basisLabel": "최근 실거래",
       "samples": {
-        "recent": 43,
+        "recent": 42,
+        "ask": 47
+      },
+      "rep": {
+        "label": "1 Lo",
+        "parts": [
+          {
+            "r": "Lo",
+            "q": 1,
+            "p": 1000
+          }
+        ],
+        "p": 1000
+      },
+      "low": {
+        "label": "1 Ist + 1 Mal + 1 Pul",
+        "parts": [
+          {
+            "r": "Ist",
+            "q": 1,
+            "p": 170
+          },
+          {
+            "r": "Mal",
+            "q": 1,
+            "p": 100
+          },
+          {
+            "r": "Pul",
+            "q": 1,
+            "p": 100
+          }
+        ],
+        "p": 370
+      },
+      "high": {
+        "label": "1 Jah",
+        "parts": [
+          {
+            "r": "Jah",
+            "q": 1,
+            "p": 3700
+          }
+        ],
+        "p": 3700
+      },
+      "pMin": 100,
+      "pMax": 48100,
+      "pMedian": 1000,
+      "tradeCount": 42,
+      "lastTradeAt": "2026-12-27T11:43:09.129Z"
+    },
+    {
+      "key": "arsal",
+      "ko": "아르스 알디아볼로스",
+      "en": "Ars Al'Diabolos",
+      "cat": "신규·악군",
+      "itemId": "1329876240",
+      "slug": "ars-aldiabolos",
+      "flabel": "",
+      "link": "https://traderie.com/diablo2resurrected/product/ars-aldiabolos?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
+      "recentLink": "https://traderie.com/diablo2resurrected/product/ars-aldiabolos/recent?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
+      "observedAt": "2026-12-27T21:10:57+09:00",
+      "confirmed": true,
+      "basis": "recent_trade",
+      "basisLabel": "최근 실거래",
+      "samples": {
+        "recent": 45,
+        "ask": 39
+      },
+      "rep": {
+        "label": "1 Sur",
+        "parts": [
+          {
+            "r": "Sur",
+            "q": 1,
+            "p": 1790
+          }
+        ],
+        "p": 1790
+      },
+      "low": {
+        "label": "1 Ohm",
+        "parts": [
+          {
+            "r": "Ohm",
+            "q": 1,
+            "p": 600
+          }
+        ],
+        "p": 600
+      },
+      "high": {
+        "label": "1 Jah + 1 Sur",
+        "parts": [
+          {
+            "r": "Jah",
+            "q": 1,
+            "p": 3700
+          },
+          {
+            "r": "Sur",
+            "q": 1,
+            "p": 1790
+          }
+        ],
+        "p": 5490
+      },
+      "pMin": 100,
+      "pMax": 55500,
+      "pMedian": 1790,
+      "tradeCount": 45,
+      "lastTradeAt": "2026-12-27T11:53:22.783Z"
+    },
+    {
+      "key": "wraithstep",
+      "ko": "망령걸음",
+      "en": "Wraithstep",
+      "cat": "신규·악군",
+      "itemId": "745686538",
+      "slug": "wraithstep",
+      "flabel": "",
+      "link": "https://traderie.com/diablo2resurrected/product/wraithstep?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
+      "recentLink": "https://traderie.com/diablo2resurrected/product/wraithstep/recent?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
+      "observedAt": "2026-12-27T21:10:57+09:00",
+      "confirmed": true,
+      "basis": "recent_trade",
+      "basisLabel": "최근 실거래",
+      "samples": {
+        "recent": 32,
+        "ask": 39
+      },
+      "rep": {
+        "label": "1 Ist",
+        "parts": [
+          {
+            "r": "Ist",
+            "q": 1,
+            "p": 170
+          }
+        ],
+        "p": 170
+      },
+      "low": {
+        "label": "1 Mal",
+        "parts": [
+          {
+            "r": "Mal",
+            "q": 1,
+            "p": 100
+          }
+        ],
+        "p": 100
+      },
+      "high": {
+        "label": "1 Ist + 1 Mal",
+        "parts": [
+          {
+            "r": "Ist",
+            "q": 1,
+            "p": 170
+          },
+          {
+            "r": "Mal",
+            "q": 1,
+            "p": 100
+          }
+        ],
+        "p": 270
+      },
+      "pMin": 33.0,
+      "pMax": 3000,
+      "pMedian": 170,
+      "tradeCount": 32,
+      "lastTradeAt": "2026-12-27T11:55:09.338Z"
+    },
+    {
+      "key": "sling",
+      "ko": "새총",
+      "en": "Sling",
+      "cat": "신규·악군",
+      "itemId": "1565934145",
+      "slug": "sling",
+      "flabel": "",
+      "link": "https://traderie.com/diablo2resurrected/product/sling?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
+      "recentLink": "https://traderie.com/diablo2resurrected/product/sling/recent?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
+      "observedAt": "2026-12-27T21:10:57+09:00",
+      "confirmed": true,
+      "basis": "recent_trade",
+      "basisLabel": "최근 실거래",
+      "samples": {
+        "recent": 47,
         "ask": 49
       },
       "rep": {
@@ -1384,213 +1575,32 @@
         "p": 1000
       },
       "low": {
-        "label": "1 Vex",
-        "parts": [
-          {
-            "r": "Vex",
-            "q": 1,
-            "p": 360
-          }
-        ],
-        "p": 360
-      },
-      "high": {
-        "label": "1 Sur + 1 Vex",
-        "parts": [
-          {
-            "r": "Sur",
-            "q": 1,
-            "p": 2000
-          },
-          {
-            "r": "Vex",
-            "q": 1,
-            "p": 360
-          }
-        ],
-        "p": 2360
-      },
-      "pMin": 220,
-      "pMax": 58240,
-      "pMedian": 1000,
-      "tradeCount": 43,
-      "lastTradeAt": "2026-12-27T08:27:57.494Z"
-    },
-    {
-      "key": "arsal",
-      "ko": "아르스 알디아볼로스",
-      "en": "Ars Al'Diabolos",
-      "cat": "신규·악군",
-      "itemId": "1329876240",
-      "slug": "ars-aldiabolos",
-      "flabel": "",
-      "link": "https://traderie.com/diablo2resurrected/product/ars-aldiabolos?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
-      "recentLink": "https://traderie.com/diablo2resurrected/product/ars-aldiabolos/recent?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
-      "observedAt": "2026-12-27T17:52:53+09:00",
-      "confirmed": true,
-      "basis": "recent_trade",
-      "basisLabel": "최근 실거래",
-      "samples": {
-        "recent": 45,
-        "ask": 38
-      },
-      "rep": {
-        "label": "1 Lo",
-        "parts": [
-          {
-            "r": "Lo",
-            "q": 1,
-            "p": 1000
-          }
-        ],
-        "p": 1000
-      },
-      "low": {
-        "label": "2 Ist",
-        "parts": [
-          {
-            "r": "Ist",
-            "q": 2,
-            "p": 220
-          }
-        ],
-        "p": 440
-      },
-      "high": {
-        "label": "1 Jah",
-        "parts": [
-          {
-            "r": "Jah",
-            "q": 1,
-            "p": 4480
-          }
-        ],
-        "p": 4480
-      },
-      "pMin": 110,
-      "pMax": 26880,
-      "pMedian": 1000,
-      "tradeCount": 45,
-      "lastTradeAt": "2026-12-27T08:47:08.433Z"
-    },
-    {
-      "key": "wraithstep",
-      "ko": "망령걸음",
-      "en": "Wraithstep",
-      "cat": "신규·악군",
-      "itemId": "745686538",
-      "slug": "wraithstep",
-      "flabel": "",
-      "link": "https://traderie.com/diablo2resurrected/product/wraithstep?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
-      "recentLink": "https://traderie.com/diablo2resurrected/product/wraithstep/recent?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
-      "observedAt": "2026-12-27T17:52:53+09:00",
-      "confirmed": true,
-      "basis": "recent_trade",
-      "basisLabel": "최근 실거래",
-      "samples": {
-        "recent": 31,
-        "ask": 41
-      },
-      "rep": {
-        "label": "1 Pul + 1 Um",
-        "parts": [
-          {
-            "r": "Pul",
-            "q": 1,
-            "p": 100
-          },
-          {
-            "r": "Um",
-            "q": 1,
-            "p": 100
-          }
-        ],
-        "p": 200
-      },
-      "low": {
-        "label": "1 Mal",
-        "parts": [
-          {
-            "r": "Mal",
-            "q": 1,
-            "p": 110
-          }
-        ],
-        "p": 110
-      },
-      "high": {
-        "label": "1 Ist",
-        "parts": [
-          {
-            "r": "Ist",
-            "q": 1,
-            "p": 220
-          }
-        ],
-        "p": 220
-      },
-      "pMin": 33.0,
-      "pMax": 3390,
-      "pMedian": 200,
-      "tradeCount": 31,
-      "lastTradeAt": "2026-12-27T08:39:47.664Z"
-    },
-    {
-      "key": "sling",
-      "ko": "새총",
-      "en": "Sling",
-      "cat": "신규·악군",
-      "itemId": "1565934145",
-      "slug": "sling",
-      "flabel": "",
-      "link": "https://traderie.com/diablo2resurrected/product/sling?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
-      "recentLink": "https://traderie.com/diablo2resurrected/product/sling/recent?prop_Platform=PC&prop_Mode=softcore&prop_Ladder=true&prop_1854=reign+of+the+warlock",
-      "observedAt": "2026-12-27T17:52:53+09:00",
-      "confirmed": true,
-      "basis": "recent_trade",
-      "basisLabel": "최근 실거래",
-      "samples": {
-        "recent": 46,
-        "ask": 46
-      },
-      "rep": {
-        "label": "1 Lo",
-        "parts": [
-          {
-            "r": "Lo",
-            "q": 1,
-            "p": 1000
-          }
-        ],
-        "p": 1000
-      },
-      "low": {
         "label": "1 Ohm",
         "parts": [
           {
             "r": "Ohm",
             "q": 1,
-            "p": 650
+            "p": 600
           }
         ],
-        "p": 650
+        "p": 600
       },
       "high": {
-        "label": "1 Sur",
+        "label": "1 Lo",
         "parts": [
           {
-            "r": "Sur",
+            "r": "Lo",
             "q": 1,
-            "p": 2000
+            "p": 1000
           }
         ],
-        "p": 2000
+        "p": 1000
       },
-      "pMin": 220,
-      "pMax": 22400,
+      "pMin": 160,
+      "pMax": 18500,
       "pMedian": 1000,
-      "tradeCount": 46,
-      "lastTradeAt": "2026-12-27T08:34:53.473Z"
+      "tradeCount": 47,
+      "lastTradeAt": "2026-12-27T11:51:47.367Z"
     }
   ]
 }
