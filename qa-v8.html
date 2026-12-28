@@ -55,7 +55,16 @@
           byId = function (id) { return cards.filter(function (c) { return c.dataset.id === id; })[0]; };
           byId('a-fury').querySelector('.v8-head').click();
           cards.forEach(function (c) { if (c.dataset.id !== 'a-fury') c.style.display = 'none'; });
-          win.scrollTo(0, 0);
+          var target = byId('a-fury');
+          if (q.get('scroll') === 'detail') {
+            var body = target.querySelector('.v8-body');
+            win.scrollTo(0, Math.max(0, target.getBoundingClientRect().top + win.scrollY - 8));
+          } else if (q.get('scroll') === 'body') {
+            var b2 = target.querySelector('.v8-body');
+            win.scrollTo(0, Math.max(0, b2.getBoundingClientRect().top + win.scrollY - 56));
+          } else {
+            win.scrollTo(0, 0);
+          }
         }
         var over = overflow(d);
         document.title = 'QA-READY ' + mode + ' docW=' + d.documentElement.scrollWidth + ' bodyW=' + d.body.scrollWidth +
