@@ -1,4 +1,4 @@
-도라꾸 디아2 툴킷 v8 (10탭 · PWA 포함) — 무료 배포·설치 안내
+도라꾸 디아2 툴킷 v9 (10탭 · 한/영 다국어 · PWA 포함) — 무료 배포·설치 안내
 ================================================================
 
 ■ 들어 있는 파일
@@ -7,7 +7,7 @@
 - prices.json     : 룬 시세 데이터 (정기 자동 갱신 · 앱의 '시세·환산' 탭이 이 파일을 읽어요)
 - traderie_prices.json : 트레더리 인기 아이템 25종 실거래 시세표 (work/fetch_traderie_prices.py 로 정기 갱신)
 - manifest.json   : PWA 앱 정보 (이름 "도라꾸 디아2 툴킷", 단독 창 실행)
-- sw.js           : 오프라인 캐시 서비스워커 (캐시 이름 dorakku-d2r-v8, index.html·내비게이션·prices.json·traderie_prices.json 모두 네트워크 우선)
+- sw.js           : 오프라인 캐시 서비스워커 (캐시 이름 dorakku-d2r-v9, index.html·내비게이션·prices.json·traderie_prices.json 모두 네트워크 우선)
 - icon-192.png    : 앱 아이콘 192px (홈 화면·바탕화면 아이콘)
 - icon-512.png    : 앱 아이콘 512px (설치 스플래시·고해상도)
 - favicon.svg     : 브라우저 탭 아이콘 (벡터)
@@ -30,7 +30,7 @@
 - '시세·환산' 탭은 ./prices.json?t=타임스탬프 를 읽어 표시하고, 실패하면 앱 안의 기본값(FALLBACK_PRICES)을 씁니다.
 - 시세를 새로 확인했으면 prices.json의 runes[].price / basis / confirmed 를 고치고
   updatedAt(ISO) · updatedLabel(예: "2026-12-24 확인 기준")을 바꿔서 올리면 됩니다.
-- sw.js(v8)는 index.html·페이지 이동·prices.json을 모두 네트워크 우선(no-store)으로 처리하므로,
+- sw.js(v9)는 index.html·페이지 이동·prices.json을 모두 네트워크 우선(no-store)으로 처리하므로,
   서버 파일을 바꾸면 새로고침 한 번만으로 최신 화면·최신 시세가 떠요. (오프라인이면 캐시로 폴백)
 - 가격이 확인되지 않은 룬은 price: null, confirmed: false 로 두면 "— / 업데이트 대기"로 표시됩니다.
   (추정 시세를 실시간처럼 넣지 마세요!)
@@ -38,7 +38,7 @@
 ----------------------------------------------------------------
 3) 내용을 고쳐서 다시 올릴 때
 ----------------------------------------------------------------
-- index.html을 고치면 sw.js 첫 줄의 CACHE 이름을 올려 주세요 (dorakku-d2r-v8 → v9).
+- index.html을 고치면 sw.js 첫 줄의 CACHE 이름을 올려 주세요 (현재 dorakku-d2r-v9 → 다음 버전).
   그래야 폰·PC가 새 버전으로 바뀝니다.
 - 수치는 디아2 레저렉션 3.4 패치 · 래더 16기 기준입니다.
 - '득템기록' 탭은 v3에서 빠지고 '룬 시세' 탭이 들어갔습니다. (예전 drop_* 저장값은 건드리지 않음)
@@ -114,3 +114,19 @@
 - 직업 필터 칩(전체/악마술사/아마존/원소술사/성기사/암살자/강령술사/드루이드/야만용사) + 검색(빌드명·직업·장비·키워드).
 - 프레임 계산기로 이동: 체라(패캐 117 '번개·연쇄번개' 모드), 늑드루(패힛 63 '한손 휘두르기' 표)까지 자동 선택.
 - sw.js: 캐시 이름 dorakku-d2r-v8 (network-first 로직 동일). prices.json·traderie_prices.json·bus/ 무변경.
+
+----------------------------------------------------------------
+10) v9 추가 — 한 / 영 다국어 지원 (KO | EN 토글)
+----------------------------------------------------------------
+- 헤더 오른쪽에 KO | EN 전환 버튼 추가. 누르면 페이지 새로고침 없이 현재 탭 그대로 전환되고,
+  <html lang> · <title> · meta description/og:title도 함께 바뀝니다.
+- 언어 결정 우선순위: ① localStorage 'dorakku_lang' (사용자가 직접 고른 값)
+  → ② URL ?lang=en / ?lang=ko → ③ navigator.language가 ko로 시작하면 ko, 그 외는 en.
+  · 한국어 브라우저 사용자는 기존과 100% 같은 한국어 화면으로 열립니다(저장값이 없을 때).
+- 번역 방식: 기존 한국어 원문은 그대로 두고, EN 모드에서만 동작하는 i18n 사전·규칙 레이어(runtime 1개 + 사전 JSON)가
+  렌더된 텍스트/placeholder를 영문화합니다. KO 모드는 원문을 복원만 하므로 v8과 동일합니다.
+- prices.json · traderie_prices.json 데이터 파일과 work/fetch_traderie_prices.py 호환은 그대로(무변경).
+  EN 모드에서 룬 이름·아이템명·환산기·트레더리 시세표 라벨만 영문으로 표시합니다.
+- sw.js 캐시 이름 dorakku-d2r-v9. /bus/ · prices.json · traderie_prices.json 무변경.
+- Chrome 웹 스토어에는 이 버전을 올리지 않았습니다(v8.0.0 심사 대기 중 — 심사 통과 후 별도 업로드 예정).
+
