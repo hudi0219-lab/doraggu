@@ -147,3 +147,15 @@
   autocapitalize off · spellcheck=false · enterkeyhint="search" 추가, compositionend에서도 필터 재실행.
 - 헤더 버전 표기 v9 → v9.1, sw.js 캐시 이름 dorakku-d2r-v9 → dorakku-d2r-v9.1.
 - KO/EN 모두 정상(헤더 버전·placeholder 영문화 포함). prices.json·traderie_prices.json·/bus/ 무변경.
+
+
+----------------------------------------------------------------
+12) v9.2 추가 — 헤더에 크롬 확장 설치 배지 추가 (Chrome 웹 스토어 공개 완료)
+----------------------------------------------------------------
+- 도라꾸 디아2 툴킷 v8.0.0 크롬 확장이 심사 통과·공개되어, 페이지 상단 헤더 제목 아래에
+  '🧩 크롬 확장 설치' 배지(EN: '🧩 Chrome Extension')를 추가.
+- 클릭 시 새 탭(target="_blank" rel="noopener")으로 Chrome 웹 스토어 열기:
+  https://chromewebstore.google.com/detail/koljiioldbncmiobdinehaebafcahdge
+- 모바일 390px·데스크톱 1280px 모두 헤더에서 넘침 없이 보이도록 .hdr-left/.ext-badge 스타일 추가.
+- 헤더 버전 표기 v9.1 → v9.2, sw.js 캐시 이름 dorakku-d2r-v9.1 → dorakku-d2r-v9.2.
+- KO/EN 전환 시 배지 문구·버전 표기 영문화 포함. prices.json·traderie_prices.json·/bus/ 무변경.
