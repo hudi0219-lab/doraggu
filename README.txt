@@ -130,3 +130,20 @@
 - sw.js 캐시 이름 dorakku-d2r-v9. /bus/ · prices.json · traderie_prices.json 무변경.
 - Chrome 웹 스토어에는 이 버전을 올리지 않았습니다(v8.0.0 심사 대기 중 — 심사 통과 후 별도 업로드 예정).
 
+
+----------------------------------------------------------------
+11) v9.1 수정 — 재료(흰템 스킬베이스) 검색란 한글 입력 깨짐 버그 수정
+----------------------------------------------------------------
+- 증상: '재료' 탭 '흰템 스킬베이스' 검색란에 한글로 "모너크"를 치면 입력칸에 "ㅁ모몬모너모너크"처럼
+  글자가 겹쳐 써지고 검색 결과가 0개로 나옴(한글 IME 조합 중 입력칸이 파괴·재생성되던 문제).
+- 원인: 검색 input 이벤트마다 renderSkillTab()이 baseContentEl.innerHTML을 통째로 다시 그려서
+  포커스된 검색 input까지 매 글자마다 새로 만들었음(조합 중인 글자가 끊겨 재입력됨).
+- 수정: 검색 input(#sb-search)과 직업 칩(#sb-cls)은 탭 진입 시 한 번만 만들고, 입력 중에는
+  결과 목록(#sb-list)·개수(#sb-count)만 갱신. 입력칸 value를 trim/lowercase로 덮어쓰지 않고
+  필터용 변수(sbQuery)만 정규화(영문 대소문자·공백 그대로 보존).
+- 함께 보강: '줍줍' 3초 판별기의 조건 칩·인기 재료 칩도 입력할 때마다 통째로 다시 만들지 않고
+  active 클래스만 갱신하도록 변경(모바일에서 입력 중 화면 떨림 방지).
+- 모든 검색란(빌드·스킬, 룬워드, 재료, 줍줍 판별기/목록, 시세 트레더리)에 autocomplete/autocorrect/
+  autocapitalize off · spellcheck=false · enterkeyhint="search" 추가, compositionend에서도 필터 재실행.
+- 헤더 버전 표기 v9 → v9.1, sw.js 캐시 이름 dorakku-d2r-v9 → dorakku-d2r-v9.1.
+- KO/EN 모두 정상(헤더 버전·placeholder 영문화 포함). prices.json·traderie_prices.json·/bus/ 무변경.
