@@ -2104,6 +2104,10 @@
   @media (min-width: 720px) {
     .pt-list { gap: 10px; }
   }
+  .pt-offline { background: var(--card); border: 1px solid #E4E8EE; border-radius: 16px; padding: 22px 18px; text-align: center; }
+  .pt-offline strong { display: block; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.4; }
+  .pt-offline p { margin: 6px 0 14px; font-size: 12.5px; font-weight: 500; color: var(--quiet); line-height: 1.55; }
+  .pt-offline a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--key); color: var(--on-key); font-size: 14px; font-weight: 800; text-decoration: none; }
 </style>
 </head>
 <body>
@@ -8832,6 +8836,10 @@
     const savedTab = sessionStorage.getItem('d2r_active_tab');
     if (savedTab) switchTab(savedTab);
   } catch (e) {}
+  try {
+    const hashTab = (location.hash || '').replace(/^#/, '');
+    if (hashTab && panels[hashTab]) switchTab(hashTab);
+  } catch (e) {}
 
 })();
 </script>
@@ -9210,6 +9218,15 @@
   /* ---------- 전체 셸 ---------- */
   function renderShell() {
     var keep = S.draft;
+    if (root.hasAttribute('data-offline')) {
+      root.innerHTML =
+        '<div class="pt-top-row"><div><h2 class="pt-title">⚔️ ' + tx('래더 파티모집', 'Ladder Party Board') + ' <span class="pt-beta">' + tx('16기 베타', 'L16 Beta') + '</span></h2>' +
+        '<p class="pt-lead">' + tx('로그인 없이 등록 · 24시간 자동 만료 · 4자리 비번으로 마감', 'No login · auto-expires in 24h · close with a 4-digit PIN') + '</p></div></div>' +
+        '<div class="pt-offline"><strong>' + tx('파티모집 게시판은 웹 버전에서 실시간으로 열려요', 'The live party board runs on the web version') + '</strong>' +
+        '<p>' + tx('Pickle 미니앱에서는 바깥 서버(Supabase)에 연결할 수 없어요. 아래 버튼으로 웹 버전을 열면 최신 모집글이 바로 보여요.', 'The Pickle mini-app cannot reach the outside server (Supabase). Open the web version below to see the latest posts.') + '</p>' +
+        '<a href="https://hudi0219-lab.github.io/doraggu/#party">' + tx('웹 버전에서 파티모집 열기', 'Open the party board on the web') + '</a></div>';
+      return;
+    }
     root.innerHTML =
       '<div class="pt-top-row">' +
         '<div><h2 class="pt-title">⚔️ ' + tx('래더 파티모집', 'Ladder Party Board') + ' <span class="pt-beta">' + tx('16기 베타', 'L16 Beta') + '</span></h2>' +
@@ -9349,6 +9366,7 @@
   window.DK_PARTY = {
     setActive: function (on) {
       S.active = !!on;
+      if (root.hasAttribute('data-offline')) return;
       if (S.active) {
         if (!S.loaded && !S.loading) loadPosts();
         else renderList();
