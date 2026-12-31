@@ -9022,7 +9022,7 @@
     var h = '';
     h += '<div class="pt-grab"></div>';
     h += '<div class="pt-sheet-head"><h3 id="pt-w-title">' + tx('모집글 쓰기', 'New party post') + '</h3><button type="button" class="pt-x" data-act="close-sheet" aria-label="' + tx('닫기', 'Close') + '">✕</button></div>';
-    h += '<p class="pt-sub">' + tx('로그인 없이 30초 등록 · 24시간 뒤 자동 마감', 'Post in 30 seconds without login · auto-closes in 24h') + '</p>';
+    h += '<p class="pt-sub">' + tx('로그인 없이 30초 등록 · 20분 뒤 자동 마감', 'Post in 30 seconds without login · auto-closes in 20m') + '</p>';
     h += '<form id="pt-form" autocomplete="off" novalidate>';
     h += '<div class="pt-field"><label class="pt-lbl" for="pt-f-nick"><span>' + tx('닉네임 / 배틀태그', 'Nickname / BattleTag') + '</span><span class="pt-opt">' + tx('게임에서 쓰는 이름', 'the name you use in game') + '</span></label>';
     h += '<input class="pt-inp" id="pt-f-nick" data-f="nick" type="text" maxlength="24" placeholder="' + tx('예: 도라꾸#3124', 'e.g. Doraggu#3124') + '" value="' + esc(d.nick) + '"></div>';
@@ -9040,8 +9040,8 @@
     h += '<input class="pt-inp" id="pt-f-pin" data-f="pin" type="password" inputmode="numeric" maxlength="4" placeholder="' + tx('예: ••••', 'e.g. ••••') + '" value="' + esc(d.pin) + '">';
     h += '<p class="pt-hint">' + tx('로그인 대신 이 4자리 번호로 인원 변경·마감·삭제를 해요.', 'Use this 4-digit PIN instead of login to change members, close, or delete.') + '</p></div>';
     h += '<p class="pt-err" id="pt-w-err" role="alert"></p>';
-    h += '<button type="submit" class="pt-key pt-submit" id="pt-w-submit">' + tx('등록하기', 'Post it') + '<small>' + tx('(24시간 자동 만료)', '(auto-expires in 24h)') + '</small></button>';
-    h += '<p class="pt-sheet-foot">' + tx('등록하면 바로 게시판에 올라가고, 24시간 뒤 자동으로 내려가요.', 'Your post goes live right away and disappears after 24 hours.') + '</p>';
+    h += '<button type="submit" class="pt-key pt-submit" id="pt-w-submit">' + tx('등록하기', 'Post it') + '<small>' + tx('(20분 자동 만료)', '(auto-expires in 20m)') + '</small></button>';
+    h += '<p class="pt-sheet-foot">' + tx('등록하면 바로 게시판에 올라가고, 20분 뒤 자동으로 내려가요.', 'Your post goes live right away and disappears after 20 minutes.') + '</p>';
     h += '</form>';
     return h;
   }
@@ -9078,7 +9078,7 @@
       if (res && res.ok) {
         S.draft = freshDraft();
         closeSheet();
-        toast(tx('등록했어요! 24시간 뒤 자동 만료', 'Posted! Auto-expires in 24 hours'));
+        toast(tx('등록했어요! 20분 뒤 자동 만료', 'Posted! Auto-expires in 20 minutes'));
         loadPosts(true);
       } else {
         S.writeErr = errText(res && res.error);
@@ -9221,7 +9221,7 @@
     if (root.hasAttribute('data-offline')) {
       root.innerHTML =
         '<div class="pt-top-row"><div><h2 class="pt-title">⚔️ ' + tx('래더 파티모집', 'Ladder Party Board') + ' <span class="pt-beta">' + tx('16기 베타', 'L16 Beta') + '</span></h2>' +
-        '<p class="pt-lead">' + tx('로그인 없이 등록 · 24시간 자동 만료 · 4자리 비번으로 마감', 'No login · auto-expires in 24h · close with a 4-digit PIN') + '</p></div></div>' +
+        '<p class="pt-lead">' + tx('로그인 없이 등록 · 20분 자동 만료 · 4자리 비번으로 마감', 'No login · auto-expires in 20m · close with a 4-digit PIN') + '</p></div></div>' +
         '<div class="pt-offline"><strong>' + tx('파티모집 게시판은 웹 버전에서 실시간으로 열려요', 'The live party board runs on the web version') + '</strong>' +
         '<p>' + tx('Pickle 미니앱에서는 바깥 서버(Supabase)에 연결할 수 없어요. 아래 버튼으로 웹 버전을 열면 최신 모집글이 바로 보여요.', 'The Pickle mini-app cannot reach the outside server (Supabase). Open the web version below to see the latest posts.') + '</p>' +
         '<a href="https://hudi0219-lab.github.io/doraggu/#party">' + tx('웹 버전에서 파티모집 열기', 'Open the party board on the web') + '</a></div>';
@@ -9230,7 +9230,7 @@
     root.innerHTML =
       '<div class="pt-top-row">' +
         '<div><h2 class="pt-title">⚔️ ' + tx('래더 파티모집', 'Ladder Party Board') + ' <span class="pt-beta">' + tx('16기 베타', 'L16 Beta') + '</span></h2>' +
-        '<p class="pt-lead">' + tx('로그인 없이 등록 · 24시간 자동 만료 · 4자리 비번으로 마감', 'No login · auto-expires in 24h · close with a 4-digit PIN') + '</p></div>' +
+        '<p class="pt-lead">' + tx('로그인 없이 등록 · 20분 자동 만료 · 4자리 비번으로 마감', 'No login · auto-expires in 20m · close with a 4-digit PIN') + '</p></div>' +
         '<button type="button" class="pt-key pt-write-btn" data-act="open-write">' + tx('+ 모집글 쓰기', '+ New post') + '</button>' +
       '</div>' +
       '<div class="pt-bar">' +
@@ -9238,7 +9238,7 @@
         '<button type="button" class="pt-refresh" id="pt-refresh-btn" data-act="refresh" aria-label="' + tx('새로고침', 'Refresh') + '" title="' + tx('새로고침', 'Refresh') + '">↻</button>' +
       '</div>' +
       '<div class="pt-list" id="pt-list"></div>' +
-      '<p class="pt-foot">' + tx('누구나 로그인 없이 올리는 게시판이에요 · 24시간 뒤 자동 만료 · 글쓸 때 정한 4자리 비번으로 인원 변경·마감·삭제 · 방제·비번은 올린 사람이 적은 값이니 참여는 본인 판단으로 해 주세요.', 'A public board anyone can post to without login · posts auto-expire after 24h · change members, close or delete with the 4-digit PIN you set · room name and password are user-submitted; join at your own discretion.') + '</p>' +
+      '<p class="pt-foot">' + tx('누구나 로그인 없이 올리는 게시판이에요 · 20분 뒤 자동 만료 · 글쓸 때 정한 4자리 비번으로 인원 변경·마감·삭제 · 방제·비번은 올린 사람이 적은 값이니 참여는 본인 판단으로 해 주세요.', 'A public board anyone can post to without login · posts auto-expire after 20m · change members, close or delete with the 4-digit PIN you set · room name and password are user-submitted; join at your own discretion.') + '</p>' +
       '<div class="pt-overlay" data-act="close-sheet"></div>' +
       '<section class="pt-sheet" id="pt-write" role="dialog" aria-modal="true" aria-labelledby="pt-w-title" aria-hidden="true">' + writeSheetHtml() + '</section>' +
       '<section class="pt-sheet" id="pt-manage" role="dialog" aria-modal="true" aria-label="' + tx('내 모집글 관리', 'Manage post') + '" aria-hidden="true"><div id="pt-mgr-body"></div></section>' +

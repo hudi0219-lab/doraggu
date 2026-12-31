@@ -3,7 +3,7 @@
 
 ■ 들어 있는 파일
 - index.html      : 앱 본체 (8탭: 시세·환산 · 프레임 · 빌드·스킬[속박몹] · 룬워드 · 재료·줍줍[줍줍·3초 판별기] · 길찾기 · 파티모집(16기 베타) · 더보기[스킨·유튜버·소통·요청])
-                    + 래더 파티모집 게시판(무로그인 · 4자리 PIN 마감/인원변경/삭제 · 24시간 자동 만료) — Supabase 무료 프로젝트(dorakku-party)의 공개(publishable) 키만 사용, 서버 함수(RPC)로만 읽고 쓰기
+                    + 래더 파티모집 게시판(무로그인 · 4자리 PIN 마감/인원변경/삭제 · 20분 자동 만료) — Supabase 무료 프로젝트(dorakku-party)의 공개(publishable) 키만 사용, 서버 함수(RPC)로만 읽고 쓰기
                     + SEO/Open Graph 메타 + AdSense 주석 플레이스홀더 + 서비스워커 등록
 - prices.json     : 룬 시세 데이터 (정기 자동 갱신 · 앱의 '시세·환산' 탭이 이 파일을 읽어요)
 - traderie_prices.json : 트레더리 인기 아이템 25종 실거래 시세표 (work/fetch_traderie_prices.py 로 정기 갱신)
