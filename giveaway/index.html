@@ -89,6 +89,43 @@ textarea.names{resize:vertical;min-height:172px;max-height:300px;line-height:1.5
 .hist-prize{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 30%;font-size:11px;min-width:0}
 .hist-empty{color:var(--dim);font-size:12.5px;padding:6px 2px}
 
+/* ===== 💬 유튜브 라이브 채팅 자동 수집 ===== */
+.yt-card{border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(180deg,rgba(185,28,28,.10),rgba(255,255,255,.02))}
+.yt-title{font-size:13px;font-weight:800;color:var(--gold-l);letter-spacing:.3px}
+.lbl.sm{font-size:12px}
+.yt-statusrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.yt-badge{font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:rgba(0,0,0,.28);line-height:1.35;max-width:100%;word-break:break-word}
+.yt-badge.connect{color:#fde68a;border-color:rgba(212,175,55,.55)}
+.yt-badge.live{color:#86efac;border-color:rgba(52,211,153,.6);background:rgba(52,211,153,.12)}
+.yt-badge.error{color:#fca5a5;border-color:rgba(185,28,28,.65);background:rgba(185,28,28,.16);flex:1 1 100%}
+.yt-ticker{margin-left:auto;font-size:11.5px;font-weight:700;color:#86efac;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.yt-ticker[hidden],.yt-pending[hidden],.yt-sample[hidden],.yt-clean-badge[hidden]{display:none}
+.input.sm{font-size:13px;padding:7px 9px;border-radius:9px;font-weight:600}
+select.input.sm{padding:6px 6px;font-size:12.5px}
+.yt-row{display:flex;gap:6px;align-items:flex-end}
+.yt-row .field{flex:1 1 0;min-width:0}
+.yt-narrow{flex:0 0 96px !important}
+.yt-keyline{display:flex;gap:5px;align-items:center}
+.yt-keyline .input{flex:1 1 auto;min-width:0}
+.yt-keyline .btn.small{padding:6px 8px;flex:0 0 auto}
+.yt-safeline{font-size:10.5px;color:var(--ok);font-weight:700;line-height:1.35}
+.yt-help{font-size:11px;color:var(--muted);line-height:1.5}
+.yt-help summary{cursor:pointer;color:var(--gold-l);font-weight:700;font-size:11.5px;user-select:none}
+.yt-help ol{margin:5px 0 0;padding-left:16px;display:flex;flex-direction:column;gap:3px}
+.yt-checks{display:flex;flex-direction:column;gap:5px}
+.check.sm{font-size:12px;gap:6px}
+.check.sm input{width:14px;height:14px}
+.yt-pastrow{flex:1 1 0;justify-content:flex-end;padding-bottom:7px}
+.yt-actions{display:flex;gap:6px;flex-wrap:wrap}
+.yt-actions .btn{flex:1 1 auto;text-align:center}
+.btn:disabled{opacity:.45;cursor:default;filter:grayscale(.4)}
+.yt-start{background:linear-gradient(180deg,#f87171,#b91c1c);color:#fff;border-color:#fca5a5;font-weight:900}
+.yt-start:hover{background:linear-gradient(180deg,#fca5a5,#dc2626)}
+.yt-pending{font-size:11.5px;font-weight:800;color:#fde68a;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.4);border-radius:8px;padding:5px 8px;line-height:1.4}
+.yt-sample{font-size:11.5px;color:#fcd34d;line-height:1.45}
+.yt-sample .linkbtn{font-size:11.5px;margin-left:4px}
+.yt-clean-badge{display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800;color:#86efac;background:rgba(11,9,8,.72);border:1px solid rgba(52,211,153,.55);white-space:nowrap}
+
 /* ===== 무대 ===== */
 .stage{flex:1 1 auto;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px}
 .prize-banner{flex:0 0 auto;min-height:50px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:6px 18px;border-radius:12px;position:relative;overflow:hidden;
@@ -186,7 +223,7 @@ body.clean .primary{font-size:24px;padding:13px 34px;min-width:280px}
 body.clean .race-hud{min-height:46px}
 body.clean .rank-chip{font-size:16px;padding:4px 13px;max-width:240px}
 body.clean .event-ticker{font-size:16px}
-.clean-tools{display:none;position:fixed;top:8px;right:10px;z-index:40;gap:6px}
+.clean-tools{display:none;position:fixed;top:8px;right:10px;z-index:40;gap:6px;align-items:center}
 body.clean .clean-tools{display:flex}
 .clean-tools button{appearance:none;border:1px solid rgba(212,175,55,.45);background:rgba(11,9,8,.62);color:var(--gold-l);font-weight:700;font-size:12px;padding:6px 10px;border-radius:8px;cursor:pointer;opacity:.4;transition:opacity .2s}
 .clean-tools button:hover{opacity:1}
@@ -284,6 +321,74 @@ body.clean .clean-tools{display:flex}
         <label class="lbl" for="inpPrize">🎁 상품명</label>
         <input id="inpPrize" class="input" type="text" maxlength="40" autocomplete="off" placeholder="예: 수르룬 1개">
       </div>
+      <!-- 💬 유튜브 라이브 채팅 자동 수집 -->
+      <div class="yt-card" id="ytPanel">
+        <div class="yt-title">💬 유튜브 채팅 자동 수집</div>
+        <div class="yt-statusrow">
+          <span class="yt-badge idle" id="ytStatus" role="status" aria-live="polite">대기 중</span>
+          <span class="yt-ticker" id="ytTicker" hidden></span>
+        </div>
+        <div class="field">
+          <label class="lbl sm" for="ytVideo">라이브 영상 주소 또는 ID</label>
+          <input id="ytVideo" class="input sm" type="text" spellcheck="false" autocomplete="off" placeholder="https://www.youtube.com/watch?v=... 또는 영상 ID">
+        </div>
+        <div class="field">
+          <label class="lbl sm" for="ytKey">YouTube Data API 키</label>
+          <div class="yt-keyline">
+            <input id="ytKey" class="input sm" type="password" spellcheck="false" autocomplete="off" placeholder="AIza...">
+            <button type="button" class="btn small ghost" id="ytKeyEye" aria-label="API 키 보기" aria-pressed="false" title="키 보기/숨기기">👁</button>
+            <button type="button" class="btn small danger" id="ytKeyClear" title="저장된 API 키 지우기">키 지우기</button>
+          </div>
+          <label class="check sm"><input type="checkbox" id="ytKeySave" checked><span>키 저장 (이 브라우저에만)</span></label>
+          <div class="yt-safeline">🔒 내 브라우저에만 저장 · GitHub에 업로드되지 않음</div>
+          <details class="yt-help">
+            <summary>API 키 발급 방법 (무료 할당량)</summary>
+            <ol>
+              <li>Google Cloud Console(console.cloud.google.com)에서 프로젝트를 만듭니다.</li>
+              <li>API 및 서비스 → 라이브러리에서 <b>YouTube Data API v3</b>를 사용 설정합니다.</li>
+              <li>사용자 인증 정보 → <b>API 키 만들기</b> → 키를 복사해 위 입력란에 붙여넣습니다.</li>
+              <li>무료 일일 할당량은 10,000 unit이고, liveChat/messages 조회 1회에 5 unit을 씁니다. (8초 간격이면 1시간에 약 2,250 unit)</li>
+            </ol>
+          </details>
+        </div>
+        <div class="yt-row">
+          <div class="field">
+            <label class="lbl sm" for="ytKeywords">참여 키워드 (쉼표 구분)</label>
+            <input id="ytKeywords" class="input sm" type="text" spellcheck="false" autocomplete="off" value="!참여" placeholder="!참여, 참여">
+          </div>
+          <div class="field yt-narrow">
+            <label class="lbl sm" for="ytMatch">매칭 방식</label>
+            <select id="ytMatch" class="input sm">
+              <option value="contains">포함</option>
+              <option value="exact">정확히 일치</option>
+            </select>
+          </div>
+        </div>
+        <div class="yt-row">
+          <div class="field yt-narrow">
+            <label class="lbl sm" for="ytPoll">폴링 간격</label>
+            <select id="ytPoll" class="input sm">
+              <option value="5">5초</option>
+              <option value="8" selected>8초</option>
+              <option value="12">12초</option>
+            </select>
+          </div>
+          <div class="yt-pastrow">
+            <label class="check sm"><input type="checkbox" id="ytPast" checked><span>지난 채팅도 포함하기</span></label>
+          </div>
+        </div>
+        <div class="yt-checks">
+          <label class="check sm"><input type="checkbox" id="ytKeep" checked><span>수집 시작 시 기존 명단 유지</span></label>
+          <label class="check sm"><input type="checkbox" id="ytExcludeStaff" checked><span>방송 주인/운영자 자동 제외</span></label>
+          <label class="check sm"><input type="checkbox" id="ytClearSample" checked><span>첫 참여 시 샘플 8명 비우기</span></label>
+        </div>
+        <div class="yt-actions">
+          <button type="button" class="btn small yt-start" id="ytStart">🔴 채팅 수집 시작</button>
+          <button type="button" class="btn small ghost" id="ytStop" disabled>⏹ 수집 중지</button>
+        </div>
+        <div class="yt-sample" id="ytSampleNote" hidden>지금 명단은 샘플 8명이에요. 실제 참여자만 받으려면 <button type="button" class="linkbtn" id="ytSampleClear">샘플 비우기</button></div>
+        <div class="yt-pending" id="ytPending" hidden></div>
+      </div>
       <div class="field">
         <div class="lbl-row"><label class="lbl" for="inpNames">👥 참가자 닉네임</label><span class="hint">닉네임*2 = 티켓 2장</span></div>
         <textarea id="inpNames" class="input names" rows="8" spellcheck="false" autocapitalize="off" placeholder="한 줄에 한 명씩 (쉼표·탭도 구분)&#10;예) 도라꾸형&#10;수르득템*2"></textarea>
@@ -366,6 +471,7 @@ body.clean .clean-tools{display:flex}
 </div>
 
 <div class="clean-tools" aria-label="클린 모드 도구">
+  <span class="yt-clean-badge" id="ytCleanBadge" hidden>● 채팅 수집 중 +0</span>
   <button type="button" id="btnMuteC">🔊 소리</button>
   <button type="button" id="btnCleanC">⤢ 클린 모드 종료 (C)</button>
 </div>
@@ -423,7 +529,10 @@ var el = {};
   'viewBall','urnBox','cvUrn','urnCap','ballCards',
   'optsRoulette','optsRace','optsBall','segSpeed','segRStyle','segRDur','segRWin','segBCount',
   'btnPrimary','btnMute','muteIco','btnClean','btnMuteC','btnCleanC',
-  'modal','modalKicker','modalPrize','modalWinners','modalActions','toast'
+  'modal','modalKicker','modalPrize','modalWinners','modalActions','toast',
+  'ytVideo','ytKey','ytKeyEye','ytKeyClear','ytKeySave','ytKeywords','ytMatch','ytPoll','ytPast',
+  'ytKeep','ytExcludeStaff','ytClearSample','ytStart','ytStop','ytStatus','ytTicker','ytPending',
+  'ytSampleNote','ytSampleClear','ytCleanBadge'
 ].forEach(function(id){ el[id] = document.getElementById(id); });
 
 /* ---------- 토스트 ---------- */
@@ -651,6 +760,7 @@ function renderStats(){
   } else {
     el.exclLine.hidden = true;
   }
+  updateSampleNote();
 }
 
 function renderHistory(){
@@ -735,8 +845,9 @@ function refreshPool(opts){
 }
 
 /* ---------- 결과 모달 ---------- */
-var modalOpen = false, modalCtx = null;
+var modalOpen = false, modalCtx = null, resultPending = false;
 function openResultModal(kind, ranked){
+  resultPending = false;
   modalCtx = { kind: kind, names: ranked.map(function(x){ return x.name; }) };
   el.modalKicker.textContent = kind === 'race' ? '🏆 레이싱 결과 발표' : '🏆 당첨 발표';
   el.modalPrize.textContent = '🎁 ' + ((S.prize || '').trim() || '상품명 없음');
@@ -870,8 +981,11 @@ function rouletteEnd(){
   burstParticles(R.W / 2, R.H / 2, 150);
   AudioSys.win();
   recordWinners('룰렛', [name], null, { deferRoulette: true });
+  resultPending = true;
   setTimeout(function(){
+    resultPending = false;
     if (S.mode === 'roulette' && R.winIdx === idx && R.segs[idx]) openResultModal('roulette', [{ name: name, rank: 1 }]);
+    if (typeof chatApplySoon === 'function') chatApplySoon();
   }, 420);
 }
 
@@ -1254,7 +1368,12 @@ function raceEnd(){
   el.btnPrimary.disabled = false; updatePrimary();
   recordWinners('레이싱', ranked.map(function(x){ return x.name; }), ranked, { deferRoulette: true });
   AudioSys.win();
-  setTimeout(function(){ if (S.mode === 'race' && RC.state === 'finish' && ranked.length) openResultModal('race', ranked); }, 650);
+  resultPending = true;
+  setTimeout(function(){
+    resultPending = false;
+    if (S.mode === 'race' && RC.state === 'finish' && ranked.length) openResultModal('race', ranked);
+    if (typeof chatApplySoon === 'function') chatApplySoon();
+  }, 650);
   drawRace(performance.now());
 }
 
@@ -2038,7 +2157,7 @@ function updatePrimary(){
 
 function abortAll(){
   stopLoop();
-  el.modal.hidden = true; modalOpen = false; modalCtx = null;
+  el.modal.hidden = true; modalOpen = false; modalCtx = null; resultPending = false;
   R.spin = false; R.parts.length = 0;
   RC.state = 'idle'; RC.t = 0; RC.winners = []; RC.tickerUntil = 0;
   el.eventTicker.className = 'event-ticker'; el.eventTicker.textContent = '';
@@ -2107,6 +2226,455 @@ function toggleMute(){
   updateMuteUI(); saveState();
   if (!S.muted) AudioSys.click();
   toast(S.muted ? '효과음을 껐어요' : '효과음을 켰어요');
+}
+
+/* ============================================================
+   4) 💬 유튜브 라이브 채팅 자동 수집
+   - API 키는 사용자 브라우저의 localStorage(dorakku.giveaway.yt.v1)에만 저장
+   - 사용자가 [채팅 수집 시작]을 눌렀을 때만 YouTube Data API v3 호출
+   ============================================================ */
+var LS_YT = 'dorakku.giveaway.yt.v1';
+var YT_DEFAULTS = { video: '', key: '', saveKey: true, keywords: '!참여', match: 'contains', poll: 8, keep: true, excludeStaff: true, clearSample: true, past: true };
+var YT = {};
+var CHAT = {
+  running: false, phase: 'idle', abort: null, timer: 0, liveChatId: '', nextPageToken: '',
+  seenCh: {}, seenNames: {}, added: 0, checked: 0, pending: [], lastToast: 0, sampleHinted: false
+};
+var chatApplyTimer = 0;
+
+function loadYtSettings(){
+  YT = {};
+  Object.keys(YT_DEFAULTS).forEach(function(k){ YT[k] = YT_DEFAULTS[k]; });
+  var raw = lsGet(LS_YT);
+  if (raw) {
+    try {
+      var o = JSON.parse(raw);
+      if (o && typeof o === 'object') {
+        if (typeof o.video === 'string') YT.video = o.video;
+        if (typeof o.key === 'string') YT.key = o.key;
+        if (typeof o.saveKey === 'boolean') YT.saveKey = o.saveKey;
+        if (typeof o.keywords === 'string') YT.keywords = o.keywords;
+        if (o.match === 'exact' || o.match === 'contains') YT.match = o.match;
+        if ([5,8,12].indexOf(o.poll) >= 0) YT.poll = o.poll;
+        if (typeof o.keep === 'boolean') YT.keep = o.keep;
+        if (typeof o.excludeStaff === 'boolean') YT.excludeStaff = o.excludeStaff;
+        if (typeof o.clearSample === 'boolean') YT.clearSample = o.clearSample;
+        if (typeof o.past === 'boolean') YT.past = o.past;
+      }
+    } catch (e) {}
+  }
+  if (!YT.saveKey) YT.key = '';
+  if (!YT.keywords) YT.keywords = '!참여';
+}
+function saveYtSettings(){
+  YT.video = el.ytVideo.value.trim();
+  YT.keywords = el.ytKeywords.value;
+  YT.match = el.ytMatch.value === 'exact' ? 'exact' : 'contains';
+  YT.poll = [5,8,12].indexOf(+el.ytPoll.value) >= 0 ? +el.ytPoll.value : 8;
+  YT.saveKey = !!el.ytKeySave.checked;
+  YT.keep = !!el.ytKeep.checked;
+  YT.excludeStaff = !!el.ytExcludeStaff.checked;
+  YT.clearSample = !!el.ytClearSample.checked;
+  YT.past = !!el.ytPast.checked;
+  YT.key = YT.saveKey ? el.ytKey.value.trim() : '';
+  lsSet(LS_YT, JSON.stringify({
+    video: YT.video, key: YT.key, saveKey: YT.saveKey, keywords: YT.keywords, match: YT.match,
+    poll: YT.poll, keep: YT.keep, excludeStaff: YT.excludeStaff, clearSample: YT.clearSample, past: YT.past
+  }));
+}
+
+function parseVideoId(raw){
+  var s = String(raw || '').trim();
+  if (!s) return '';
+  if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+  var u = null;
+  try { u = new URL(s); } catch (e) {
+    if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(s)) { try { u = new URL('https://' + s); } catch (e2) { u = null; } }
+  }
+  if (!u) return '';
+  var host = String(u.hostname || '').toLowerCase().replace(/^(www|m)\./, '');
+  var vid = '';
+  if (host === 'youtu.be') {
+    var segs = u.pathname.split('/').filter(Boolean);
+    vid = segs[0] || '';
+  } else if (host === 'youtube.com' || host === 'music.youtube.com' || host === 'youtube-nocookie.com') {
+    if (u.searchParams && u.searchParams.get('v')) vid = u.searchParams.get('v');
+    else {
+      var mm = u.pathname.match(/^\/(?:live|shorts|embed|v)\/([^\/?#]+)/);
+      if (mm) vid = mm[1];
+    }
+  }
+  vid = String(vid || '').trim();
+  return /^[A-Za-z0-9_-]{11}$/.test(vid) ? vid : '';
+}
+
+function normalizeChatText(s){
+  return String(s || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+}
+function parseKeywords(str){
+  return String(str || '').split(/[,，]/).map(normalizeChatText).filter(Boolean);
+}
+function isParticipateMessage(text, kws, mode){
+  var t = normalizeChatText(text);
+  if (!t) return false;
+  for (var i = 0; i < kws.length; i++) {
+    if (mode === 'exact') { if (t === kws[i]) return true; }
+    else if (t.indexOf(kws[i]) >= 0) return true;
+  }
+  return false;
+}
+
+function isSampleList(){
+  if (people.length !== SAMPLE.length) return false;
+  var set = {};
+  for (var i = 0; i < people.length; i++) {
+    if (people[i].tickets !== 1) return false;
+    set[people[i].name] = 1;
+  }
+  for (var j = 0; j < SAMPLE.length; j++) if (!set[SAMPLE[j]]) return false;
+  return true;
+}
+function updateSampleNote(){
+  if (!el.ytSampleNote) return;
+  el.ytSampleNote.hidden = !isSampleList();
+}
+function isChatGameBusy(){
+  return !!(R.spin || resultPending || modalOpen ||
+    RC.state === 'countdown' || RC.state === 'running' ||
+    BL.phase === 'shaking' || BL.phase === 'fly' || BL.phase === 'settling');
+}
+function ytSetStatus(kind, text){
+  CHAT.phase = kind;
+  el.ytStatus.className = 'yt-badge ' + kind;
+  el.ytStatus.textContent = text;
+  updateCleanBadge();
+}
+function ytLiveText(){ return '● 수집 중 (추가 +' + CHAT.added + '명 · 확인 ' + CHAT.checked + '건)'; }
+function updateCleanBadge(){
+  var on = CHAT.running && (CHAT.phase === 'connect' || CHAT.phase === 'live');
+  el.ytCleanBadge.hidden = !on;
+  if (on) el.ytCleanBadge.textContent = CHAT.phase === 'connect' ? '● 채팅 연결 중…' : ('● 채팅 수집 중 +' + CHAT.added);
+}
+function ytSetButtons(){
+  el.ytStart.disabled = !!CHAT.running;
+  el.ytStop.disabled = !CHAT.running;
+}
+function ytUpdatePendingUI(){
+  var n = CHAT.pending.length;
+  el.ytPending.hidden = !n;
+  if (n) el.ytPending.textContent = '⏳ 새 참여 +' + n + '명 대기 중 — 게임이 끝나면 명단에 반영돼요';
+}
+function ytRefreshLiveStatus(){
+  if (CHAT.running && CHAT.phase === 'live') {
+    el.ytStatus.textContent = ytLiveText();
+    updateCleanBadge();
+  }
+}
+
+function chatApplySoon(){
+  if (chatApplyTimer || !CHAT.pending.length) return;
+  chatApplyTimer = setTimeout(function(){
+    chatApplyTimer = 0;
+    if (!CHAT.pending.length) return;
+    if (isChatGameBusy()) { chatApplySoon(); return; }
+    applyPendingChat();
+  }, 250);
+}
+function applyPendingChat(){
+  if (!CHAT.pending.length) { ytUpdatePendingUI(); return; }
+  if (isChatGameBusy()) { ytUpdatePendingUI(); chatApplySoon(); return; }
+  var queue = CHAT.pending.slice();
+  CHAT.pending = [];
+  var sampleCleared = false;
+  if (el.ytClearSample.checked && isSampleList()) {
+    el.inpNames.value = ''; S.names = ''; people = [];
+    sampleCleared = true;
+  } else if (!el.ytClearSample.checked && isSampleList() && !CHAT.sampleHinted) {
+    CHAT.sampleHinted = true;
+    toast('지금은 샘플 8명 명단이에요 — 실제 참여자만 남기려면 "샘플 비우기"를 눌러 주세요', 3400);
+  }
+  var existing = {};
+  people.forEach(function(p){ existing[p.name] = 1; });
+  var added = [];
+  for (var i = 0; i < queue.length; i++) {
+    var nm = queue[i];
+    if (existing[nm]) continue;
+    existing[nm] = 1;
+    added.push(nm);
+  }
+  if (added.length) {
+    var cur = el.inpNames.value;
+    if (cur && !/\n$/.test(cur)) cur += '\n';
+    el.inpNames.value = cur + added.join('\n');
+    flushNames();
+    CHAT.added += added.length;
+  }
+  ytUpdatePendingUI();
+  ytRefreshLiveStatus();
+  if (added.length) {
+    var last = added[added.length - 1];
+    el.ytTicker.hidden = false;
+    el.ytTicker.textContent = '최근 참여: ' + last;
+    var now = Date.now();
+    if (sampleCleared) {
+      CHAT.lastToast = now;
+      toast('샘플 8명을 지우고 실제 채팅 참여자 +' + added.length + '명으로 채웠어요 — 최근: ' + last, 3200);
+    } else if (now - CHAT.lastToast > 900) {
+      CHAT.lastToast = now;
+      toast('💬 채팅 참여 +' + added.length + '명 — 최근: ' + last);
+    }
+  }
+}
+
+function processChatItems(items, kws){
+  if (!items || !items.length) return;
+  var mode = el.ytMatch.value === 'exact' ? 'exact' : 'contains';
+  var excludeStaff = !!el.ytExcludeStaff.checked;
+  var newly = [];
+  for (var i = 0; i < items.length; i++) {
+    var it = items[i] || {};
+    var sn = it.snippet || {};
+    var au = it.authorDetails || {};
+    var msg = sn.displayMessage || (sn.textMessageDetails && sn.textMessageDetails.messageText) || '';
+    if (!isParticipateMessage(msg, kws, mode)) continue;
+    if (excludeStaff && (au.isChatOwner || au.isChatModerator)) continue;
+    CHAT.checked++;
+    var name = String(au.displayName || '').trim();
+    if (!name) continue;
+    if (name.length > 20) name = name.slice(0, 20);
+    var ch = String(au.channelId || '');
+    if (ch && CHAT.seenCh[ch]) continue;
+    if (CHAT.seenNames[name]) { if (ch) CHAT.seenCh[ch] = name; continue; }
+    if (ch) CHAT.seenCh[ch] = name;
+    CHAT.seenNames[name] = 1;
+    newly.push(name);
+  }
+  if (newly.length) {
+    for (var j = 0; j < newly.length; j++) CHAT.pending.push(newly[j]);
+    if (isChatGameBusy()) { ytUpdatePendingUI(); chatApplySoon(); }
+    else applyPendingChat();
+  } else {
+    ytRefreshLiveStatus();
+  }
+}
+
+function ytErr(message){ var e = new Error(message); e.ytMessage = message; return e; }
+function ytErrorText(status, reason){
+  var r = String(reason || '');
+  if (status === 400) {
+    if (r === 'keyInvalid' || r === 'API_KEY_INVALID') return 'API 키가 올바르지 않아요. 키를 다시 확인해 주세요.';
+    return '요청이 올바르지 않아요(400). 영상 주소와 API 키를 확인해 주세요.';
+  }
+  if (status === 401) return 'API 키가 올바르지 않아요. 키를 다시 확인해 주세요.';
+  if (status === 403) {
+    if (r === 'quotaExceeded' || r === 'dailyLimitExceeded') return '오늘 API 할당량을 다 썼어요. 내일 다시 시도하거나 새 API 키를 써 주세요.';
+    if (r === 'rateLimitExceeded' || r === 'userRateLimitExceeded') return '요청이 너무 잦아요. 폴링 간격을 12초로 늘려 주세요.';
+    if (r === 'keyInvalid' || r === 'API_KEY_INVALID') return 'API 키가 올바르지 않아요. 키를 다시 확인해 주세요.';
+    if (r === 'liveChatEnded') return '라이브 채팅이 종료되어 수집을 멈췄어요.';
+    if (r === 'liveChatDisabled' || r === 'liveChatDisabledForStream') return '이 방송은 채팅이 사용 중지되어 있어요.';
+    if (r === 'accessNotConfigured' || r === 'serviceDisabled') return 'YouTube Data API v3가 사용 설정되지 않았어요. Google Cloud Console에서 API를 켜 주세요.';
+    if (r === 'referrerBlocked' || r === 'ipRefererBlocked' || r === 'forbidden' || r === 'usageLimits') return '이 페이지 주소로는 이 API 키를 쓸 수 없어요. Google Cloud Console에서 API 키 제한을 확인해 주세요.';
+    return '권한 오류(403)가 났어요. API 키와 제한 설정을 확인해 주세요.';
+  }
+  if (status === 404) return '영상을 찾지 못했어요. 주소나 영상 ID를 확인해 주세요.';
+  if (status >= 500) return '유튜브 서버가 잠시 불안정해요(' + status + '). 잠시 뒤 다시 시도해 주세요.';
+  return '유튜브 API 요청에 실패했어요(' + status + ').';
+}
+function ytFetchJson(url, signal){
+  var opts = { method: 'GET', cache: 'no-store' };
+  if (signal) opts.signal = signal;
+  return window.fetch(url, opts).then(function(res){
+    return res.text().then(function(txt){
+      var data = null;
+      try { data = txt ? JSON.parse(txt) : null; } catch (e) {}
+      if (!res.ok) {
+        var reason = '';
+        if (data && data.error) {
+          if (data.error.errors && data.error.errors[0] && data.error.errors[0].reason) reason = data.error.errors[0].reason;
+          else if (data.error.status) reason = data.error.status;
+        }
+        throw ytErr(ytErrorText(res.status, reason));
+      }
+      return data || {};
+    });
+  }, function(err){
+    if (err && err.name === 'AbortError') throw err;
+    throw ytErr('인터넷 연결을 확인해 주세요. (유튜브 API 요청 실패)');
+  });
+}
+function ytChatPage(chatId, pageToken, key, signal){
+  var url = 'https://www.googleapis.com/youtube/v3/liveChat/messages?liveChatId=' + encodeURIComponent(chatId) +
+    '&part=snippet,authorDetails&maxResults=200&key=' + encodeURIComponent(key);
+  if (pageToken) url += '&pageToken=' + encodeURIComponent(pageToken);
+  return ytFetchJson(url, signal);
+}
+
+function startChat(){
+  if (CHAT.running) return;
+  AudioSys.unlock(); AudioSys.click();
+  var vid = parseVideoId(el.ytVideo.value);
+  if (!vid) { chatStartError('유튜브 영상 주소나 11자리 영상 ID를 확인해 주세요'); return; }
+  var key = el.ytKey.value.trim();
+  if (!key) { chatStartError('YouTube API 키를 먼저 입력해 주세요'); return; }
+  var kws = parseKeywords(el.ytKeywords.value);
+  if (!kws.length) { chatStartError('참여 키워드를 1개 이상 입력해 주세요'); return; }
+  saveYtSettings();
+  CHAT.running = true; CHAT.phase = 'connect';
+  CHAT.abort = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  CHAT.liveChatId = ''; CHAT.nextPageToken = '';
+  CHAT.seenCh = {}; CHAT.seenNames = {};
+  CHAT.added = 0; CHAT.checked = 0; CHAT.pending = [];
+  CHAT.lastToast = 0; CHAT.sampleHinted = false;
+  el.ytTicker.hidden = true; el.ytTicker.textContent = '';
+  ytSetButtons();
+  ytUpdatePendingUI();
+  ytSetStatus('connect', '연결 중...');
+  runChatSession(vid, key, kws);
+}
+function chatStartError(msg){
+  ytSetStatus('error', '오류: ' + msg);
+  toast('⚠️ ' + msg, 3000);
+}
+async function runChatSession(vid, key, kws){
+  try {
+    var sig = CHAT.abort ? CHAT.abort.signal : undefined;
+    var vurl = 'https://www.googleapis.com/youtube/v3/videos?part=liveStreamingDetails,snippet&id=' + encodeURIComponent(vid) + '&key=' + encodeURIComponent(key);
+    var vdata = await ytFetchJson(vurl, sig);
+    if (!CHAT.running) return;
+    var vitems = vdata.items || [];
+    if (!vitems.length) throw ytErr('영상을 찾지 못했어요. 주소나 영상 ID를 확인해 주세요.');
+    var lsd = vitems[0].liveStreamingDetails || {};
+    var chatId = lsd.activeLiveChatId || '';
+    if (!chatId) throw ytErr('현재 진행 중인 라이브 채팅을 찾지 못했어요. 방송이 시작된 뒤 다시 눌러 주세요.');
+    CHAT.liveChatId = chatId;
+    if (!el.ytKeep.checked) {
+      el.inpNames.value = ''; S.names = ''; people = [];
+      refreshPool(); saveState();
+      toast('기존 명단을 비우고 새 채팅으로 시작해요');
+    }
+    ytSetStatus('live', ytLiveText());
+    if (el.ytPast.checked) {
+      var token = '';
+      for (var page = 0; page < 20; page++) {
+        if (!CHAT.running) return;
+        var m = await ytChatPage(chatId, token, key, sig);
+        if (!CHAT.running) return;
+        if (m.nextPageToken) token = m.nextPageToken;
+        CHAT.nextPageToken = token;
+        processChatItems(m.items || [], kws);
+        if (!m.items || !m.items.length) break;
+      }
+    } else {
+      var m0 = await ytChatPage(chatId, '', key, sig);
+      if (!CHAT.running) return;
+      CHAT.nextPageToken = m0.nextPageToken || '';
+    }
+    if (!CHAT.running) return;
+    ytSetStatus('live', ytLiveText());
+    scheduleChatPoll(chatId, key, kws, (+el.ytPoll.value || 8) * 1000);
+  } catch (err) {
+    if (!CHAT.running) return;
+    if (err && err.name === 'AbortError') return;
+    handleChatFailure(err);
+  }
+}
+function scheduleChatPoll(chatId, key, kws, ms){
+  clearTimeout(CHAT.timer);
+  if (!CHAT.running) return;
+  CHAT.timer = setTimeout(function(){ pollChatOnce(chatId, key, kws); }, ms);
+}
+async function pollChatOnce(chatId, key, kws){
+  if (!CHAT.running) return;
+  try {
+    var m = await ytChatPage(chatId, CHAT.nextPageToken, key, CHAT.abort ? CHAT.abort.signal : undefined);
+    if (!CHAT.running) return;
+    if (m.nextPageToken) CHAT.nextPageToken = m.nextPageToken;
+    var liveKws = parseKeywords(el.ytKeywords.value);
+    if (!liveKws.length) liveKws = kws;
+    processChatItems(m.items || [], liveKws);
+    ytRefreshLiveStatus();
+    var base = (+el.ytPoll.value || 8) * 1000;
+    var pi = Number(m.pollingIntervalMillis) || 0;
+    var wait = Math.max(base, Math.min(60000, pi));
+    scheduleChatPoll(chatId, key, kws, wait);
+  } catch (err) {
+    if (!CHAT.running) return;
+    if (err && err.name === 'AbortError') return;
+    handleChatFailure(err);
+  }
+}
+function handleChatFailure(err){
+  var msg = (err && err.ytMessage) ? err.ytMessage : '알 수 없는 오류가 났어요. 잠시 뒤 다시 시도해 주세요.';
+  stopChat('error', '오류: ' + msg);
+  toast('⚠️ ' + msg, 3600);
+}
+function stopChat(kind, text){
+  var was = CHAT.running;
+  CHAT.running = false;
+  clearTimeout(CHAT.timer); CHAT.timer = 0;
+  if (CHAT.abort) { try { CHAT.abort.abort(); } catch (e) {} }
+  CHAT.abort = null;
+  ytSetButtons();
+  ytSetStatus(kind === 'error' ? 'error' : 'idle', text || '대기 중');
+  ytUpdatePendingUI();
+  if (CHAT.pending.length) chatApplySoon();
+  return was;
+}
+function manualStopChat(){
+  AudioSys.click();
+  var was = stopChat('idle', '대기 중');
+  toast(was ? '채팅 수집을 멈췄어요' : '지금은 채팅 수집 중이 아니에요');
+}
+
+function initYt(){
+  loadYtSettings();
+  el.ytVideo.value = YT.video || '';
+  el.ytKey.value = YT.key || '';
+  el.ytKey.type = 'password';
+  el.ytKeyEye.textContent = '👁';
+  el.ytKeyEye.setAttribute('aria-pressed', 'false');
+  el.ytKeySave.checked = !!YT.saveKey;
+  el.ytKeywords.value = YT.keywords || '!참여';
+  el.ytMatch.value = YT.match === 'exact' ? 'exact' : 'contains';
+  el.ytPoll.value = String([5,8,12].indexOf(YT.poll) >= 0 ? YT.poll : 8);
+  el.ytKeep.checked = !!YT.keep;
+  el.ytExcludeStaff.checked = !!YT.excludeStaff;
+  el.ytClearSample.checked = !!YT.clearSample;
+  el.ytPast.checked = !!YT.past;
+  ytSetStatus('idle', '대기 중');
+  ytSetButtons();
+  ytUpdatePendingUI();
+  updateSampleNote();
+
+  var ytSaveTimer = 0;
+  var queueYtSave = function(){ clearTimeout(ytSaveTimer); ytSaveTimer = setTimeout(saveYtSettings, 250); };
+  [el.ytVideo, el.ytKey, el.ytKeywords].forEach(function(inp){ inp.addEventListener('input', queueYtSave); });
+  [el.ytMatch, el.ytPoll, el.ytKeySave, el.ytKeep, el.ytExcludeStaff, el.ytClearSample, el.ytPast].forEach(function(inp){
+    inp.addEventListener('change', function(){ saveYtSettings(); });
+  });
+  el.ytStart.addEventListener('click', startChat);
+  el.ytStop.addEventListener('click', manualStopChat);
+  el.ytKeyEye.addEventListener('click', function(){
+    AudioSys.click();
+    var show = el.ytKey.type === 'password';
+    el.ytKey.type = show ? 'text' : 'password';
+    el.ytKeyEye.textContent = show ? '🙈' : '👁';
+    el.ytKeyEye.setAttribute('aria-pressed', show ? 'true' : 'false');
+    el.ytKeyEye.setAttribute('aria-label', show ? 'API 키 숨기기' : 'API 키 보기');
+  });
+  el.ytKeyClear.addEventListener('click', function(){
+    AudioSys.click();
+    el.ytKey.value = '';
+    YT.key = '';
+    saveYtSettings();
+    toast('저장된 API 키를 지웠어요');
+  });
+  el.ytSampleClear.addEventListener('click', function(){
+    AudioSys.click();
+    el.inpNames.value = ''; S.names = ''; people = [];
+    refreshPool(); saveState();
+    toast('샘플 명단을 비웠어요');
+  });
 }
 
 /* ---------- 이벤트 연결 ---------- */
@@ -2248,7 +2816,7 @@ function bindEvents(){
 
   document.addEventListener('keydown', function(e){
     var tag = (e.target && e.target.tagName || '').toLowerCase();
-    var typing = tag === 'input' || tag === 'textarea' || (e.target && e.target.isContentEditable);
+    var typing = tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable);
     if (e.key === 'Escape') { if (modalOpen) { e.preventDefault(); closeModal(); } return; }
     if (typing || e.ctrlKey || e.metaKey || e.altKey || modalOpen) return;
     if (e.key === 'c' || e.key === 'C') { toggleClean(); }
@@ -2301,6 +2869,7 @@ function init(){
   updateMuteUI();
   bindEvents();
   setupResizeObservers();
+  initYt();
   setMode(S.mode, true);
   renderStats();
 }
