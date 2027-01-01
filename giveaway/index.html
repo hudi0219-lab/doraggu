@@ -61,7 +61,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .input{width:100%;background:#0c0908;border:1px solid var(--line);border-radius:10px;color:var(--text);font-weight:600;font-size:15px;padding:9px 11px;outline:none}
 .input::placeholder{color:#7d715f;font-weight:500}
 .input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.18)}
-textarea.names{resize:vertical;min-height:118px;max-height:260px;line-height:1.55;font-weight:500;font-size:14px}
+textarea.names{resize:vertical;min-height:172px;max-height:300px;line-height:1.5;font-weight:500;font-size:13.5px}
 .btn-row{display:flex;gap:6px;flex-wrap:wrap}
 .btn{appearance:none;border:1px solid var(--line2);background:rgba(212,175,55,.08);color:var(--gold-l);font-weight:700;font-size:14px;
   padding:9px 14px;border-radius:10px;cursor:pointer;white-space:nowrap;transition:background .15s,transform .05s}
@@ -127,7 +127,7 @@ textarea.names{resize:vertical;min-height:118px;max-height:260px;line-height:1.5
 /* 럭키볼 */
 .ball-layout{flex:1 1 auto;display:flex;gap:8px;min-height:0;width:100%;padding:8px}
 .urn-box{flex:1 1 52%;min-width:0;position:relative;border-radius:12px;overflow:hidden;background:radial-gradient(circle at 50% 50%, rgba(76,29,149,.28), transparent 70%)}
-.urn-cap{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:12px;color:var(--muted);pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
+.urn-cap{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);max-width:92%;text-align:center;font-size:12px;color:#e8dcc2;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:4px 14px;border-radius:999px;background:rgba(11,9,8,.84);border:1px solid var(--line)}
 .ball-cards{flex:1 1 48%;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:center;overflow-y:auto;padding:4px;scrollbar-width:thin}
 .ball-cards.single{grid-template-columns:1fr}
 .wcard{border-radius:12px;padding:9px 10px;min-height:78px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;overflow:hidden;
@@ -203,7 +203,6 @@ body.clean .clean-tools{display:flex}
 .modal-card::after{right:14px}
 .modal-kicker{font-size:16px;font-weight:900;color:var(--gold-l);letter-spacing:2px}
 .modal-prize{margin-top:6px;font-size:clamp(17px,2.2vw,26px);font-weight:900;color:#fff3c4;text-shadow:0 0 16px rgba(212,175,55,.5);word-break:break-word}
-.modal-prize::before{content:'🎁 '}
 .modal-winners{margin:14px 0 18px;display:flex;flex-direction:column;gap:8px;align-items:center}
 .mw-single{font-size:clamp(38px,6.6vw,82px);font-weight:900;line-height:1.15;word-break:break-word;max-width:100%;
   background:linear-gradient(180deg,#fff7d6,#f3d27a 46%,#c8952a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 14px rgba(212,175,55,.55));animation:nameIn .5s .08s cubic-bezier(.2,1.4,.4,1) both}
@@ -287,7 +286,7 @@ body.clean .clean-tools{display:flex}
       </div>
       <div class="field">
         <div class="lbl-row"><label class="lbl" for="inpNames">👥 참가자 닉네임</label><span class="hint">닉네임*2 = 티켓 2장</span></div>
-        <textarea id="inpNames" class="input names" rows="6" spellcheck="false" autocapitalize="off" placeholder="한 줄에 한 명씩 (쉼표·탭도 구분)&#10;예) 도라꾸형&#10;수르득템*2"></textarea>
+        <textarea id="inpNames" class="input names" rows="8" spellcheck="false" autocapitalize="off" placeholder="한 줄에 한 명씩 (쉼표·탭도 구분)&#10;예) 도라꾸형&#10;수르득템*2"></textarea>
         <div class="btn-row">
           <button type="button" class="btn small" id="btnDedupe">중복 제거</button>
           <button type="button" class="btn small" id="btnSample">샘플 8명 넣기</button>
@@ -740,7 +739,7 @@ var modalOpen = false, modalCtx = null;
 function openResultModal(kind, ranked){
   modalCtx = { kind: kind, names: ranked.map(function(x){ return x.name; }) };
   el.modalKicker.textContent = kind === 'race' ? '🏆 레이싱 결과 발표' : '🏆 당첨 발표';
-  el.modalPrize.textContent = (S.prize || '').trim() || '상품명 없음';
+  el.modalPrize.textContent = '🎁 ' + ((S.prize || '').trim() || '상품명 없음');
   el.modalWinners.textContent = '';
   if (kind === 'roulette') {
     var crown = document.createElement('div'); crown.className = 'mw-crown'; crown.textContent = '👑';
@@ -1030,13 +1029,14 @@ function drawWheel(c, cx, cy, Rr, theta){
           nm = nm.slice(0, fit - 1) + '…';
         }
       }
+      var onLeft = Math.cos(mid) < 0;
       c.save();
-      c.translate(cx, cy); c.rotate(mid);
-      c.textAlign = 'right'; c.textBaseline = 'middle';
+      c.translate(cx, cy); c.rotate(onLeft ? mid + Math.PI : mid);
+      c.textAlign = onLeft ? 'left' : 'right'; c.textBaseline = 'middle';
       c.font = '800 ' + fsi.toFixed(1) + 'px ' + FONT;
       c.shadowColor = 'rgba(0,0,0,.9)'; c.shadowBlur = 4;
       c.fillStyle = '#fff4dc';
-      c.fillText(nm, Ri * 0.90, 0);
+      c.fillText(nm, (onLeft ? -1 : 1) * Ri * 0.90, 0);
       c.restore();
     }
   }
@@ -1144,8 +1144,17 @@ function resizeRaceCanvas(){
   var cssW = sc.clientWidth;
   if (cssW < 10) return;
   var n = RC.racers.length;
-  RC.padTop = 8;
-  var cssH = RC.padTop * 2 + Math.max(1, n) * RC.laneH + 4;
+  var availH = sc.clientHeight || 0;
+  var cssH;
+  if (n > 0 && availH > 60) {
+    RC.laneH = n <= 12 ? clamp(Math.floor((availH - 16) / n), 30, 76) : (n <= 20 ? 32 : n <= 32 ? 26 : 22);
+    var trackH = n * RC.laneH;
+    RC.padTop = availH > trackH + 16 ? Math.floor((availH - trackH) / 2) : 8;
+    cssH = Math.max(trackH + RC.padTop * 2, availH);
+  } else {
+    RC.padTop = 8;
+    cssH = Math.max(availH, 140, n * RC.laneH + 16);
+  }
   var dpr = Math.min(2, window.devicePixelRatio || 1);
   el.cvRace.style.width = cssW + 'px';
   el.cvRace.style.height = cssH + 'px';
@@ -1154,7 +1163,7 @@ function resizeRaceCanvas(){
   var ctx = el.cvRace.getContext('2d');
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   RC.ctx = ctx; RC.W = cssW; RC.H = cssH; RC.dpr = dpr;
-  RC.nameW = cssW < 430 ? 74 : cssW < 620 ? 92 : cssW < 820 ? 108 : 124;
+  RC.nameW = clamp(Math.round(cssW * 0.13), 74, 170);
   drawRace(performance.now());
 }
 
@@ -1326,6 +1335,14 @@ function updateHud(force){
       sp.textContent = '참가자를 입력하면 실시간 1~3위가 여기에 표시됩니다';
       chips.appendChild(sp);
     }
+  } else if (RC.state === 'idle' || RC.state === 'countdown') {
+    var sigI = RC.state + ':' + RC.racers.length;
+    if (RC.lastHudSig !== sigI) {
+      RC.lastHudSig = sigI; chips.textContent = '';
+      var sp2 = document.createElement('span'); sp2.className = 'rank-idle';
+      sp2.textContent = RC.state === 'countdown' ? '🏁 출발 준비…' : ('🏁 출발 대기 · 레인 ' + RC.racers.length + '개 (시작하면 1~3위 표시)');
+      chips.appendChild(sp2);
+    }
   } else {
     var sorted = RC.racers.slice().sort(function(a, b){
       if (a.finished && b.finished) return a.finishTime - b.finishTime;
@@ -1491,8 +1508,8 @@ function drawRace(now){
     c.fillRect(0, ly + laneH - 1, W, 1);
   }
   // 이름 열 배경
-  c.fillStyle = 'rgba(9,7,7,.8)'; c.fillRect(0, 0, nameW, laneEnd);
-  c.fillStyle = 'rgba(212,175,55,.32)'; c.fillRect(nameW, 0, 1, laneEnd);
+  c.fillStyle = 'rgba(9,7,7,.8)'; c.fillRect(0, top, nameW, laneEnd - top);
+  c.fillStyle = 'rgba(212,175,55,.32)'; c.fillRect(nameW, top, 1, laneEnd - top);
   // 거리 마커
   c.save(); c.setLineDash([4, 7]); c.strokeStyle = 'rgba(212,175,55,.24)'; c.lineWidth = 1;
   [0.25, 0.5, 0.75].forEach(function(f){
@@ -1523,8 +1540,8 @@ function drawRace(now){
   for (i = 0; i < n; i++) {
     var rc = RC.racers[i];
     var y = top + i * laneH, cy = y + laneH / 2;
-    var fsz = laneH >= 44 ? 14 : laneH >= 32 ? 12.5 : laneH >= 26 ? 11 : 9.5;
-    var cs = clamp(laneH - 18, 12, 30);
+    var fsz = Math.min(clamp(laneH * 0.32, 9.5, 20), Math.max(9.5, (nameW - 28) / 5.8));
+    var cs = clamp(laneH - 20, 12, 54);
     var x = x0 + rc.p * (x1 - x0);
     var isLead = (RC.state === 'running' || RC.state === 'finish') && rc.name === lead.name && rc.p > 0.02;
     // 이름
@@ -1642,7 +1659,7 @@ var BL = {
 
 function ballRadiusFor(n){
   var RR = Math.max(8, BL.R - 8);
-  return n ? clamp(RR * Math.sqrt(0.46 / Math.max(1, n)), 4.5, 21) : 10;
+  return n ? clamp(RR * Math.sqrt(0.46 / Math.max(1, n)), 4.5, 24) : 10;
 }
 
 function syncBallBalls(){
@@ -1672,6 +1689,8 @@ function updateUrnCap(){
   var p = pool().length;
   if (BL.phase === 'shaking' || BL.phase === 'fly' || BL.phase === 'settling') {
     el.urnCap.textContent = '🎲 황금 구슬이 굴러가는 중…';
+  } else if (BL.phase === 'done') {
+    el.urnCap.textContent = '🎉 당첨 발표 완료 — 남은 후보 ' + p + '명';
   } else if (p) {
     el.urnCap.textContent = '참가 ' + p + '명 · 구슬 ' + BL.balls.length + '개' + (p > BL.balls.length ? ' (일부 표시)' : '');
   } else {
@@ -1703,7 +1722,7 @@ function startBall(){
   var want = +S.bcount;
   var cnt = Math.min(want, p.length);
   if (cnt < want) toast('후보가 ' + p.length + '명이라 ' + cnt + '명만 뽑아요');
-  BL.picks = pickN(p, cnt);
+  BL.picks = pickN(p, cnt).map(function(q){ return q.name; });
   BL.queue = BL.picks.slice();
   BL.totalPicks = cnt;
   BL.phase = 'shaking'; BL.shakeT = 1.15; BL.rattleT = 0; BL.flying = null; BL.nextAt = 0;
@@ -1988,9 +2007,13 @@ function startLoop(mode){
     if (loopMode !== mode) return;
     var dt = Math.min(0.05, Math.max(0.001, (now - loopLast) / 1000));
     loopLast = now;
-    if (mode === 'roulette') rouletteTick(now, dt);
-    else if (mode === 'race') raceTick(now, dt);
-    else if (mode === 'ball') ballTick(now, dt);
+    try {
+      if (mode === 'roulette') rouletteTick(now, dt);
+      else if (mode === 'race') raceTick(now, dt);
+      else if (mode === 'ball') ballTick(now, dt);
+    } catch (err) {
+      if (window.console && console.error) console.error(err);
+    }
     rafId = requestAnimationFrame(step);
   }
   rafId = requestAnimationFrame(step);
