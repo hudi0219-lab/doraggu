@@ -2227,7 +2227,7 @@ function bindEvents(){
   el.btnClearHist.addEventListener('click', function(){
     AudioSys.click();
     var b = el.btnClearHist, now = Date.now();
-    if (now - clearHistArmed < 2600) {
+    if (now - clearHistArmed < 4500) {
       clearHistArmed = 0;
       b.textContent = '기록 초기화'; b.classList.remove('gold');
       HISTORY = []; saveHistory(); renderHistory();
@@ -2237,10 +2237,10 @@ function bindEvents(){
       b.textContent = '정말 지울까요? 다시 누르기'; b.classList.add('gold');
       toast('한 번 더 누르면 기록이 모두 지워져요');
       setTimeout(function(){
-        if (clearHistArmed && Date.now() - clearHistArmed >= 2500) {
+        if (clearHistArmed && Date.now() - clearHistArmed >= 4400) {
           clearHistArmed = 0; b.textContent = '기록 초기화'; b.classList.remove('gold');
         }
-      }, 2700);
+      }, 4700);
     }
   });
 
